@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="大阪72チャリ">
 <meta name="theme-color" content="#6A1B9A">
-<title>大阪72チャリ制覇！みっちゃんの飴ちゃん＆うさぎスタンプ帳</title>
+<title>大阪72チャリ制覇！みっちゃんとめぐる自転車スタンプ帳</title>
 <style>
   :root {
     --bg: #FFF8EC;
@@ -696,6 +696,57 @@
     white-space: nowrap;
   }
 
+  /* 使い方ガイド：登場キャラ紹介 */
+  .guide-cast-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 11px;
+  }
+
+  .guide-cast-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #FCF9F4;
+    border: 1px solid #EFE2CC;
+    border-radius: 12px;
+    padding: 7px 9px;
+  }
+
+  .guide-cast-ava {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #FFF6E0;
+    border: 1.5px solid #DFBE7B;
+  }
+
+  .guide-cast-ava.r {
+    background: var(--purple-soft);
+    border-color: #D8B4FE;
+  }
+
+  .guide-cast-text {
+    min-width: 0;
+    flex: 1;
+    font-size: 10.5px;
+    line-height: 1.38;
+    color: var(--ink-sub);
+  }
+
+  .guide-cast-text strong {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+
   .guide-sec-card {
     background: #FFFFFF;
     border: 1.5px solid #EFE2CC;
@@ -1204,6 +1255,25 @@
     min-width: 0;
   }
 
+  .micchan-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #5C3D2E;
+    background: #F4DFB6;
+    border: 1px solid #D4AC67;
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 3px;
+    line-height: 1.3;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .speech-bubble {
     position: relative;
     background: #fff;
@@ -1221,7 +1291,7 @@
     content: "";
     position: absolute;
     left: -8px;
-    top: 20px;
+    top: 16px;
     border: 6px solid transparent;
     border-right-color: #D9B477;
     border-left: 0;
@@ -2770,7 +2840,7 @@
     position: relative;
     width: 100%;
     max-width: 318px;
-    padding: 18px 12px 14px;
+    padding: 16px 12px 13px;
     border-radius: 26px;
     background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 244, 224, 0.92) 78%, rgba(243, 217, 164, 0.94) 100%);
     border: 3px solid #FFE082;
@@ -2820,6 +2890,54 @@
     margin-bottom: 8px;
   }
 
+  .op-char-col {
+    min-width: 0;
+    max-width: 48%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .op-char-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .op-char-tag.m {
+    background: #F4DFB6;
+    border: 1px solid #C89B54;
+    color: #5C3D2E;
+  }
+
+  .op-char-tag.r {
+    background: #F3E8FF;
+    border: 1px solid #C084FC;
+    color: var(--purple-dark);
+  }
+
+  .op-stage-card.tier-cosmic .op-char-tag.m {
+    background: rgba(254, 243, 199, 0.96);
+    border-color: #FDE047;
+    color: #5C3D2E;
+  }
+
+  .op-stage-card.tier-cosmic .op-char-tag.r {
+    background: rgba(243, 232, 255, 0.96);
+    border-color: #E9D5FF;
+    color: #4C1D95;
+  }
+
   .op-char-m {
     animation: gentleBob 2.5s ease-in-out infinite;
     filter: drop-shadow(0 4px 6px rgba(56, 38, 30, 0.2));
@@ -2846,7 +2964,7 @@
     color: var(--purple-dark);
     border-radius: 999px;
     padding: 3px 10px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     max-width: 100%;
   }
@@ -2936,6 +3054,7 @@
   @media (max-height: 620px) {
     .op-inner { padding-top: calc(var(--safe-top) + 8px); padding-bottom: calc(var(--safe-bottom) + 8px); gap: 6px; }
     .op-stage-card { padding: 12px 10px 10px; }
+    .op-char-tag { font-size: 9.5px; padding: 1px 6px; }
     .op-start-btn { min-height: 50px; font-size: 18px; }
   }
 
@@ -2960,7 +3079,7 @@
   <header class="app-header">
     <div class="brand-wrap">
       <div class="brand-title">🚲 大阪72チャリ制覇！</div>
-      <div class="brand-sub">みっちゃんの飴ちゃん＆うさぎスタンプ帳</div>
+      <div class="brand-sub">みっちゃんとめぐる自転車スタンプ帳</div>
     </div>
     <div class="header-actions">
       <button id="bgmToggleBtn" class="hdr-pill waiting" type="button" onclick="toggleBgm()">♪ BGM ON</button>
@@ -3021,6 +3140,7 @@
       <div class="card micchan-card" onclick="cycleMicchanQuip()">
         <div id="micchanAvatarHome" class="micchan-avatar"></div>
         <div class="speech-wrap">
+          <div class="micchan-tag">🍬 みっちゃん（大阪のおかん）</div>
           <div id="micchanBubbleHome" class="speech-bubble"></div>
           <div id="micchanRabbitChip" class="rabbit-reply-chip"></div>
         </div>
@@ -5443,7 +5563,7 @@ function renderOpeningScreen() {
   overlay.innerHTML = `
     <div class="op-leopard"></div>
     <div class="op-inner">
-      <div class="op-sub-pill">🍬 みっちゃんの飴ちゃん＆うさぎスタンプ帳</div>
+      <div class="op-sub-pill">🍬 みっちゃんとめぐる自転車スタンプ帳</div>
       <div class="op-logo-wrap">
         <div class="op-logo-top">🚲 OSAKA CYCLE RALLY</div>
         <div class="op-logo-main">大阪<span class="op-logo-num">72</span><br>チャリ制覇！</div>
@@ -5451,10 +5571,16 @@ function renderOpeningScreen() {
       <div class="op-stage-card ${tierClass}">
         <div class="op-stage-sparkles">${sparkles}</div>
         <div class="op-duo">
-          <div class="op-char-m">${getMicchanSVG(micchanMood, 82)}</div>
-          <div class="op-char-r">${getRabbitSVG(dsp.idx, state.rabbit.fur, 98, dsp.cosmicLv)}</div>
+          <div class="op-char-col">
+            <div class="op-char-m">${getMicchanSVG(micchanMood, 82)}</div>
+            <span class="op-char-tag m">みっちゃん（おかん）</span>
+          </div>
+          <div class="op-char-col">
+            <div class="op-char-r">${getRabbitSVG(dsp.idx, state.rabbit.fur, 94, dsp.cosmicLv)}</div>
+            <span class="op-char-tag r">🐰 ${escapeHtml(rName)}</span>
+          </div>
         </div>
-        <div class="op-rabbit-badge">🐰 ${escapeHtml(rName)} ｜ ${escapeHtml(dsp.displayName)}</div>
+        <div class="op-rabbit-badge">✨ ${escapeHtml(dsp.displayName)}</div>
         <div class="op-stage-note">${escapeHtml(stageNote)}</div>
       </div>
       <div class="op-progress-pill">${progressHtml}</div>
@@ -5735,16 +5861,35 @@ function getGuideCardsHtml(sec) {
   let html = "";
 
   if (show("start")) {
+    const gDsp = getDisplayStageInfo(getTotalRideKm());
+    const gName = state.rabbit.name || "あめちゃん";
     html += `
       <div class="guide-hero">
         <div class="guide-hero-avatar">${getMicchanSVG("smile", 42)}</div>
         <div style="min-width:0; flex:1;">
           <div style="font-size:13.5px; font-weight:900; line-height:1.25;">大阪72チャリ制覇！</div>
-          <div style="font-size:10.5px; opacity:0.92; line-height:1.35; margin-top:2px;">大阪府72市区町村をめぐり、相棒を育てるスタンプ帳</div>
+          <div style="font-size:10.5px; opacity:0.92; line-height:1.35; margin-top:2px;">みっちゃんとめぐる自転車スタンプ帳</div>
           <div class="guide-hero-pills">
             <span class="guide-hero-pill">完全無料</span>
             <span class="guide-hero-pill">登録不要</span>
             <span class="guide-hero-pill">端末内保存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-sec-card guide-cast-card">
+        <div class="guide-cast-item">
+          <div class="guide-cast-ava">${getMicchanSVG("smile", 34)}</div>
+          <div class="guide-cast-text">
+            <strong>みっちゃん（案内役のおかん）</strong>
+            行き先のアドバイスや飴ちゃんをくれる大阪のおかん。
+          </div>
+        </div>
+        <div class="guide-cast-item">
+          <div class="guide-cast-ava r">${getRabbitSVG(gDsp.idx, state.rabbit.fur, 32, gDsp.cosmicLv)}</div>
+          <div class="guide-cast-text">
+            <strong>相棒うさぎ（${escapeHtml(gName)}）</strong>
+            走る距離で成長する相棒。名前や毛色はおうちからいつでも変更OK！
           </div>
         </div>
       </div>
@@ -7607,6 +7752,7 @@ function showDecideResult(city, dieVal, silent = false) {
       <div class="result-micchan-box" onclick="cycleDecideTalk('${city.id}')" title="タップでみっちゃんのおしゃべり切替">
         <div id="resMicchanAvatar" style="flex-shrink:0; animation:gentleBob 2.4s ease-in-out infinite;">${getMicchanSVG(talk.mood, 58)}</div>
         <div style="flex:1; min-width:0;">
+          <div class="micchan-tag">🍬 みっちゃん</div>
           <div id="resMicchanBubble" class="result-speech">${escapeHtml(talk.text)}</div>
           <div id="resRabbitChip" class="rabbit-reply-chip" style="margin-top:4px; font-size:10px;">🐰 ${escapeHtml(state.rabbit.name)}「${escapeHtml(talk.rabbitReply)}」</div>
         </div>
@@ -8521,9 +8667,9 @@ function setupFullscreenAppMeta() {
     const isTop = (function () { try { return window.self === window.top; } catch (e) { return false; } })();
     if (isHttp && isTop && !document.querySelector('link[rel="manifest"]')) {
       const manifest = {
-        name: "大阪72チャリ制覇！スタンプ帳",
+        name: "大阪72チャリ制覇！みっちゃんとめぐる自転車スタンプ帳",
         short_name: "大阪72チャリ",
-        description: "大阪府全72市区町村をチャリで巡るみっちゃん＆うさぎスタンプ帳",
+        description: "みっちゃんと相棒うさぎで大阪府全72市区町村をめぐる自転車スタンプ帳",
         start_url: location.href.split("#")[0],
         scope: new URL("./", location.href).href,
         display: "standalone",
