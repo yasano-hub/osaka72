@@ -540,6 +540,21 @@
     line-height: 1.45;
   }
 
+  /* 未保存バナー（ルート編集の仮リスト表示） */
+  .draft-banner {
+    background: #FFF6DB;
+    border: 1.5px solid #FFA000;
+    color: #8A5A00;
+    border-radius: 11px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
   /* 診断ボックス（設定タブ内） */
   .diag-box {
     background: #FFFBF2;
@@ -2045,6 +2060,277 @@
     margin-bottom: 10px;
   }
 
+  /* オープニング画面（案A：王道ゲームタイトル風） */
+  .opening-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: linear-gradient(155deg, #5A189A 0%, #8E24AA 46%, #E83F6F 100%);
+    color: #FFFFFF;
+    transition: transform 0.52s cubic-bezier(.65, 0, .35, 1);
+    will-change: transform;
+  }
+
+  .opening-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(255, 213, 79, 0.16) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    pointer-events: none;
+  }
+
+  .opening-overlay.curtain-up {
+    transform: translateY(-106%);
+    pointer-events: none;
+  }
+
+  .op-leopard {
+    height: 12px;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    background-color: var(--leopard-bg);
+    background-image:
+      radial-gradient(ellipse 9px 6px at 14px 6px, var(--leopard-spot) 48%, transparent 56%),
+      radial-gradient(ellipse 6px 7px at 36px 4px, #8B5A2B 45%, transparent 56%),
+      radial-gradient(ellipse 8px 6px at 56px 8px, var(--leopard-spot) 48%, transparent 56%),
+      radial-gradient(ellipse 6px 5px at 78px 4px, #8B5A2B 48%, transparent 56%);
+    background-size: 88px 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
+
+  .op-leopard.bottom {
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.18);
+  }
+
+  .op-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 0%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: calc(var(--safe-top) + 12px) 18px calc(var(--safe-bottom) + 16px);
+    text-align: center;
+    gap: 10px;
+  }
+
+  .op-sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .op-logo-wrap {
+    position: relative;
+  }
+
+  .op-logo-top {
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #FFE082;
+    text-shadow: 0 2px 6px rgba(56, 38, 30, 0.45);
+    margin-bottom: 2px;
+  }
+
+  .op-logo-main {
+    font-size: clamp(28px, 8.2vw, 36px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    text-shadow:
+      0 3px 0 #5A189A,
+      0 6px 14px rgba(42, 12, 74, 0.45);
+  }
+
+  .op-logo-num {
+    display: inline-block;
+    color: #FFD54F;
+    font-size: 1.15em;
+    margin: 0 2px;
+    text-shadow:
+      0 3px 0 #9A4A00,
+      0 6px 14px rgba(42, 12, 74, 0.45);
+  }
+
+  .op-stage-card {
+    position: relative;
+    width: 100%;
+    max-width: 318px;
+    padding: 18px 12px 14px;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 244, 224, 0.92) 78%, rgba(243, 217, 164, 0.94) 100%);
+    border: 3px solid #FFE082;
+    box-shadow: 0 10px 26px rgba(40, 10, 68, 0.32), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+  }
+
+  .op-stage-card.tier-mid {
+    background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FAF0FF 62%, #F6DDF8 100%);
+    border-color: #FFD54F;
+    box-shadow: 0 10px 28px rgba(40, 10, 68, 0.38), 0 0 0 2px rgba(255, 224, 130, 0.45);
+  }
+
+  .op-stage-card.tier-yankee {
+    background: radial-gradient(circle at 50% 40%, #FFF3E0 0%, #FFE0B2 58%, #CE93D8 100%);
+    border-color: #FF8F00;
+    box-shadow: 0 10px 28px rgba(40, 10, 68, 0.42), 0 0 0 3px rgba(255, 143, 0, 0.42);
+  }
+
+  .op-stage-card.tier-high {
+    background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FFF8CC 58%, #FFD54F 100%);
+    border-color: #FFF59D;
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4), 0 0 0 3px rgba(255, 245, 157, 0.5);
+  }
+
+  .op-stage-card.tier-cosmic {
+    background: radial-gradient(circle at 50% 38%, #6D28D9 0%, #3B0764 62%, #1E1B4B 100%);
+    border-color: #FDE047;
+    color: #FFFFFF;
+    box-shadow: 0 10px 34px rgba(168, 85, 247, 0.55), 0 0 0 3px rgba(253, 224, 71, 0.55);
+  }
+
+  .op-stage-sparkles {
+    position: absolute;
+    inset: -12px -8px auto -8px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    font-size: 20px;
+    animation: gentleBob 2.4s ease-in-out infinite;
+  }
+
+  .op-duo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .op-char-m {
+    animation: gentleBob 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(56, 38, 30, 0.2));
+  }
+
+  .op-char-r {
+    animation: opRabbitFloat 2.1s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(90, 24, 154, 0.22));
+  }
+
+  @keyframes opRabbitFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.03); }
+  }
+
+  .op-rabbit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: rgba(123, 44, 191, 0.12);
+    border: 1.5px solid rgba(123, 44, 191, 0.28);
+    color: var(--purple-dark);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    max-width: 100%;
+  }
+
+  .op-stage-card.tier-cosmic .op-rabbit-badge {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(253, 224, 71, 0.65);
+    color: #FEF08A;
+  }
+
+  .op-stage-note {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    margin-top: 5px;
+    line-height: 1.35;
+  }
+
+  .op-stage-card.tier-cosmic .op-stage-note {
+    color: #E9D5FF;
+  }
+
+  .op-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(42, 12, 74, 0.42);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+  }
+
+  .op-start-btn {
+    width: 100%;
+    max-width: 280px;
+    min-height: 58px;
+    border-radius: 999px;
+    border: 3px solid #FFF8E1;
+    background: linear-gradient(180deg, #FFE066 0%, #FFB300 58%, #F57C00 100%);
+    color: #38261E;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    box-shadow: 0 7px 0 #B25200, 0 12px 24px rgba(42, 12, 74, 0.38);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, box-shadow 0.1s;
+    animation: opBtnPulse 2.2s ease-in-out infinite;
+  }
+
+  .op-start-btn:active {
+    transform: translateY(4px) scale(0.98);
+    box-shadow: 0 3px 0 #B25200, 0 6px 14px rgba(42, 12, 74, 0.35);
+    animation: none;
+  }
+
+  @keyframes opBtnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  @media (max-height: 620px) {
+    .op-inner { padding-top: calc(var(--safe-top) + 8px); padding-bottom: calc(var(--safe-bottom) + 10px); gap: 6px; }
+    .op-stage-card { padding: 12px 10px 10px; }
+    .op-start-btn { min-height: 50px; font-size: 18px; }
+  }
+
   /* ホーム画面起動（スタンドアロン全画面）時のフィット調整 */
   @media (display-mode: standalone), (display-mode: fullscreen) {
     .app-shell {
@@ -2329,7 +2615,10 @@
             <div class="card-title">📅 日付別ライド履歴</div>
             <span id="histSummaryPill" class="pill pill-purple">0日</span>
           </div>
-          <div class="small-note">走った順番・別ルート経由・帰還状態や距離をいつでも見直せるで！「ルート編集」から経由した町も追加できます。</div>
+          <div class="small-note" style="margin-bottom:8px;">走った順番・別ルート経由・帰還状態や距離をいつでも見直せるで！「ルート編集」から経由した町も追加できます。</div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-soft btn-xs" type="button" onclick="openRouteEditorModal()">＋ フリーライドを記録</button>
+          </div>
         </div>
         <div id="historyListArea"></div>
       </div>
@@ -2379,10 +2668,15 @@
             <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">出発地（自宅エリア）</label>
             <select id="startCitySel" onchange="onStartCityChange()" style="width:100%;"></select>
           </div>
-          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer;">
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:10px;">
             <span>1日2市区町村までのストッパー</span>
             <input id="limitCapChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
           </label>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
+            <span>起動時にオープニング画面を表示</span>
+            <input id="showOpeningChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+          </label>
+          <button class="btn btn-soft btn-xs btn-block" type="button" onclick="previewOpeningScreen()">🎬 オープニング画面をもう1回見る</button>
         </div>
 
         <div class="card" style="margin-bottom:12px;">
@@ -2391,7 +2685,7 @@
             <span>起動時にBGMを自動再生</span>
             <input id="bgmOnChk" type="checkbox" checked onchange="onBgmEnabledChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
           </label>
-          <div class="small-note" style="margin-bottom:8px;">※ iPhoneの仕様上、最初に画面をどこか1回タップしたタイミングで音が鳴り始めるで！</div>
+          <div class="small-note" style="margin-bottom:8px;">※ オープニングの「▶ 出発する！」をタップすると、自転車のベル音「チリン♪」と一緒にBGMが始まるで！（本体横の消音スイッチONにも注意な！）</div>
           <div style="margin-bottom:8px;">
             <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">BGMトラック</label>
             <select id="bgmTrackSel" onchange="onBgmSettingChange()" style="width:100%;">
@@ -2407,7 +2701,7 @@
             <input id="bgmVolRange" type="range" min="5" max="100" value="35" oninput="onBgmSettingChange()" style="width:100%; accent-color:var(--purple);">
           </div>
           <label style="display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:800; cursor:pointer;">
-            <span>効果音（SE）を鳴らす</span>
+            <span>効果音（SE・ベル音）を鳴らす</span>
             <input id="seToggleChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
           </label>
         </div>
@@ -2434,6 +2728,9 @@
       </div>
     </section>
   </main>
+
+  <!-- オープニング画面（案A：王道ゲームタイトル風） -->
+  <div id="openingOverlay" class="opening-overlay" style="display:none;" aria-label="オープニング画面"></div>
 </div>
 
 <!-- 自治体詳細ボトムシート -->
@@ -2442,7 +2739,7 @@
 </div>
 
 <!-- 汎用モーダル -->
-<div id="modalOverlay" class="overlay center" onclick="if(event.target===this) closeModal()">
+<div id="modalOverlay" class="overlay center" onclick="if(event.target===this) onModalBackdropClick()">
   <div id="modalBox" class="modal-box"></div>
 </div>
 
@@ -3005,7 +3302,6 @@ function sanitizeRouteSteps(steps, startCityId) {
     const id = kind === "home" ? startCityId : s.id;
     if (!CITY_MAP[id]) continue;
     if (kind === "home") {
-      // 先頭・連続するhomeは除外
       if (clean.length === 0 || clean[clean.length - 1].kind === "home") continue;
     }
     clean.push({ id, kind });
@@ -3038,6 +3334,7 @@ function createDefaultState() {
     settings: {
       startCity: "osaka-miyakojima",
       dailyCap: true,
+      showOpening: true,
       bgmOn: true,
       bgmTrack: 0,
       bgmVol: 35,
@@ -3086,8 +3383,8 @@ function normalizeState(raw) {
   merged.rabbit.equipStage = (typeof rRaw.equipStage === "number" && rRaw.equipStage >= 0 && rRaw.equipStage < RABBIT_STAGES.length) ? rRaw.equipStage : null;
   merged.settings = Object.assign({}, base.settings, raw.settings || {});
   if (!CITY_MAP[merged.settings.startCity]) merged.settings.startCity = "osaka-miyakojima";
-  // BGMをデフォルトONに（明示的にfalseが保存されている場合のみOFF維持）
   merged.settings.bgmOn = (raw.settings && typeof raw.settings.bgmOn === "boolean") ? raw.settings.bgmOn : true;
+  merged.settings.showOpening = (raw.settings && typeof raw.settings.showOpening === "boolean") ? raw.settings.showOpening : true;
   merged.meta = Object.assign({}, base.meta, raw.meta || {});
   if (typeof merged.meta.updatedAt !== "number" || isNaN(merged.meta.updatedAt)) {
     merged.meta.updatedAt = hasMeaningfulData(merged) ? 1 : 0;
@@ -3116,9 +3413,7 @@ function normalizeState(raw) {
       const startCity = CITY_MAP[existing.startCity] ? existing.startCity : merged.settings.startCity;
       let steps = sanitizeRouteSteps(existing.steps, startCity);
       const stampedIds = new Set(dStamps.map(([cid]) => cid));
-      // 削除済みスタンプの残骸除去
       steps = steps.filter(st => st.kind !== "stamp" || stampedIds.has(st.id));
-      // 欠けているスタンプがあれば末尾に補完
       const presentStampIds = new Set(steps.filter(st => st.kind === "stamp").map(st => st.id));
       dStamps.forEach(([cid]) => {
         if (!presentStampIds.has(cid)) {
@@ -3134,7 +3429,6 @@ function normalizeState(raw) {
         };
       }
     } else if (dStamps.length > 0) {
-      // アップデート前の既存データ：距離を減らさず returned: true（フル往復）として移行！
       merged.dayRoutes[d] = {
         startCity: merged.settings.startCity,
         returned: true,
@@ -3417,26 +3711,10 @@ function getLegKm(fromId, toId, isSelfLoopLeg = false) {
   return getRoadKmBetween(fromId, toId);
 }
 
-function getDateRouteBreakdown(dateStr) {
-  const raw = state.dayRoutes && state.dayRoutes[dateStr];
+function calcRouteBreakdownFromValues(dateStr, startCityRaw, stepsRaw, returnedRaw) {
   const fallbackStart = state.settings.startCity || "osaka-miyakojima";
-  if (!raw || !Array.isArray(raw.steps) || raw.steps.length === 0) {
-    return {
-      dateStr,
-      startCity: fallbackStart,
-      returned: false,
-      steps: [],
-      nodes: [],
-      segments: [],
-      totalKm: 0,
-      pendingReturnKm: 0,
-      lastNodeId: fallbackStart,
-      hasAnyStep: false
-    };
-  }
-
-  const startCity = CITY_MAP[raw.startCity] ? raw.startCity : fallbackStart;
-  const steps = sanitizeRouteSteps(raw.steps, startCity);
+  const startCity = CITY_MAP[startCityRaw] ? startCityRaw : fallbackStart;
+  const steps = sanitizeRouteSteps(stepsRaw, startCity);
   if (steps.length === 0) {
     return {
       dateStr,
@@ -3452,7 +3730,7 @@ function getDateRouteBreakdown(dateStr) {
     };
   }
 
-  const returned = !!raw.returned;
+  const returned = !!returnedRaw;
   const isSingleStartLoop = steps.length === 1 && steps[0].id === startCity && steps[0].kind !== "home";
   const nodes = [{ id: startCity, kind: "start" }, ...steps];
   const lastStep = steps[steps.length - 1];
@@ -3486,6 +3764,15 @@ function getDateRouteBreakdown(dateStr) {
     lastNodeId,
     hasAnyStep: true
   };
+}
+
+function getDateRouteBreakdown(dateStr) {
+  const raw = state.dayRoutes && state.dayRoutes[dateStr];
+  const fallbackStart = state.settings.startCity || "osaka-miyakojima";
+  if (!raw || !Array.isArray(raw.steps) || raw.steps.length === 0) {
+    return calcRouteBreakdownFromValues(dateStr, fallbackStart, [], false);
+  }
+  return calcRouteBreakdownFromValues(dateStr, raw.startCity, raw.steps, raw.returned);
 }
 
 function getAllActiveDates() {
@@ -3539,7 +3826,6 @@ function calcNextLegKm(cityId, dateStr) {
     const startId = bd.hasAnyStep ? bd.startCity : (state.settings.startCity || "osaka-miyakojima");
     return getLegKm(startId, cityId, startId === cityId);
   }
-  // 既に経由で入っている場合は0（置き換え）
   if (bd.steps.some(st => st.id === cityId && st.kind === "via")) {
     return 0;
   }
@@ -4064,24 +4350,83 @@ function getCandySVG(candy, size = 44) {
 }
 
 /* =========================================================
- * 6. Web Audio API BGM（デフォルトON・初回タップ自動開始）＆ 効果音
+ * 6. Web Audio API BGM＆自転車のベル音「チリン♪」・効果音
  * ========================================================= */
 let audioCtx = null;
 let bgmTimer = null;
 let bgmStep = 0;
 let bgmPlaying = false;
 let bgmUnlockArmed = false;
+let audioStateBound = false;
+let bgmUnlockTimer = null;
+let openingActive = false;
+let openingLeaving = false;
+let openingBgmTimer = null;
+let openingHideTimer = null;
+const BGM_GESTURE_EVENTS = ["pointerdown", "touchstart", "touchend", "mouseup", "click", "keydown"];
+const BGM_GESTURE_OPTS = { capture: true, passive: true };
+
+function unlockSilentBuffer(ctx) {
+  if (!ctx) return;
+  try {
+    const buf = ctx.createBuffer(1, 1, 22050);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    src.start(0);
+  } catch (e) {}
+}
+
+function getBgmIntervalMs() {
+  return (Number(state.settings.bgmTrack) || 0) === 0 ? 235 : 340;
+}
+
+function ensureBgmTimer(resetStep = false) {
+  if (openingActive || !bgmPlaying || !state.settings.bgmOn) return;
+  if (resetStep) bgmStep = 0;
+  if (bgmTimer) {
+    if (!resetStep) return;
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+  scheduleBgmStep();
+  bgmTimer = setInterval(scheduleBgmStep, getBgmIntervalMs());
+}
+
+function onAudioStateChange() {
+  if (!openingActive && audioCtx && audioCtx.state === "running" && bgmPlaying && state.settings.bgmOn) {
+    if (!openingBgmTimer) ensureBgmTimer(false);
+    disarmBgmUnlock();
+  }
+  updateBgmBtn();
+}
 
 function ensureAudio() {
   try {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
+      audioStateBound = false;
     }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().then(() => {
-        updateBgmBtn();
-      }).catch(() => {});
+    if (audioCtx && !audioStateBound) {
+      audioStateBound = true;
+      if (audioCtx.addEventListener) {
+        audioCtx.addEventListener("statechange", onAudioStateChange);
+      } else {
+        audioCtx.onstatechange = onAudioStateChange;
+      }
+    }
+    if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) {
+      const p = audioCtx.resume();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (!openingActive && audioCtx && audioCtx.state === "running" && bgmPlaying && state.settings.bgmOn) {
+            if (!openingBgmTimer) ensureBgmTimer(false);
+            disarmBgmUnlock();
+          }
+          updateBgmBtn();
+        }).catch(() => {});
+      }
     }
   } catch (e) {}
   return audioCtx;
@@ -4105,11 +4450,45 @@ function playTone(freq, dur, type = "triangle", gainVal = 0.08, delay = 0) {
   } catch (e) {}
 }
 
+// 自転車のベル風「チリン♪」（2連打＋金属的な倍音とうなり）
+function playBikeBell() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const hits = [0, 0.085];
+    hits.forEach((offset, idx) => {
+      const gainMul = idx === 0 ? 0.88 : 1.0;
+      const dur = idx === 0 ? 0.34 : 0.78;
+      const partials = [
+        { freq: 2093, g: 0.13 * gainMul }, // C7
+        { freq: 2117, g: 0.085 * gainMul }, // 近接音でリアルなうなり
+        { freq: 4186, g: 0.05 * gainMul },
+        { freq: 5760, g: 0.022 * gainMul }
+      ];
+      partials.forEach(p => {
+        const t = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(p.freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(p.g, t + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      });
+    });
+  } catch (e) {}
+}
+
 function playSfx(kind) {
   if (!state.settings.seOn) return;
   const ctx = ensureAudio();
   if (!ctx) return;
-  if (kind === "tap") { playTone(580, 0.06, "sine", 0.06); }
+  if (kind === "bell") { playBikeBell(); }
+  else if (kind === "tap") { playTone(580, 0.06, "sine", 0.06); }
   else if (kind === "hop") { playTone(440, 0.06, "triangle", 0.08); playTone(660, 0.07, "triangle", 0.07, 0.05); }
   else if (kind === "pet") { playTone(740, 0.08, "sine", 0.07); playTone(987, 0.12, "sine", 0.08, 0.07); }
   else if (kind === "stamp") { playTone(160, 0.12, "triangle", 0.18); playTone(523, 0.1, "sine", 0.09, 0.06); playTone(784, 0.18, "sine", 0.09, 0.13); }
@@ -4129,7 +4508,7 @@ function playFanfare() {
 }
 
 function scheduleBgmStep() {
-  if (!bgmPlaying || !audioCtx || audioCtx.state !== "running") return;
+  if (openingActive || !bgmPlaying || !audioCtx || audioCtx.state !== "running") return;
   const vol = (Number(state.settings.bgmVol) || 35) / 100 * 0.12;
   const track = Number(state.settings.bgmTrack) || 0;
   if (track === 0) {
@@ -4150,20 +4529,20 @@ function scheduleBgmStep() {
   bgmStep++;
 }
 
-function startBgm(persistPref = false) {
+function startBgm(persistPref = false, withUnlock = false) {
   if (persistPref) {
     state.settings.bgmOn = true;
     saveState(true);
     const chk = document.getElementById("bgmOnChk");
     if (chk) chk.checked = true;
   }
-  ensureAudio();
-  if (bgmTimer) clearInterval(bgmTimer);
   bgmPlaying = true;
-  bgmStep = 0;
-  const interval = (Number(state.settings.bgmTrack) || 0) === 0 ? 235 : 340;
-  scheduleBgmStep();
-  bgmTimer = setInterval(scheduleBgmStep, interval);
+  const ctx = ensureAudio();
+  if (withUnlock) unlockSilentBuffer(ctx);
+  if (!openingActive) ensureBgmTimer(true);
+  if (ctx && ctx.state === "running" && !openingActive) {
+    disarmBgmUnlock();
+  }
   updateBgmBtn();
 }
 
@@ -4173,19 +4552,22 @@ function stopBgm(persistPref = false) {
     saveState(true);
     const chk = document.getElementById("bgmOnChk");
     if (chk) chk.checked = false;
+    disarmBgmUnlock();
   }
+  if (bgmUnlockTimer) { clearTimeout(bgmUnlockTimer); bgmUnlockTimer = null; }
+  if (openingBgmTimer) { clearTimeout(openingBgmTimer); openingBgmTimer = null; }
   bgmPlaying = false;
   if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
   updateBgmBtn();
 }
 
 function toggleBgm() {
-  const isActuallyRunning = bgmPlaying && audioCtx && audioCtx.state === "running";
+  const isActuallyRunning = bgmPlaying && !!bgmTimer && audioCtx && audioCtx.state === "running";
   if (isActuallyRunning) {
     stopBgm(true);
     playSfx("tap");
   } else {
-    startBgm(true);
+    startBgm(true, true);
     playSfx("tap");
   }
 }
@@ -4193,7 +4575,7 @@ function toggleBgm() {
 function updateBgmBtn() {
   const btn = document.getElementById("bgmToggleBtn");
   if (!btn) return;
-  const running = bgmPlaying && audioCtx && audioCtx.state === "running";
+  const running = bgmPlaying && !!bgmTimer && audioCtx && audioCtx.state === "running";
   btn.classList.toggle("playing", running);
   btn.classList.toggle("waiting", !running && !!state.settings.bgmOn);
   if (running) btn.textContent = "♪ 再生中";
@@ -4202,18 +4584,31 @@ function updateBgmBtn() {
 }
 
 function onBgmFirstGesture(e) {
-  if (!state.settings.bgmOn) return;
-  if (e && e.target && e.target.closest && (e.target.closest("#bgmToggleBtn") || e.target.closest("#bgmOnChk"))) {
+  if (openingActive) return;
+  if (!state.settings.bgmOn) {
+    disarmBgmUnlock();
     return;
   }
-  const running = bgmPlaying && audioCtx && audioCtx.state === "running";
+  if (e && e.target && e.target.closest) {
+    if (e.target.closest("#bgmToggleBtn") || e.target.closest("#bgmOnChk") || e.target.closest("#openingStartBtn")) return;
+    const lbl = e.target.closest("label");
+    if (lbl && lbl.querySelector && lbl.querySelector("#bgmOnChk")) return;
+  }
+  const running = bgmPlaying && !!bgmTimer && audioCtx && audioCtx.state === "running";
   if (!running) {
-    startBgm(false);
-    // AudioContextがすぐrunningになったら解除
-    setTimeout(() => {
+    bgmPlaying = true;
+    const ctx = ensureAudio();
+    unlockSilentBuffer(ctx);
+    ensureBgmTimer(!bgmTimer);
+    if (bgmUnlockTimer) clearTimeout(bgmUnlockTimer);
+    bgmUnlockTimer = setTimeout(() => {
+      bgmUnlockTimer = null;
+      if (!openingActive && audioCtx && audioCtx.state === "running" && bgmPlaying && state.settings.bgmOn) {
+        ensureBgmTimer(false);
+        disarmBgmUnlock();
+      }
       updateBgmBtn();
-      if (audioCtx && audioCtx.state === "running") disarmBgmUnlock();
-    }, 120);
+    }, 150);
   } else {
     disarmBgmUnlock();
   }
@@ -4222,52 +4617,194 @@ function onBgmFirstGesture(e) {
 function armBgmUnlock() {
   if (bgmUnlockArmed) return;
   bgmUnlockArmed = true;
-  document.addEventListener("pointerdown", onBgmFirstGesture, true);
-  document.addEventListener("touchstart", onBgmFirstGesture, true);
-  document.addEventListener("click", onBgmFirstGesture, true);
-  document.addEventListener("keydown", onBgmFirstGesture, true);
+  BGM_GESTURE_EVENTS.forEach(ev => document.addEventListener(ev, onBgmFirstGesture, BGM_GESTURE_OPTS));
 }
 
 function disarmBgmUnlock() {
   if (!bgmUnlockArmed) return;
   bgmUnlockArmed = false;
-  document.removeEventListener("pointerdown", onBgmFirstGesture, true);
-  document.removeEventListener("touchstart", onBgmFirstGesture, true);
-  document.removeEventListener("click", onBgmFirstGesture, true);
-  document.removeEventListener("keydown", onBgmFirstGesture, true);
+  BGM_GESTURE_EVENTS.forEach(ev => document.removeEventListener(ev, onBgmFirstGesture, BGM_GESTURE_OPTS));
 }
 
 function tryAutoStartBgm() {
+  if (openingActive) return;
   if (!state.settings.bgmOn) {
+    disarmBgmUnlock();
     updateBgmBtn();
     return;
   }
+  bgmPlaying = true;
   armBgmUnlock();
   try {
-    ensureAudio();
-    if (audioCtx && audioCtx.state === "running") {
-      startBgm(false);
+    const ctx = ensureAudio();
+    if (ctx && ctx.state === "running") {
+      ensureBgmTimer(true);
       disarmBgmUnlock();
-    } else {
-      bgmPlaying = true;
-      updateBgmBtn();
     }
+    updateBgmBtn();
   } catch (e) {
     updateBgmBtn();
   }
+}
+
+function resumeBgmIfAllowed() {
+  if (openingActive || document.hidden || !state.settings.bgmOn || !bgmPlaying) return;
+  const ctx = ensureAudio();
+  if (ctx && ctx.state === "running") {
+    ensureBgmTimer(false);
+    disarmBgmUnlock();
+  } else {
+    armBgmUnlock();
+  }
+  updateBgmBtn();
 }
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     handleAppHide();
     if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
-  } else if (state.settings.bgmOn && bgmPlaying && !bgmTimer) {
-    ensureAudio();
-    const interval = (Number(state.settings.bgmTrack) || 0) === 0 ? 235 : 340;
-    bgmTimer = setInterval(scheduleBgmStep, interval);
-    updateBgmBtn();
+  } else {
+    resumeBgmIfAllowed();
   }
 });
+window.addEventListener("pageshow", resumeBgmIfAllowed);
+window.addEventListener("focus", resumeBgmIfAllowed);
+
+/* =========================================================
+ * 6.5 オープニング画面（案A：王道ゲームタイトル風）
+ * ========================================================= */
+function renderOpeningScreen() {
+  const overlay = document.getElementById("openingOverlay");
+  if (!overlay) return;
+  const stampedCnt = Object.keys(state.stamps).length;
+  const totalKm = getTotalRideKm();
+  const isFirstTime = stampedCnt === 0 && totalKm === 0;
+  const dsp = getDisplayStageInfo(totalKm);
+  const rName = state.rabbit.name || "あめちゃん";
+
+  let tierClass = "";
+  let sparkles = `<span style="opacity:0.9;">✨</span><span style="opacity:0.9;">✨</span>`;
+  let micchanMood = "smile";
+  if (dsp.idx === 5) {
+    tierClass = "tier-yankee";
+    sparkles = `<span>💢</span><span>⚡</span>`;
+    micchanMood = "stop";
+  } else if (dsp.idx >= 10) {
+    tierClass = "tier-cosmic";
+    sparkles = `<span>🌟</span><span>👑</span>`;
+    micchanMood = "celebrate";
+  } else if (dsp.idx >= 7) {
+    tierClass = "tier-high";
+    sparkles = `<span>👑</span><span>🌟</span>`;
+    micchanMood = "celebrate";
+  } else if (dsp.idx >= 2) {
+    tierClass = "tier-mid";
+    sparkles = `<span>✨</span><span>🍬</span>`;
+    micchanMood = "wink";
+  }
+
+  const stageNote = dsp.idx === 5
+    ? "「…なんやねん、べ、別に待ってへんし」"
+    : dsp.isCosmic && dsp.title
+    ? `✨ ${dsp.title} ✨`
+    : dsp.sub;
+
+  const progressHtml = isFirstTime
+    ? `<span>🌟 はじめまして！一緒に72ヶ所めぐろな！</span>`
+    : `<span>💮 ${stampedCnt} / 72 制覇</span><span style="opacity:0.55;">｜</span><span>🚲 ${totalKm.toFixed(1)} km</span>`;
+
+  overlay.innerHTML = `
+    <div class="op-leopard"></div>
+    <div class="op-inner">
+      <div class="op-sub-pill">🍬 みっちゃんの飴ちゃん＆うさぎスタンプ帳</div>
+      <div class="op-logo-wrap">
+        <div class="op-logo-top">🚲 OSAKA CYCLE RALLY</div>
+        <div class="op-logo-main">大阪<span class="op-logo-num">72</span><br>チャリ制覇！</div>
+      </div>
+      <div class="op-stage-card ${tierClass}">
+        <div class="op-stage-sparkles">${sparkles}</div>
+        <div class="op-duo">
+          <div class="op-char-m">${getMicchanSVG(micchanMood, 82)}</div>
+          <div class="op-char-r">${getRabbitSVG(dsp.idx, state.rabbit.fur, 98, dsp.cosmicLv)}</div>
+        </div>
+        <div class="op-rabbit-badge">🐰 ${escapeHtml(rName)} ｜ ${escapeHtml(dsp.displayName)}</div>
+        <div class="op-stage-note">${escapeHtml(stageNote)}</div>
+      </div>
+      <div class="op-progress-pill">${progressHtml}</div>
+      <button id="openingStartBtn" class="op-start-btn" type="button" onclick="startFromOpening()">▶ 出発する！</button>
+    </div>
+    <div class="op-leopard bottom"></div>
+  `;
+}
+
+function showOpeningOverlay() {
+  const overlay = document.getElementById("openingOverlay");
+  if (!overlay) return;
+  if (openingHideTimer) { clearTimeout(openingHideTimer); openingHideTimer = null; }
+  openingLeaving = false;
+  overlay.classList.remove("curtain-up");
+  overlay.style.display = "flex";
+}
+
+function startFromOpening() {
+  if (openingLeaving) return;
+  openingLeaving = true;
+  openingActive = false;
+
+  const btn = document.getElementById("openingStartBtn");
+  if (btn) btn.style.animation = "none";
+
+  // タップ内でiPhoneの音声制限を確実にアンロック
+  const ctx = ensureAudio();
+  unlockSilentBuffer(ctx);
+
+  // 自転車のベル風「チリン♪」
+  if (state.settings.seOn) {
+    playBikeBell();
+  }
+
+  // カーテンが上がるようにホーム画面を表示
+  const overlay = document.getElementById("openingOverlay");
+  if (overlay) {
+    overlay.classList.add("curtain-up");
+  }
+
+  // BGMがONならベルの余韻のあとすぐ再生スタート
+  if (openingBgmTimer) { clearTimeout(openingBgmTimer); openingBgmTimer = null; }
+  if (state.settings.bgmOn) {
+    bgmPlaying = true;
+    armBgmUnlock();
+    openingBgmTimer = setTimeout(() => {
+      openingBgmTimer = null;
+      if (document.hidden || !state.settings.bgmOn || openingActive) return;
+      const c = ensureAudio();
+      if (!bgmTimer) ensureBgmTimer(true);
+      if (c && c.state === "running") disarmBgmUnlock();
+      updateBgmBtn();
+    }, 220);
+  } else {
+    disarmBgmUnlock();
+    updateBgmBtn();
+  }
+
+  if (openingHideTimer) { clearTimeout(openingHideTimer); openingHideTimer = null; }
+  openingHideTimer = setTimeout(() => {
+    openingHideTimer = null;
+    if (overlay) {
+      overlay.style.display = "none";
+      overlay.classList.remove("curtain-up");
+    }
+    openingLeaving = false;
+  }, 560);
+}
+
+function previewOpeningScreen() {
+  playSfx("tap");
+  stopBgm(false);
+  openingActive = true;
+  renderOpeningScreen();
+  showOpeningOverlay();
+}
 
 /* =========================================================
  * 7. UI共通（タブ・モーダル・トースト・紙ふぶき）
@@ -4289,9 +4826,18 @@ let toastTimer = null;
 let pendingEvoTimer = null;
 let activeEvoCutscene = null;
 
-// 帰還モーダル / ルート編集モーダルの一時状態
+// 帰還モーダル / ルート編集モーダルの一時状態（仮リスト方式）
 let returnDraft = { dateStr: "", vias: [], query: "" };
-let routeEditorState = { dateStr: "", query: "" };
+let isRouteEditorOpen = false;
+let routeEditorState = {
+  dateStr: "",
+  query: "",
+  startCity: "",
+  returned: false,
+  steps: [],
+  dirty: false,
+  origExists: false
+};
 
 function clearEvoTimers() {
   if (pendingEvoTimer) {
@@ -4310,6 +4856,7 @@ function renderAllViews() {
   renderCandiesAndBadges();
   renderManualPicker();
   syncSettingsUI();
+  if (openingActive) renderOpeningScreen();
 }
 
 function switchTab(tab) {
@@ -4366,13 +4913,23 @@ function showToast(msg) {
 }
 
 function openModal(html) {
+  isRouteEditorOpen = false;
   document.getElementById("modalBox").innerHTML = html;
   document.getElementById("modalOverlay").classList.add("open");
 }
 
 function closeModal() {
   clearEvoTimers();
+  isRouteEditorOpen = false;
   document.getElementById("modalOverlay").classList.remove("open");
+}
+
+function onModalBackdropClick() {
+  if (isRouteEditorOpen && routeEditorState.dirty) {
+    showToast("未保存の変更があるで！「保存」か「変更を破棄」を押してな");
+    return;
+  }
+  closeModal();
 }
 
 function closeDetail() {
@@ -4831,7 +5388,7 @@ function openTheaterModal(epIdx = null) {
 }
 
 /* =========================================================
- * 9. 帰還モーダル ＆ ルート編集モーダル（町を選んで自動距離計算！）
+ * 9. 帰還モーダル ＆ ルート編集モーダル（仮リスト＋保存確定方式）
  * ========================================================= */
 function getSuggestedNeighborCities(fromId, excludeSet = new Set(), limit = 6) {
   const from = CITY_MAP[fromId];
@@ -4900,7 +5457,7 @@ function renderReturnModalContent() {
     </div>
 
     <div style="margin-bottom:8px;">
-      <div class="small-note" style="font-weight:800; margin-bottom:4px;">🔀 帰り道に別の町を通った？（タップで自動計算）</div>
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">🔀 帰り道に別の町を通った？（タップで仮追加）</div>
       <input id="retViaSearch" type="text" placeholder="通った町名・よみがなで検索（例：茨木）" value="${escapeHtml(query)}" oninput="onReturnViaSearch(this.value)" style="width:100%; margin-bottom:6px;">
       <div id="retViaPickList"></div>
     </div>
@@ -5000,27 +5557,42 @@ function execReturnHome() {
   checkRabbitEvolution(prevTotalKm, newTotalKm);
 }
 
-// --- フルルート編集モーダル（往路・道中・帰路・フリーライド全対応） ---
+// --- フルルート編集モーダル（仮リスト方式：保存ボタンを押すまで距離に加算されない） ---
 function openRouteEditorModal(dateStr = null) {
   const targetDate = dateStr || getTodayStr();
-  routeEditorState = { dateStr: targetDate, query: "" };
+  const existing = state.dayRoutes && state.dayRoutes[targetDate];
+  const startCity = (existing && CITY_MAP[existing.startCity]) ? existing.startCity : (state.settings.startCity || "osaka-miyakojima");
+  const steps = (existing && Array.isArray(existing.steps))
+    ? sanitizeRouteSteps(existing.steps.map(s => ({ id: s.id, kind: s.kind })), startCity)
+    : [];
+  const returned = existing ? !!existing.returned : false;
+
+  routeEditorState = {
+    dateStr: targetDate,
+    query: "",
+    startCity,
+    returned,
+    steps,
+    dirty: false,
+    origExists: !!(existing && Array.isArray(existing.steps) && existing.steps.length > 0)
+  };
   renderRouteEditorContent();
 }
 
 function renderRouteEditorContent() {
-  const { dateStr, query } = routeEditorState;
-  const bd = getDateRouteBreakdown(dateStr);
-  const startId = bd.startCity;
-  const startCity = CITY_MAP[startId];
+  const { dateStr, query, startCity, returned, steps, dirty, origExists } = routeEditorState;
+  const origBd = getDateRouteBreakdown(dateStr);
+  const bd = calcRouteBreakdownFromValues(dateStr, startCity, steps, returned);
+  const startCityObj = CITY_MAP[bd.startCity];
   const dateLabel = dateStr === getTodayStr() ? "今日" : dateStr.replace(/-/g, "/");
-  const isToday = dateStr === getTodayStr();
+  const diffKm = round1(bd.totalKm - origBd.totalKm);
 
   let rowsHtml = "";
   if (!bd.hasAnyStep) {
-    rowsHtml = `<div class="small-note" style="text-align:center; padding:12px; background:#FFF8EC; border-radius:12px; margin-bottom:8px;">まだ町が入ってないで！下から走った町を選んで追加してな（スタンプを押さずに走った町もOK！）</div>`;
+    rowsHtml = `<div class="small-note" style="text-align:center; padding:12px; background:#FFF8EC; border-radius:12px; margin-bottom:8px;">まだ町が入ってないで！下から走った町を選んで仮追加してな（保存ボタンを押すまで距離は変わりません）</div>`;
   } else {
     rowsHtml += `<div class="route-seg-row" style="background:#F4DFB6; border-color:#C89B54;">
-      <div style="font-size:12px; font-weight:900;">🏠 出発：${escapeHtml(startCity.name)}</div>
+      <div style="font-size:12px; font-weight:900;">🏠 出発：${escapeHtml(startCityObj.name)}</div>
       <span class="pill pill-leopard" style="font-size:9px;">自宅</span>
     </div>`;
     bd.steps.forEach((st, i) => {
@@ -5054,7 +5626,7 @@ function renderRouteEditorContent() {
       rowsHtml += `
         <div class="route-seg-leg"><span>↓</span><span>+${lastSeg ? lastSeg.km.toFixed(1) : "0.0"} km</span></div>
         <div class="route-seg-row" style="background:#EEFBF3; border-color:#81C784;">
-          <div style="font-size:12px; font-weight:900; color:#1B6B3B;">🏠 帰還：${escapeHtml(startCity.name)}</div>
+          <div style="font-size:12px; font-weight:900; color:#1B6B3B;">🏠 帰還：${escapeHtml(startCityObj.name)}</div>
           <span class="pill pill-green" style="font-size:9px;">フル完了</span>
         </div>
       `;
@@ -5067,19 +5639,41 @@ function renderRouteEditorContent() {
 
   const extraKm = getExtraRideKm(dateStr);
   const totalWithExtra = round1(bd.totalKm + extraKm);
+  const diffBadge = (dirty && diffKm !== 0)
+    ? ` <span class="pill ${diffKm > 0 ? "pill-magenta" : "pill-soda"}" style="font-size:9.5px;">${diffKm > 0 ? `+${diffKm.toFixed(1)}` : diffKm.toFixed(1)} km</span>`
+    : "";
+
+  let saveBtnLabel = "💾 このルートで保存";
+  let saveDisabled = false;
+  let saveBtnClass = "btn-green";
+  if (!bd.hasAnyStep && !origExists) {
+    saveBtnLabel = "町を追加すると保存できます";
+    saveDisabled = true;
+  } else if (!bd.hasAnyStep && origExists) {
+    saveBtnLabel = "🗑️ ルートを削除して保存";
+    saveBtnClass = "btn-danger";
+  } else if (diffKm > 0) {
+    saveBtnLabel = `💾 このルートで保存（+${diffKm.toFixed(1)}km）`;
+  } else if (diffKm < 0) {
+    saveBtnLabel = `💾 このルートで保存（${diffKm.toFixed(1)}km）`;
+  }
 
   openModal(`
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
       <span style="font-size:15px; font-weight:900; color:var(--purple-dark);">🗺️ ルート編集（${escapeHtml(dateLabel)}）</span>
-      <button class="sheet-close" type="button" onclick="closeModal()">×</button>
+      <button class="sheet-close" type="button" onclick="closeModal()" aria-label="閉じる">×</button>
     </div>
+    ${dirty ? `<div class="draft-banner"><span>⚠️</span><span>まだ保存されていません。「保存」を押したときだけ距離に反映されます。</span></div>` : ""}
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; background:#FAF3FF; border:1.5px solid #D8B4FE; border-radius:12px; padding:8px 10px; margin-bottom:8px;">
       <div>
-        <div class="small-note" style="font-weight:800; color:var(--purple-dark);">ルート距離${bd.returned ? "（往復フル）" : "（現在・未帰還）"}</div>
-        <div style="font-size:18px; font-weight:900; color:var(--purple-dark);">${bd.totalKm.toFixed(1)} km${extraKm > 0 ? ` <span class="small-note">(調整込${totalWithExtra.toFixed(1)}km)</span>` : ""}</div>
+        <div class="small-note" style="font-weight:800; color:var(--purple-dark);">ルート距離プレビュー${bd.returned ? "（往復フル）" : "（未帰還）"}</div>
+        <div style="font-size:18px; font-weight:900; color:var(--purple-dark); display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+          <span>${bd.totalKm.toFixed(1)} km</span>${diffBadge}
+          ${extraKm > 0 ? `<span class="small-note">(調整込${totalWithExtra.toFixed(1)}km)</span>` : ""}
+        </div>
       </div>
       ${bd.hasAnyStep ? `
-        <button class="btn ${bd.returned ? "btn-soft" : "btn-green"} btn-xs" type="button" onclick="toggleRouteReturned('${dateStr}')">
+        <button class="btn ${bd.returned ? "btn-soft" : "btn-green"} btn-xs" type="button" onclick="toggleRouteReturned()">
           ${bd.returned ? "未帰還に戻す" : "🏠 帰還済みにする"}
         </button>
       ` : ""}
@@ -5088,14 +5682,16 @@ function renderRouteEditorContent() {
     <div style="margin-bottom:10px;">${rowsHtml}</div>
 
     <div class="divider"></div>
-    <div style="margin-bottom:8px;">
-      <div class="small-note" style="font-weight:800; margin-bottom:4px;">➕ 経由・別ルートで通った町を追加（スタンプは消費しません）</div>
+    <div style="margin-bottom:10px;">
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">➕ 経由・別ルートで通った町を仮追加（スタンプは消費しません）</div>
       <input id="reViaSearch" type="text" placeholder="町名・よみがなで検索して追加" value="${escapeHtml(query)}" oninput="onRouteEditorSearch(this.value)" style="width:100%; margin-bottom:6px;">
       <div id="reViaPickList"></div>
     </div>
-    <button class="btn btn-purple btn-block btn-sm" type="button" onclick="closeModal()">編集を閉じる（自動保存済み）</button>
-    ${isToday ? `<div class="small-note" style="text-align:center; margin-top:6px;">※ 順番は ↑ ↓ でいつでも入れ替えできるで！スタンプ削除は各町の詳細から。</div>` : ""}
+
+    <button class="btn ${saveBtnClass} btn-block" type="button" ${saveDisabled ? "disabled" : ""} onclick="saveRouteEditor()" style="margin-bottom:6px;">${saveBtnLabel}</button>
+    <button class="btn btn-soft btn-xs btn-block" type="button" onclick="closeModal()">${dirty ? "変更を破棄して閉じる" : "とじる"}</button>
   `);
+  isRouteEditorOpen = true;
   renderRouteEditorPickListOnly();
 }
 
@@ -5107,8 +5703,8 @@ function onRouteEditorSearch(val) {
 function renderRouteEditorPickListOnly() {
   const box = document.getElementById("reViaPickList");
   if (!box) return;
-  const { dateStr, query } = routeEditorState;
-  const bd = getDateRouteBreakdown(dateStr);
+  const { dateStr, startCity, steps, returned, query } = routeEditorState;
+  const bd = calcRouteBreakdownFromValues(dateStr, startCity, steps, returned);
   const lastId = bd.steps.length > 0 ? bd.steps[bd.steps.length - 1].id : bd.startCity;
   const q = (query || "").trim().toLowerCase();
 
@@ -5139,70 +5735,91 @@ function renderRouteEditorPickListOnly() {
 }
 
 function addRouteViaStep(cityId) {
-  const { dateStr } = routeEditorState;
   if (!CITY_MAP[cityId]) return;
-  const prevTotalKm = getTotalRideKm();
-  const isNewFreeRide = !(state.dayRoutes && state.dayRoutes[dateStr]);
-  const route = ensureDayRouteObj(dateStr, false);
-  // 既に帰還済みの日に追加する場合は、帰り道ルートとして自然に追加（returned維持）
-  route.steps.push({ id: cityId, kind: "via" });
-  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
-  syncStampAutoKmForDate(dateStr);
-  saveState(true);
-  playSfx("hop");
-  renderAllViews();
+  routeEditorState.steps.push({ id: cityId, kind: "via" });
+  routeEditorState.steps = sanitizeRouteSteps(routeEditorState.steps, routeEditorState.startCity);
+  routeEditorState.dirty = true;
   routeEditorState.query = "";
+  playSfx("tap");
   renderRouteEditorContent();
-  const newTotalKm = getTotalRideKm();
-  if (isNewFreeRide) showToast(`「${CITY_MAP[cityId].name}」をルートに追加したで！`);
-  if (newTotalKm > prevTotalKm && getRabbitStageInfo(newTotalKm).idx > getRabbitStageInfo(prevTotalKm).idx) {
-    checkRabbitEvolution(prevTotalKm, newTotalKm);
-  }
 }
 
 function moveRouteStep(idx, dir) {
-  const { dateStr } = routeEditorState;
-  const route = state.dayRoutes && state.dayRoutes[dateStr];
-  if (!route) return;
   const target = idx + dir;
-  if (target < 0 || target >= route.steps.length) return;
-  const tmp = route.steps[idx];
-  route.steps[idx] = route.steps[target];
-  route.steps[target] = tmp;
-  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
-  syncStampAutoKmForDate(dateStr);
-  saveState(true);
+  if (target < 0 || target >= routeEditorState.steps.length) return;
+  const tmp = routeEditorState.steps[idx];
+  routeEditorState.steps[idx] = routeEditorState.steps[target];
+  routeEditorState.steps[target] = tmp;
+  routeEditorState.steps = sanitizeRouteSteps(routeEditorState.steps, routeEditorState.startCity);
+  routeEditorState.dirty = true;
   playSfx("tap");
-  renderAllViews();
   renderRouteEditorContent();
 }
 
 function removeRouteStep(idx) {
-  const { dateStr } = routeEditorState;
-  const route = state.dayRoutes && state.dayRoutes[dateStr];
-  if (!route || !route.steps[idx] || route.steps[idx].kind === "stamp") return;
-  route.steps.splice(idx, 1);
-  cleanupEmptyRoute(dateStr);
-  syncStampAutoKmForDate(dateStr);
-  saveState(true);
+  const target = routeEditorState.steps[idx];
+  if (!target || target.kind === "stamp") return;
+  routeEditorState.steps.splice(idx, 1);
+  routeEditorState.steps = sanitizeRouteSteps(routeEditorState.steps, routeEditorState.startCity);
+  routeEditorState.dirty = true;
   playSfx("tap");
-  renderAllViews();
   renderRouteEditorContent();
 }
 
-function toggleRouteReturned(dateStr) {
-  const route = state.dayRoutes && state.dayRoutes[dateStr];
-  if (!route) return;
+function toggleRouteReturned() {
+  routeEditorState.returned = !routeEditorState.returned;
+  routeEditorState.dirty = true;
+  playSfx("tap");
+  renderRouteEditorContent();
+}
+
+function saveRouteEditor() {
+  const { dateStr, startCity, returned, steps, origExists } = routeEditorState;
   const prevTotalKm = getTotalRideKm();
-  route.returned = !route.returned;
+  const prevDayKm = getDateRouteBreakdown(dateStr).totalKm;
+  const cleanSteps = sanitizeRouteSteps(steps, startCity);
+
+  if (cleanSteps.length === 0) {
+    if (!origExists) {
+      showToast("先に町を1つ以上追加してな！");
+      return;
+    }
+    if (state.dayRoutes && state.dayRoutes[dateStr]) {
+      delete state.dayRoutes[dateStr];
+    }
+  } else {
+    if (!state.dayRoutes || typeof state.dayRoutes !== "object") state.dayRoutes = {};
+    state.dayRoutes[dateStr] = {
+      startCity: CITY_MAP[startCity] ? startCity : (state.settings.startCity || "osaka-miyakojima"),
+      returned: !!returned,
+      steps: cleanSteps
+    };
+  }
+
   syncStampAutoKmForDate(dateStr);
   saveState(true);
-  playSfx(route.returned ? "fanfare" : "tap");
-  renderAllViews();
-  renderRouteEditorContent();
+
+  const newDayKm = getDateRouteBreakdown(dateStr).totalKm;
+  const diffKm = round1(newDayKm - prevDayKm);
   const newTotalKm = getTotalRideKm();
-  showToast(route.returned ? "🏠 帰還済みに切り替えたで（往復フル計算）！" : "🚲 未帰還（往路のみ）に戻したで");
-  if (route.returned && getRabbitStageInfo(newTotalKm).idx > getRabbitStageInfo(prevTotalKm).idx) {
+
+  playSfx(diffKm > 0 ? "hop" : "tap");
+  closeModal();
+  renderAllViews();
+
+  if (cleanSteps.length === 0) {
+    showToast("ルートを削除したで");
+  } else if (diffKm > 0) {
+    showToast(`💾 ルートを保存したで！（+${diffKm.toFixed(1)}km）`);
+  } else if (diffKm < 0) {
+    showToast(`💾 ルートを保存したで！（${diffKm.toFixed(1)}km）`);
+  } else {
+    showToast("💾 ルートを保存したで！");
+  }
+
+  const prevSt = getRabbitStageInfo(prevTotalKm);
+  const nextSt = getRabbitStageInfo(newTotalKm);
+  if (newTotalKm > prevTotalKm && (nextSt.idx > prevSt.idx || (nextSt.isCosmic && nextSt.cosmicLv > prevSt.cosmicLv))) {
     checkRabbitEvolution(prevTotalKm, newTotalKm);
   }
 }
@@ -5352,13 +5969,12 @@ function renderHome() {
     </div>`;
   });
 
-  // 本日のルート＆帰還操作ボックス
+  // 本日のルート＆帰還操作ボックス（案A：未出発時はスッキリ案内のみ）
   if (!todayBd.hasAnyStep) {
     extraHtml += `<div class="route-status-box">
-      <div class="small-note" style="font-weight:800; color:var(--purple-dark); margin-bottom:6px;">
+      <div class="small-note" style="font-weight:800; color:var(--purple-dark);">
         💡 目的地に着いたら<strong>「到着！」で片道（往路）</strong>、帰ったら<strong>「帰還！」で残り半分（復路）</strong>を加算するで！
       </div>
-      <button class="btn btn-soft btn-xs btn-block" type="button" onclick="openRouteEditorModal('${todayStr}')">➕ スタンプなしの町を走る（経由・フリーライド記録）</button>
     </div>`;
   } else if (!todayBd.returned) {
     extraHtml += `<div class="route-status-box active-ride">
@@ -5941,7 +6557,7 @@ function renderMapAndList() {
 }
 
 /* =========================================================
- * 13. 詳細シート＆スタンプ押印（到着＝往路半分 / 過去日連動）
+ * 13. 詳細シート＆スタンプ押印（到着＝往路半分 / 誤タップ確認）
  * ========================================================= */
 function openDetail(cityId) {
   const c = CITY_MAP[cityId];
@@ -6042,16 +6658,11 @@ function onDetailDateChange(cityId) {
 function addStampToDayRoute(cityId, dateVal) {
   const isPast = dateVal < getTodayStr();
   const route = ensureDayRouteObj(dateVal, isPast);
-  // 既に経由で入っていれば stamp に昇格（二重カウント防止）
   const viaIdx = route.steps.findIndex(st => st.id === cityId && st.kind === "via");
   if (viaIdx >= 0) {
     route.steps[viaIdx].kind = "stamp";
-    if (!isPast && route.returned) {
-      // 帰還後の再出発ではないのでそのまま
-    }
   } else {
     if (route.returned && route.steps.length > 0 && !isPast) {
-      // 今日は一旦帰還済みだったのに2ヶ所目へ出発した場合：一旦帰還マーカーを挟む
       route.steps.push({ id: route.startCity, kind: "home" });
       route.returned = false;
     }
@@ -6146,7 +6757,49 @@ function pressStamp(cityId, quickMode = false) {
   openRideResultModal(c, candy, prevTotalKm, addedKm, reachedCap, dateVal);
 }
 
+// ホーム枠「到着！押印」確認ポップアップ（誤タップ防止）
 function quickArriveSlot(cityId) {
+  const c = CITY_MAP[cityId];
+  if (!c) return;
+  const todayStr = getTodayStr();
+  if (state.stamps[cityId]) {
+    showToast("この町はすでにスタンプ済みやで！");
+    return;
+  }
+  const todayIds = getTodayStampedIds();
+  if (state.settings.dailyCap && todayIds.length >= 2) {
+    playSfx("brake");
+    showToast("はいそこまで〜！1日2ヶ所までやで");
+    return;
+  }
+  const estLegKm = calcNextLegKm(cityId, todayStr);
+  const bd = getDateRouteBreakdown(todayStr);
+  const startId = bd.hasAnyStep ? bd.startCity : (state.settings.startCity || "osaka-miyakojima");
+  const retKm = getLegKm(cityId, startId, cityId === startId);
+  const isRestart = bd.hasAnyStep && bd.returned;
+  const fromName = isRestart ? CITY_MAP[startId].name : CITY_MAP[bd.lastNodeId].name;
+
+  playSfx("tap");
+  openModal(`
+    <div style="text-align:center;">
+      <div class="pill pill-gold" style="margin-bottom:6px;">📍 到着確認</div>
+      <div style="font-size:20px; font-weight:900; margin:4px 0;">${c.motif} ${escapeHtml(c.name)}</div>
+      <div style="font-size:14.5px; font-weight:900; color:var(--purple-dark); margin-bottom:8px;">に到着しましたか？</div>
+      <div style="background:#FFF8EC; border:1.5px solid #E2BE84; border-radius:14px; padding:10px; margin-bottom:12px;">
+        <div style="font-size:11px; font-weight:800; color:var(--ink-sub); margin-bottom:3px;">${escapeHtml(fromName)} → ${escapeHtml(c.name)}${isRestart ? "（自宅から再出発）" : ""}</div>
+        <div style="font-size:21px; font-weight:900; color:var(--magenta);">+${estLegKm.toFixed(1)} km</div>
+        <div class="small-note" style="margin-top:3px;">到着で往路/区間分を加算します。<br>帰宅後に「🏠 帰還！」でさらに約 +${retKm.toFixed(1)} km 加算（経由追加もOK）。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:8px;">
+        <button class="btn btn-soft btn-sm" type="button" onclick="closeModal()">やめる</button>
+        <button class="btn btn-gold btn-sm" type="button" onclick="execQuickArriveSlot('${cityId}')">✅ 到着する！</button>
+      </div>
+    </div>
+  `);
+}
+
+function execQuickArriveSlot(cityId) {
+  closeModal();
   pressStamp(cityId, true);
 }
 
@@ -6725,6 +7378,8 @@ document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
 function syncSettingsUI() {
   document.getElementById("startCitySel").value = state.settings.startCity || "osaka-miyakojima";
   document.getElementById("limitCapChk").checked = !!state.settings.dailyCap;
+  const opChk = document.getElementById("showOpeningChk");
+  if (opChk) opChk.checked = state.settings.showOpening !== false;
   const bgmChk = document.getElementById("bgmOnChk");
   if (bgmChk) bgmChk.checked = !!state.settings.bgmOn;
   document.getElementById("bgmTrackSel").value = String(state.settings.bgmTrack || 0);
@@ -6745,6 +7400,8 @@ function onStartCityChange() {
 
 function onRuleChange() {
   state.settings.dailyCap = document.getElementById("limitCapChk").checked;
+  const opChk = document.getElementById("showOpeningChk");
+  if (opChk) state.settings.showOpening = opChk.checked;
   state.settings.seOn = document.getElementById("seToggleChk").checked;
   saveState(true);
   renderHome();
@@ -6754,7 +7411,7 @@ function onBgmEnabledChange() {
   const on = document.getElementById("bgmOnChk").checked;
   if (on) {
     armBgmUnlock();
-    startBgm(true);
+    startBgm(true, true);
   } else {
     disarmBgmUnlock();
     stopBgm(true);
@@ -6766,7 +7423,7 @@ function onBgmSettingChange() {
   state.settings.bgmVol = Number(document.getElementById("bgmVolRange").value) || 35;
   document.getElementById("bgmVolLabel").textContent = `${state.settings.bgmVol}%`;
   saveState(true);
-  if (bgmPlaying && state.settings.bgmOn) startBgm(false);
+  if (bgmPlaying && state.settings.bgmOn && !openingActive) startBgm(false);
 }
 
 function setMapLine(line) {
@@ -6805,7 +7462,13 @@ function bootApp() {
     setMicchan("smile", "あんた、今日もええ天気やで！ちょっとそこまで走ってきぃや〜");
     renderAllViews();
     syncPresetButtons();
-    tryAutoStartBgm();
+    if (state.settings.showOpening !== false) {
+      openingActive = true;
+      renderOpeningScreen();
+      showOpeningOverlay();
+    } else {
+      tryAutoStartBgm();
+    }
     initBackupPersistence();
   } catch (err) {
     console.error("初期化エラー:", err);
