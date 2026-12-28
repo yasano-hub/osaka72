@@ -442,6 +442,131 @@
   .hill-2 { background: #FFF2CC; color: #8A5A00; }
   .hill-3 { background: #FFE2E2; color: #B71C1C; }
 
+  /* ホーム画面 マイ拠点ピル */
+  .home-base-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .home-base-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    background: #FFF6E3;
+    border: 1.5px solid #DEC8A4;
+    border-radius: 999px;
+    padding: 4px 11px 4px 9px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s;
+  }
+
+  .home-base-pill:active {
+    transform: scale(0.97);
+    background: #FFEDCC;
+  }
+
+  .home-base-pill .hbp-name {
+    color: var(--purple-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .home-base-pill .hbp-pref {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+
+  /* 設定タブ マイ拠点選択ボタン */
+  .base-picker-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 11px;
+    background: #FFFCF6;
+    border: 1.5px solid #DEC8A4;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .base-picker-btn:active {
+    background: #FFF3DA;
+    border-color: var(--purple);
+  }
+
+  /* マイ拠点選択モーダル */
+  .base-privacy-note {
+    background: #F4F9FF;
+    border: 1px solid #C5DFF8;
+    color: #1F4E79;
+    border-radius: 10px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .base-group-head {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--purple-dark);
+    padding: 7px 4px 4px;
+    border-bottom: 1.5px solid #EFE2CC;
+    background: #FFFDF8;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .base-item-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 6px;
+    border: none;
+    border-bottom: 1px solid #F3E9D8;
+    background: transparent;
+    font-family: inherit;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .base-item-row:active {
+    background: #FFF3DA;
+  }
+
+  .base-item-row.current {
+    background: #FAF3FF;
+    border-radius: 10px;
+    border-bottom-color: transparent;
+    margin: 2px 0;
+  }
+
   /* ボタン */
   .btn {
     display: inline-flex;
@@ -2415,12 +2540,13 @@
       <!-- セーブ控え忘れリマインド（該当時のみ表示） -->
       <div id="backupReminderArea" style="display:none;"></div>
 
-      <!-- 本日のライド枠（1日2市区町村まで）＋ルート・帰還 -->
+      <!-- 本日のライド枠（1日2市区町村まで）＋マイ拠点＋ルート・帰還 -->
       <div class="card">
-        <div class="card-title-row">
+        <div class="card-title-row" style="margin-bottom:6px;">
           <div class="card-title">🚩 本日のライド枠 <span id="homeTodayBadge" class="pill pill-purple">0/2</span></div>
           <button class="btn btn-soft btn-xs" type="button" onclick="openManualPickerModal(null)">✋ 選ぶ</button>
         </div>
+        <div id="homeBasePillRow" class="home-base-row"></div>
         <div id="todaySlotsArea"></div>
       </div>
 
@@ -2494,7 +2620,7 @@
             <button id="presetGourmet" class="preset-btn" type="button" onclick="applyDecidePreset('gourmet')">🍜 グルメ気まま<br>(〜15km)</button>
             <button id="presetLong" class="preset-btn active" type="button" onclick="applyDecidePreset('long')">🔥 ガチ遠征OK<br>(全距離72)</button>
           </div>
-          <div class="small-note" style="margin-bottom:4px; font-weight:800;">出発地からの片道目安距離</div>
+          <div class="small-note" style="margin-bottom:4px; font-weight:800;">マイ拠点からの片道目安距離</div>
           <div id="distChips" class="chip-row" style="margin-bottom:8px;"></div>
           <div class="small-note" style="margin-bottom:4px; font-weight:800;">エリア</div>
           <div id="decideRegionChips" class="chip-row" style="margin-bottom:8px;"></div>
@@ -2663,10 +2789,14 @@
         </div>
 
         <div class="card" style="margin-bottom:12px;">
-          <div class="card-title" style="margin-bottom:8px;">🏠 起点・ルール設定</div>
+          <div class="card-title" style="margin-bottom:8px;">🏠 マイ拠点・ルール設定</div>
           <div style="margin-bottom:10px;">
-            <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">出発地（自宅エリア）</label>
-            <select id="startCitySel" onchange="onStartCityChange()" style="width:100%;"></select>
+            <div class="small-note" style="font-weight:800; margin-bottom:4px;">マイ拠点（出発・帰還エリア）</div>
+            <button id="startCityPickerBtn" class="base-picker-btn" type="button" onclick="openBasePickerModal(false)">
+              <span id="startCityPickerLabel" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🏠 大阪市｜都島区</span>
+              <span class="pill pill-purple" style="font-size:10px; flex-shrink:0;">変更する ▾</span>
+            </button>
+            <div class="small-note" style="margin-top:4px;">※ 番地・住所は不要。選ぶのはエリアだけで、このスマホ内にのみ保存されます（兵庫・京都・奈良・和歌山の主要エリアも選択OK）。</div>
           </div>
           <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:10px;">
             <span>1日2市区町村までのストッパー</span>
@@ -2700,7 +2830,7 @@
             </label>
             <input id="bgmVolRange" type="range" min="5" max="100" value="35" oninput="onBgmSettingChange()" style="width:100%; accent-color:var(--purple);">
           </div>
-          <label style="display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:800; cursor:pointer;">
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer;">
             <span>効果音（SE・ベル音）を鳴らす</span>
             <input id="seToggleChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
           </label>
@@ -2748,10 +2878,17 @@
 
 <script>
 /* =========================================================
- * 1. 大阪府9エリア・サイクルライン5種・全72市区町村フルデータ
+ * 1. 大阪府9エリア・サイクルライン5種・全72市区町村＋府外マイ拠点候補
  * ========================================================= */
 const REGIONS = [
   "大阪市", "堺市", "豊能", "三島", "北河内", "中河内", "南河内", "泉北", "泉南"
+];
+
+const OUT_PREFS = [
+  { key: "兵庫", label: "兵庫県" },
+  { key: "京都", label: "京都府" },
+  { key: "奈良", label: "奈良県" },
+  { key: "和歌山", label: "和歌山県" }
 ];
 
 const CYCLE_LINES = [
@@ -2760,7 +2897,7 @@ const CYCLE_LINES = [
 
 const CITIES = [
   // --- 大阪市（24区） ---
-  { id:"osaka-miyakojima", name:"都島区", ruby:"みやこじまく", region:"大阪市", type:"政令市・区", lat:34.7024, lng:135.5282, hill:1, motif:"🌸", color:"#D81B60", spots:["毛馬桜之宮公園","大川プロムナード"], gourmet:["京橋立ち飲み","都島の町中華"], tip:"今回の出発点やで！大川沿いの朝ポタは気持ちええぞ〜", cycleLines:["淀川CR"], neighbors:["osaka-kita","osaka-asahi","osaka-joto","osaka-chuo"] },
+  { id:"osaka-miyakojima", name:"都島区", ruby:"みやこじまく", region:"大阪市", type:"政令市・区", lat:34.7024, lng:135.5282, hill:1, motif:"🌸", color:"#D81B60", spots:["毛馬桜之宮公園","大川プロムナード"], gourmet:["京橋立ち飲み","都島の町中華"], tip:"大川沿いの朝ポタはほんま気持ちええぞ〜！", cycleLines:["淀川CR"], neighbors:["osaka-kita","osaka-asahi","osaka-joto","osaka-chuo"] },
   { id:"osaka-kita", name:"北区", ruby:"きたく", region:"大阪市", type:"政令市・区", lat:34.7055, lng:135.4983, hill:1, motif:"🏙️", color:"#C2185B", spots:["中之島公園","天神橋筋商店街"], gourmet:["中崎町カフェ","天満のたこ焼き"], tip:"中之島バラ園まわりは平坦で写真映えバッチリや！", cycleLines:["淀川CR"], neighbors:["osaka-miyakojima","osaka-fukushima","osaka-chuo","osaka-yodogawa"] },
   { id:"osaka-fukushima", name:"福島区", ruby:"ふくしまく", region:"大阪市", type:"政令市・区", lat:34.6967, lng:135.4748, hill:1, motif:"🍜", color:"#AD1457", spots:["淀川河川公園","ほたるまち"], gourmet:["福島ラーメン激戦区","路地裏バル"], tip:"グルメ激戦区やから、走りすぎたらご褒美食べすぎ注意やで！", cycleLines:["淀川CR","なにわ自転車道"], neighbors:["osaka-kita","osaka-konohana","osaka-nishi","osaka-nishiyodogawa"] },
   { id:"osaka-konohana", name:"此花区", ruby:"このはなく", region:"大阪市", type:"政令市・区", lat:34.6822, lng:135.4517, hill:1, motif:"🎡", color:"#880E4F", spots:["舞洲シーサイド","此花大橋"], gourmet:["ベイエリアハンバーガー","島カフェ"], tip:"舞洲一周は信号少なめで海風が最高や〜！", cycleLines:["ベイサイド・舞洲"], neighbors:["osaka-fukushima","osaka-nishiyodogawa","osaka-minato"] },
@@ -2776,7 +2913,7 @@ const CITIES = [
   { id:"osaka-higashinari", name:"東成区", ruby:"ひがしなりく", region:"大阪市", type:"政令市・区", lat:34.6744, lng:135.5453, hill:1, motif:"🛍️", color:"#7B1FA2", spots:["玉造稲荷神社","緑橋〜今里エリア"], gourmet:["鶴橋キムチ・韓国グルメ","町うどん"], tip:"路地が多くて探検気分！歩行者優先でゆっくり行こか", cycleLines:[], neighbors:["osaka-chuo","osaka-joto","osaka-ikuno","osaka-tennoji","higashiosaka"] },
   { id:"osaka-ikuno", name:"生野区", ruby:"いくのく", region:"大阪市", type:"政令市・区", lat:34.6529, lng:135.5393, hill:1, motif:"🥘", color:"#6A1B9A", spots:["御幸通商店街","巽神社"], gourmet:["コリアタウン食べ歩き","チヂミ"], tip:"食べ歩きスポットがいっぱいやから駐輪場所をチェックしときや", cycleLines:[], neighbors:["osaka-tennoji","osaka-higashinari","osaka-abeno","osaka-higashisumiyoshi","osaka-hirano","higashiosaka"] },
   { id:"osaka-asahi", name:"旭区", ruby:"あさひく", region:"大阪市", type:"政令市・区", lat:34.7235, lng:135.5446, hill:1, motif:"🌷", color:"#9C27B0", spots:["城北公園（菖蒲園）","千林商店街"], gourmet:["千林コロッケ","老舗喫茶店"], tip:"千林商店街は活気満点！自転車は降りて押して歩きや〜", cycleLines:["淀川CR"], neighbors:["osaka-miyakojima","osaka-joto","osaka-tsurumi","osaka-higashiyodogawa","moriguchi"] },
-  { id:"osaka-joto", name:"城東区", ruby:"じょうとうく", region:"大阪市", type:"政令市・区", lat:34.6968, lng:135.5472, hill:1, motif:"🚲", color:"#AB47BC", spots:["蒲生四丁目古民家エリア","城北川遊歩道"], gourmet:["がもよんイタリアン","ベーグル"], tip:"お隣の都島からスッと行けてカフェもめっちゃ多いで！", cycleLines:[], neighbors:["osaka-miyakojima","osaka-chuo","osaka-asahi","osaka-tsurumi","osaka-higashinari","higashiosaka"] },
+  { id:"osaka-joto", name:"城東区", ruby:"じょうとうく", region:"大阪市", type:"政令市・区", lat:34.6968, lng:135.5472, hill:1, motif:"🚲", color:"#AB47BC", spots:["蒲生四丁目古民家エリア","城北川遊歩道"], gourmet:["がもよんイタリアン","ベーグル"], tip:"城北川や下町エリアをスッと走れてカフェもめっちゃ多いで！", cycleLines:[], neighbors:["osaka-miyakojima","osaka-chuo","osaka-asahi","osaka-tsurumi","osaka-higashinari","higashiosaka"] },
   { id:"osaka-tsurumi", name:"鶴見区", ruby:"つるみく", region:"大阪市", type:"政令市・区", lat:34.7029, lng:135.5736, hill:1, motif:"🌻", color:"#5E35B1", spots:["花博記念公園鶴見緑地","風車の丘"], gourmet:["パーク内カフェ","焼きたてパン"], tip:"鶴見緑地は四季の花がほんま綺麗で何回行っても飽きへん！", cycleLines:[], neighbors:["osaka-asahi","osaka-joto","moriguchi","kadoma","daito","higashiosaka"] },
   { id:"osaka-abeno", name:"阿倍野区", ruby:"あべのく", region:"大阪市", type:"政令市・区", lat:34.6391, lng:135.5186, hill:2, motif:"🏢", color:"#512DA8", spots:["あべのハルカス","桃ヶ池公園"], gourmet:["昭和町レトロカフェ","どて焼き"], tip:"昭和町の長屋カフェ巡り、チャリだとめっちゃ楽しいで", cycleLines:[], neighbors:["osaka-tennoji","osaka-nishinari","osaka-sumiyoshi","osaka-higashisumiyoshi","osaka-ikuno"] },
   { id:"osaka-suminoe", name:"住之江区", ruby:"すみのえく", region:"大阪市", type:"政令市・区", lat:34.6095, lng:135.4819, hill:1, motif:"🚢", color:"#4527A0", spots:["大阪南港野鳥園","住之江公園"], gourmet:["粉浜商店街グルメ","港カフェ"], tip:"南港まで足を伸ばすと広い空と海が見れてスッキリするわ", cycleLines:["大和川CR","ベイサイド・舞洲"], neighbors:["osaka-taisho","osaka-nishinari","osaka-sumiyoshi","sakai-sakai"] },
@@ -2809,7 +2946,7 @@ const CITIES = [
   { id:"shimamoto", name:"島本町", ruby:"しまもとちょう", region:"三島", type:"町", lat:34.8837, lng:135.6629, hill:2, motif:"🥃", color:"#00838F", spots:["水無瀬神宮","サントリー山崎蒸溜所周辺"], gourmet:["名水そば","山崎駅カフェ"], tip:"大阪府の北東端や！名水スポットで涼んでから折り返そな", cycleLines:["淀川CR"], neighbors:["takatsuki","hirakata"] },
 
   // --- 北河内（7市） ---
-  { id:"moriguchi", name:"守口市", ruby:"もりぐちし", region:"北河内", type:"市", lat:34.7376, lng:135.5621, hill:1, motif:"🌉", color:"#F57C00", spots:["淀川河川公園守口地区","守口宿跡"], gourmet:["駅前ベーカリー","守口うどん"], tip:"都島からすぐお隣！サクッと朝ポタにも最高な町やで", cycleLines:["淀川CR"], neighbors:["osaka-asahi","osaka-tsurumi","osaka-higashiyodogawa","settsu","kadoma","neyagawa"] },
+  { id:"moriguchi", name:"守口市", ruby:"もりぐちし", region:"北河内", type:"市", lat:34.7376, lng:135.5621, hill:1, motif:"🌉", color:"#F57C00", spots:["淀川河川公園守口地区","守口宿跡"], gourmet:["駅前ベーカリー","守口うどん"], tip:"川沿いで市内からもスッと行けて、朝ポタにも最高な町やで！", cycleLines:["淀川CR"], neighbors:["osaka-asahi","osaka-tsurumi","osaka-higashiyodogawa","settsu","kadoma","neyagawa"] },
   { id:"kadoma", name:"門真市", ruby:"かどまし", region:"北河内", type:"市", lat:34.7393, lng:135.5867, hill:1, motif:"🪷", color:"#EF6C00", spots:["砂子水路","弁天池公園"], gourmet:["門真れんこん料理","町中華"], tip:"守口・寝屋川とセットで3市ハシゴしたくなるフラットさ！", cycleLines:[], neighbors:["osaka-tsurumi","moriguchi","neyagawa","daito"] },
   { id:"neyagawa", name:"寝屋川市", ruby:"ねやがわし", region:"北河内", type:"市", lat:34.7662, lng:135.6279, hill:1, motif:"🌙", color:"#E65100", spots:["寝屋川公園","打上川治水緑地"], gourmet:["寝屋川ラーメン","地元スイーツ"], tip:"治水緑地のメタセコイア並木は秋ライドに絶対おすすめやで", cycleLines:["淀川CR"], neighbors:["moriguchi","kadoma","settsu","takatsuki","hirakata","katano","shijonawate","daito"] },
   { id:"hirakata", name:"枚方市", ruby:"ひらかたし", region:"北河内", type:"市", lat:34.8143, lng:135.6497, hill:2, motif:"🎢", color:"#FB8C00", spots:["枚方T-SITE","淀川河川公園枚方地区"], gourmet:["くらわんか餅","川沿いベーカリー"], tip:"淀川CRの中間オアシスや！休憩に枚方宿のカフェ寄ってな", cycleLines:["淀川CR"], neighbors:["neyagawa","takatsuki","shimamoto","katano"] },
@@ -2845,15 +2982,75 @@ const CITIES = [
   { id:"izumisano", name:"泉佐野市", ruby:"いずみさのし", region:"泉南", type:"市", lat:34.4050, lng:135.3168, hill:1, motif:"🧅", color:"#009688", spots:["りんくう公園","関空連絡橋ビュー"], gourmet:["泉州タマネギ料理","青空市場海鮮"], tip:"りんくうのマーブルビーチ、夕焼け時は感動モノやで！", cycleLines:[], neighbors:["kaizuka","kumatori","tajiri"] },
   { id:"kumatori", name:"熊取町", ruby:"くまとりちょう", region:"泉南", type:"町", lat:34.4036, lng:135.3570, hill:2, motif:"🌸", color:"#26A69A", spots:["永楽ゆめの森公園","中家住宅"], gourmet:["つろぎカフェ","和菓子"], tip:"貝塚・泉佐野の間にある落ち着いた町や。ひと休みに最高やな", cycleLines:[], neighbors:["kaizuka","izumisano","sennan"] },
   { id:"tajiri", name:"田尻町", ruby:"たじりちょう", region:"泉南", type:"町", lat:34.3941, lng:135.2913, hill:1, motif:"✈️", color:"#00695C", spots:["田尻スカイブリッジ","田尻漁港"], gourmet:["朝市海鮮","穴子天ぷら"], tip:"飛行機を間近で見ながらの海沿いポタ、めっちゃ爽快や！", cycleLines:[], neighbors:["izumisano","sennan"] },
-  { id:"sennan", name:"泉南市", ruby:"せんなんし", region:"泉南", type:"市", lat:34.3652, lng:135.2747, hill:2, motif:"🌅", color:"#004D40", spots:["泉南ロングパーク","サザンぴあ"], gourmet:["ロングパークカフェ","泉州海鮮"], tip:"都島からは大遠征クラス！帰りのルートもしっかり決めとこな", cycleLines:[], neighbors:["tajiri","kumatori","hannan"] },
+  { id:"sennan", name:"泉南市", ruby:"せんなんし", region:"泉南", type:"市", lat:34.3652, lng:135.2747, hill:2, motif:"🌅", color:"#004D40", spots:["泉南ロングパーク","サザンぴあ"], gourmet:["ロングパークカフェ","泉州海鮮"], tip:"海沿いが気持ちええ！遠征の日は帰りのルートも決めとこな", cycleLines:[], neighbors:["tajiri","kumatori","hannan"] },
   { id:"hannan", name:"阪南市", ruby:"はんなんし", region:"泉南", type:"市", lat:34.3591, lng:135.2403, hill:2, motif:"🦀", color:"#3E2723", spots:["箱作海水浴場（ぴちぴちビーチ）","せんなん里海公園"], gourmet:["地魚ランチ","かき氷"], tip:"大阪の南端エリア突入や！うさぎの進化ゲージもグーンと伸びるで", cycleLines:[], neighbors:["sennan","misaki"] },
   { id:"misaki", name:"岬町", ruby:"みさきちょう", region:"泉南", type:"町", lat:34.3165, lng:135.1463, hill:3, motif:"🎣", color:"#263238", spots:["道の駅みさき","淡輪ときめきビーチ"], gourmet:["生しらす・海鮮丼","海辺カフェ"], tip:"ついに大阪府最南端の岬町！ここ来たらホンマに大拍手やで！！", cycleLines:[], neighbors:["hannan"] }
 ];
 
+// 大阪府外の主要エリア（マイ拠点専用・スタンプ対象72件には含めない）
+const OUT_OF_PREF_BASES = [
+  // 兵庫県
+  { id:"hyogo-amagasaki", name:"尼崎市", ruby:"あまがさきし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.7337, lng:135.4063, motif:"🏭" },
+  { id:"hyogo-nishinomiya", name:"西宮市", ruby:"にしのみやし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.7376, lng:135.3415, motif:"⚾" },
+  { id:"hyogo-itami", name:"伊丹市", ruby:"いたみし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.7844, lng:135.4012, motif:"✈️" },
+  { id:"hyogo-takarazuka", name:"宝塚市", ruby:"たからづかし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.8000, lng:135.3600, motif:"🎭" },
+  { id:"hyogo-kawanishi", name:"川西市", ruby:"かわにしし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.8300, lng:135.4175, motif:"🌳" },
+  { id:"hyogo-ashiya", name:"芦屋市", ruby:"あしやし", region:"兵庫", pref:"兵庫県", isOutOfPref:true, lat:34.7270, lng:135.3042, motif:"🌊" },
+  { id:"hyogo-kobe", name:"神戸市（三宮）", ruby:"こうべし さんのみや", region:"兵庫", pref:"兵庫県", isOutOfPref:true, mapName:"兵庫県神戸市三宮", lat:34.6913, lng:135.1830, motif:"⚓" },
+  // 京都府
+  { id:"kyoto-yawata", name:"八幡市", ruby:"やわたし", region:"京都", pref:"京都府", isOutOfPref:true, lat:34.8758, lng:135.7024, motif:"🎋" },
+  { id:"kyoto-kyotanabe", name:"京田辺市", ruby:"きょうたなべし", region:"京都", pref:"京都府", isOutOfPref:true, lat:34.8154, lng:135.7681, motif:"🍵" },
+  { id:"kyoto-nagaokakyo", name:"長岡京市", ruby:"ながおかきょうし", region:"京都", pref:"京都府", isOutOfPref:true, lat:34.9269, lng:135.6956, motif:"🌿" },
+  { id:"kyoto-kizugawa", name:"木津川市", ruby:"きづがわし", region:"京都", pref:"京都府", isOutOfPref:true, lat:34.7376, lng:135.8211, motif:"🚲" },
+  { id:"kyoto-uji", name:"宇治市", ruby:"うじし", region:"京都", pref:"京都府", isOutOfPref:true, lat:34.8842, lng:135.8000, motif:"🍃" },
+  { id:"kyoto-city", name:"京都市（京都駅）", ruby:"きょうとし きょうとえき", region:"京都", pref:"京都府", isOutOfPref:true, mapName:"京都府京都市京都駅", lat:34.9858, lng:135.7588, motif:"⛩️" },
+  // 奈良県
+  { id:"nara-ikoma", name:"生駒市", ruby:"いこまし", region:"奈良", pref:"奈良県", isOutOfPref:true, lat:34.6919, lng:135.7005, motif:"⛰️" },
+  { id:"nara-kashiba", name:"香芝市", ruby:"かしばし", region:"奈良", pref:"奈良県", isOutOfPref:true, lat:34.5416, lng:135.7016, motif:"🏞️" },
+  { id:"nara-katsuragi", name:"葛城市", ruby:"かつらぎし", region:"奈良", pref:"奈良県", isOutOfPref:true, lat:34.4878, lng:135.7145, motif:"🌸" },
+  { id:"nara-yamatokoriyama", name:"大和郡山市", ruby:"やまとこおりやまし", region:"奈良", pref:"奈良県", isOutOfPref:true, lat:34.6494, lng:135.7828, motif:"🐠" },
+  { id:"nara-nara", name:"奈良市（奈良駅）", ruby:"ならし ならえき", region:"奈良", pref:"奈良県", isOutOfPref:true, mapName:"奈良県奈良市", lat:34.6806, lng:135.8190, motif:"🦌" },
+  // 和歌山県
+  { id:"wakayama-hashimoto", name:"橋本市", ruby:"はしもとし", region:"和歌山", pref:"和歌山県", isOutOfPref:true, lat:34.3150, lng:135.6033, motif:"🍇" },
+  { id:"wakayama-iwade", name:"岩出市", ruby:"いわでし", region:"和歌山", pref:"和歌山県", isOutOfPref:true, lat:34.2564, lng:135.3119, motif:"🍑" },
+  { id:"wakayama-city", name:"和歌山市（和歌山駅）", ruby:"わかやまし わかやまえき", region:"和歌山", pref:"和歌山県", isOutOfPref:true, mapName:"和歌山県和歌山市", lat:34.2323, lng:135.1917, motif:"🍊" }
+];
+
 const CITY_MAP = {};
 CITIES.forEach(c => { CITY_MAP[c.id] = c; });
+const BASE_CITY_MAP = {};
+CITIES.forEach(c => { BASE_CITY_MAP[c.id] = c; });
+OUT_OF_PREF_BASES.forEach(c => { BASE_CITY_MAP[c.id] = c; });
+const ALL_BASE_PLACES = [...CITIES, ...OUT_OF_PREF_BASES];
+
 if (CITIES.length !== 72) {
   console.warn("警告: CITIES配列の件数が72ではありません:", CITIES.length);
+}
+
+function getBaseCity(id) {
+  return BASE_CITY_MAP[id] || CITY_MAP["osaka-miyakojima"];
+}
+
+function getAnyPlace(id) {
+  return CITY_MAP[id] || BASE_CITY_MAP[id] || null;
+}
+
+function getCityMapAddress(place) {
+  if (!place) return "大阪府都島区";
+  if (place.mapName) return place.mapName;
+  if (place.isOutOfPref) return (place.pref || "") + place.name;
+  return "大阪府" + place.name;
+}
+
+function getShortPlaceName(place) {
+  if (!place) return "";
+  return place.name.replace("堺市", "").replace(/（.*）/, "");
+}
+
+function formatBaseFullLabel(place) {
+  if (!place) return "大阪市｜都島区";
+  if (place.isOutOfPref) return `${place.pref}｜${place.name}`;
+  return `${place.region}｜${place.name}`;
 }
 
 /* =========================================================
@@ -2958,7 +3155,7 @@ const THEATER_EPISODES = [
 const MICCHAN_QUIPS = [
   "あんた、今日もええ天気やで！ちょっとそこまで走ってきぃや〜",
   "水分補給と飴ちゃん、絶対に忘れんとってな！",
-  "目的地に着いたら「到着！」で片道、おうち着いたら「帰還！」でフルやで！",
+  "目的地に着いたら「到着！」で片道、マイ拠点に着いたら「帰還！」でフルやで！",
   "別の町を通って帰ったら「経由」に入れといたら、きっちり計算するからな！",
   "向かい風の日は『ええ筋トレやな〜』って笑っとくのが一番や。",
   "信号待ちで飴ちゃん1粒、これが大阪のハイブリッド補給や！"
@@ -3278,10 +3475,14 @@ function haversineKm(lat1, lng1, lat2, lng2) {
 }
 
 function getRoadKmBetween(idA, idB) {
-  const a = CITY_MAP[idA];
-  const b = CITY_MAP[idB];
+  const a = getAnyPlace(idA);
+  const b = getAnyPlace(idB);
   if (!a || !b || idA === idB) return 0;
   return Math.round(haversineKm(a.lat, a.lng, b.lat, b.lng) * 1.3 * 10) / 10;
+}
+
+function isStartCity(cityId) {
+  return (state.settings.startCity || "osaka-miyakojima") === cityId;
 }
 
 function getDistFromStart(cityId) {
@@ -3292,6 +3493,18 @@ function estimateMinutes(km) {
   return Math.max(5, Math.round((km / 15) * 60));
 }
 
+function fmtDistPillText(cityId, mode = "short") {
+  if (isStartCity(cityId)) {
+    if (mode === "tile") return "🏠拠点";
+    if (mode === "short") return "🏠 マイ拠点";
+    return "地元ポタ（目安 約1km）";
+  }
+  const km = getDistFromStart(cityId);
+  if (mode === "tile") return `${km}km`;
+  if (mode === "short") return `約${km}km`;
+  return `片道目安 約${km.toFixed(1)}km（約${estimateMinutes(km)}分）`;
+}
+
 function sanitizeRouteSteps(steps, startCityId) {
   if (!Array.isArray(steps)) return [];
   const clean = [];
@@ -3300,9 +3513,11 @@ function sanitizeRouteSteps(steps, startCityId) {
     if (!s || typeof s !== "object") continue;
     const kind = (s.kind === "stamp" || s.kind === "via" || s.kind === "home") ? s.kind : "via";
     const id = kind === "home" ? startCityId : s.id;
-    if (!CITY_MAP[id]) continue;
     if (kind === "home") {
+      if (!BASE_CITY_MAP[id]) continue;
       if (clean.length === 0 || clean[clean.length - 1].kind === "home") continue;
+    } else {
+      if (!CITY_MAP[id]) continue;
     }
     clean.push({ id, kind });
   }
@@ -3333,6 +3548,7 @@ function createDefaultState() {
     },
     settings: {
       startCity: "osaka-miyakojima",
+      startCityConfigured: false,
       dailyCap: true,
       showOpening: true,
       bgmOn: true,
@@ -3381,10 +3597,17 @@ function normalizeState(raw) {
   }
   merged.rabbit.discovered = (rRaw.discovered && typeof rRaw.discovered === "object") ? Object.assign({}, rRaw.discovered) : { 0: getTodayStr() };
   merged.rabbit.equipStage = (typeof rRaw.equipStage === "number" && rRaw.equipStage >= 0 && rRaw.equipStage < RABBIT_STAGES.length) ? rRaw.equipStage : null;
-  merged.settings = Object.assign({}, base.settings, raw.settings || {});
-  if (!CITY_MAP[merged.settings.startCity]) merged.settings.startCity = "osaka-miyakojima";
-  merged.settings.bgmOn = (raw.settings && typeof raw.settings.bgmOn === "boolean") ? raw.settings.bgmOn : true;
-  merged.settings.showOpening = (raw.settings && typeof raw.settings.showOpening === "boolean") ? raw.settings.showOpening : true;
+  const sRaw = (raw.settings && typeof raw.settings === "object") ? raw.settings : {};
+  merged.settings = Object.assign({}, base.settings, sRaw);
+  if (!BASE_CITY_MAP[merged.settings.startCity]) merged.settings.startCity = "osaka-miyakojima";
+  merged.settings.bgmOn = (typeof sRaw.bgmOn === "boolean") ? sRaw.bgmOn : true;
+  merged.settings.showOpening = (typeof sRaw.showOpening === "boolean") ? sRaw.showOpening : true;
+  if (typeof sRaw.startCityConfigured === "boolean") {
+    merged.settings.startCityConfigured = sRaw.startCityConfigured;
+  } else {
+    // すでに記録がある既存ユーザーは自動で設定済み扱いにして初回画面を出さない
+    merged.settings.startCityConfigured = hasMeaningfulData(merged) || merged.settings.startCity !== "osaka-miyakojima";
+  }
   merged.meta = Object.assign({}, base.meta, raw.meta || {});
   if (typeof merged.meta.updatedAt !== "number" || isNaN(merged.meta.updatedAt)) {
     merged.meta.updatedAt = hasMeaningfulData(merged) ? 1 : 0;
@@ -3410,7 +3633,7 @@ function normalizeState(raw) {
     const existing = rawRoutes[d];
     const dStamps = stampsByDate[d] || [];
     if (existing && typeof existing === "object") {
-      const startCity = CITY_MAP[existing.startCity] ? existing.startCity : merged.settings.startCity;
+      const startCity = BASE_CITY_MAP[existing.startCity] ? existing.startCity : merged.settings.startCity;
       let steps = sanitizeRouteSteps(existing.steps, startCity);
       const stampedIds = new Set(dStamps.map(([cid]) => cid));
       steps = steps.filter(st => st.kind !== "stamp" || stampedIds.has(st.id));
@@ -3553,6 +3776,9 @@ async function initBackupPersistence() {
       const jsonStr = JSON.stringify(state);
       safeStorage.set(STORAGE_KEY, jsonStr);
       queueBackupWrites(jsonStr);
+      if (isBasePickerOpen && basePickerState.isOnboarding && state.settings.startCityConfigured) {
+        closeModal();
+      }
       renderAllViews();
       if (hasMeaningfulData(state)) {
         showToast(`🔄 ${best.source}から記録を自動復元したで！`);
@@ -3570,6 +3796,8 @@ async function initBackupPersistence() {
   } else {
     updateStorageDiagUI();
   }
+
+  maybeShowOnboardingBasePicker();
 }
 
 function getStorageRiskMessage() {
@@ -3691,7 +3919,7 @@ function ensureDayRouteObj(dateStr, defaultReturned = false) {
     };
   }
   const r = state.dayRoutes[dateStr];
-  if (!CITY_MAP[r.startCity]) r.startCity = state.settings.startCity || "osaka-miyakojima";
+  if (!BASE_CITY_MAP[r.startCity]) r.startCity = state.settings.startCity || "osaka-miyakojima";
   r.steps = sanitizeRouteSteps(r.steps, r.startCity);
   return r;
 }
@@ -3713,7 +3941,7 @@ function getLegKm(fromId, toId, isSelfLoopLeg = false) {
 
 function calcRouteBreakdownFromValues(dateStr, startCityRaw, stepsRaw, returnedRaw) {
   const fallbackStart = state.settings.startCity || "osaka-miyakojima";
-  const startCity = CITY_MAP[startCityRaw] ? startCityRaw : fallbackStart;
+  const startCity = BASE_CITY_MAP[startCityRaw] ? startCityRaw : fallbackStart;
   const steps = sanitizeRouteSteps(stepsRaw, startCity);
   if (steps.length === 0) {
     return {
@@ -3951,8 +4179,8 @@ function renderRouteChainHtml(bd) {
   if (!bd || !bd.hasAnyStep) return "";
   return `<div class="route-chain">
     ${bd.nodes.map((n, idx) => {
-      const c = CITY_MAP[n.id];
-      const name = c ? c.name.replace("堺市", "") : n.id;
+      const c = getAnyPlace(n.id);
+      const name = getShortPlaceName(c) || n.id;
       let cls = "rn-via";
       let icon = c ? c.motif : "📍";
       let suffix = "";
@@ -4460,8 +4688,8 @@ function playBikeBell() {
       const gainMul = idx === 0 ? 0.88 : 1.0;
       const dur = idx === 0 ? 0.34 : 0.78;
       const partials = [
-        { freq: 2093, g: 0.13 * gainMul }, // C7
-        { freq: 2117, g: 0.085 * gainMul }, // 近接音でリアルなうなり
+        { freq: 2093, g: 0.13 * gainMul },
+        { freq: 2117, g: 0.085 * gainMul },
         { freq: 4186, g: 0.05 * gainMul },
         { freq: 5760, g: 0.022 * gainMul }
       ];
@@ -4754,22 +4982,18 @@ function startFromOpening() {
   const btn = document.getElementById("openingStartBtn");
   if (btn) btn.style.animation = "none";
 
-  // タップ内でiPhoneの音声制限を確実にアンロック
   const ctx = ensureAudio();
   unlockSilentBuffer(ctx);
 
-  // 自転車のベル風「チリン♪」
   if (state.settings.seOn) {
     playBikeBell();
   }
 
-  // カーテンが上がるようにホーム画面を表示
   const overlay = document.getElementById("openingOverlay");
   if (overlay) {
     overlay.classList.add("curtain-up");
   }
 
-  // BGMがONならベルの余韻のあとすぐ再生スタート
   if (openingBgmTimer) { clearTimeout(openingBgmTimer); openingBgmTimer = null; }
   if (state.settings.bgmOn) {
     bgmPlaying = true;
@@ -4795,6 +5019,7 @@ function startFromOpening() {
       overlay.classList.remove("curtain-up");
     }
     openingLeaving = false;
+    maybeShowOnboardingBasePicker();
   }, 560);
 }
 
@@ -4820,13 +5045,14 @@ let bookRegionFilter = "all";
 let currentPool = [];
 let sugoRolling = false;
 let lastWinnerId = null;
+let lastWinnerDieVal = 1;
 let pendingImportState = null;
 let quipIdx = 0;
 let toastTimer = null;
 let pendingEvoTimer = null;
 let activeEvoCutscene = null;
 
-// 帰還モーダル / ルート編集モーダルの一時状態（仮リスト方式）
+// 帰還モーダル / ルート編集モーダル / マイ拠点選択モーダルの一時状態
 let returnDraft = { dateStr: "", vias: [], query: "" };
 let isRouteEditorOpen = false;
 let routeEditorState = {
@@ -4838,6 +5064,8 @@ let routeEditorState = {
   dirty: false,
   origExists: false
 };
+let isBasePickerOpen = false;
+let basePickerState = { isOnboarding: false, area: "all", query: "" };
 
 function clearEvoTimers() {
   if (pendingEvoTimer) {
@@ -4856,6 +5084,7 @@ function renderAllViews() {
   renderCandiesAndBadges();
   renderManualPicker();
   syncSettingsUI();
+  refreshDecideResultIfVisible();
   if (openingActive) renderOpeningScreen();
 }
 
@@ -4914,6 +5143,7 @@ function showToast(msg) {
 
 function openModal(html) {
   isRouteEditorOpen = false;
+  isBasePickerOpen = false;
   document.getElementById("modalBox").innerHTML = html;
   document.getElementById("modalOverlay").classList.add("open");
 }
@@ -4921,12 +5151,17 @@ function openModal(html) {
 function closeModal() {
   clearEvoTimers();
   isRouteEditorOpen = false;
+  isBasePickerOpen = false;
   document.getElementById("modalOverlay").classList.remove("open");
 }
 
 function onModalBackdropClick() {
   if (isRouteEditorOpen && routeEditorState.dirty) {
     showToast("未保存の変更があるで！「保存」か「変更を破棄」を押してな");
+    return;
+  }
+  if (isBasePickerOpen && basePickerState.isOnboarding) {
+    showToast("マイ拠点を選ぶか「とりあえず都島区で始める」を押してな！");
     return;
   }
   closeModal();
@@ -4954,22 +5189,233 @@ function buildMapsDirUrl(ids) {
   const valid = ids.filter(Boolean).map(id => CITY_MAP[id]).filter(Boolean);
   if (valid.length === 0) return "https://www.google.com/maps/";
   if (valid.length === 1) {
-    return `https://www.google.com/maps/dir/?api=1&travelmode=bicycling&destination=${encodeURIComponent("大阪府" + valid[0].name)}`;
+    return `https://www.google.com/maps/dir/?api=1&travelmode=bicycling&destination=${encodeURIComponent(getCityMapAddress(valid[0]))}`;
   }
-  return `https://www.google.com/maps/dir/?api=1&travelmode=bicycling&waypoints=${encodeURIComponent("大阪府" + valid[0].name)}&destination=${encodeURIComponent("大阪府" + valid[1].name)}`;
+  return `https://www.google.com/maps/dir/?api=1&travelmode=bicycling&waypoints=${encodeURIComponent(getCityMapAddress(valid[0]))}&destination=${encodeURIComponent(getCityMapAddress(valid[1]))}`;
 }
 
 function buildRoundTripMapsUrl(ids) {
-  const startCity = CITY_MAP[state.settings.startCity] || CITY_MAP["osaka-miyakojima"];
+  const startCity = getBaseCity(state.settings.startCity);
   const valid = ids.filter(Boolean).map(id => CITY_MAP[id]).filter(Boolean);
   if (valid.length === 0) return "https://www.google.com/maps/";
-  const origin = encodeURIComponent("大阪府" + startCity.name);
-  const wps = encodeURIComponent(valid.map(c => "大阪府" + c.name).join("|"));
+  const origin = encodeURIComponent(getCityMapAddress(startCity));
+  const wps = encodeURIComponent(valid.map(c => getCityMapAddress(c)).join("|"));
   return `https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=${origin}&destination=${origin}&waypoints=${wps}`;
 }
 
 function buildMapsPlaceUrl(city) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("大阪府" + city.name)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getCityMapAddress(city))}`;
+}
+
+/* =========================================================
+ * 7.5 マイ拠点選択モーダル（初回オンボーディング・検索＋エリア絞り込み・府外主要都市対応）
+ * ========================================================= */
+function maybeShowOnboardingBasePicker() {
+  if (openingActive || openingLeaving) return;
+  if (!storageDiag.backupRestoreDone) return;
+  if (state.settings.startCityConfigured) return;
+  if (isBasePickerOpen || isRouteEditorOpen) return;
+  openBasePickerModal(true);
+}
+
+function openBasePickerModal(isOnboarding = false) {
+  if (!isOnboarding) playSfx("tap");
+  basePickerState = {
+    isOnboarding: !!isOnboarding,
+    area: "all",
+    query: ""
+  };
+  const curId = state.settings.startCity || "osaka-miyakojima";
+  const areaChips = [
+    { id: "all", label: "すべて" },
+    ...REGIONS.map(r => ({ id: r, label: r })),
+    ...OUT_PREFS.map(p => ({ id: p.key, label: p.label }))
+  ];
+
+  openModal(`
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+      <span style="font-size:15px; font-weight:900; color:var(--purple-dark);">
+        ${isOnboarding ? "🏠 あなたのマイ拠点を選んでな！" : "🏠 マイ拠点の変更"}
+      </span>
+      ${isOnboarding ? "" : `<button class="sheet-close" type="button" onclick="closeModal()">×</button>`}
+    </div>
+    <div class="base-privacy-note">
+      ${isOnboarding
+        ? "出発・帰還の基準になるエリアを選ぶと、全72市区町村の距離がピッタリ連動するで！<br>"
+        : ""}※ 番地・住所は不要。選ぶのはエリアだけで、このスマホ内にのみ保存されます。
+    </div>
+    <input id="basePickSearch" type="text" autocomplete="off" placeholder="市区町村・よみがなで検索（例：都島・尼崎・奈良）" oninput="onBasePickerSearch(this.value)" style="width:100%; margin-bottom:6px;">
+    <div id="baseAreaChips" class="chip-row" style="margin-bottom:6px;">
+      ${areaChips.map(a => `<button class="chip ${a.id === "all" ? "active" : ""}" data-area="${escapeHtml(a.id)}" type="button" onclick="setBasePickerArea('${escapeHtml(a.id)}')">${escapeHtml(a.label)}</button>`).join("")}
+    </div>
+    <div id="basePickList" style="max-height:46dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; margin-bottom:${isOnboarding ? "8px" : "4px"};"></div>
+    ${isOnboarding
+      ? `<button class="btn btn-soft btn-xs btn-block" type="button" onclick="applyBaseCityChange('osaka-miyakojima', false, true)">とりあえず都島区で始める（あとで変更OK）</button>`
+      : `<div class="small-note" style="text-align:center;">現在：<strong>${escapeHtml(formatBaseFullLabel(getBaseCity(curId)))}</strong></div>`
+    }
+  `);
+  isBasePickerOpen = true;
+  renderBasePickerListOnly();
+}
+
+function onBasePickerSearch(val) {
+  basePickerState.query = val;
+  renderBasePickerListOnly();
+}
+
+function setBasePickerArea(areaId) {
+  playSfx("tap");
+  basePickerState.area = areaId;
+  document.querySelectorAll("#baseAreaChips .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.area === areaId);
+  });
+  renderBasePickerListOnly();
+}
+
+function renderBasePickerListOnly() {
+  const box = document.getElementById("basePickList");
+  if (!box) return;
+  const { area, query, isOnboarding } = basePickerState;
+  const q = (query || "").trim().toLowerCase();
+  const curId = state.settings.startCity || "osaka-miyakojima";
+
+  const filtered = ALL_BASE_PLACES.filter(p => {
+    if (area !== "all" && p.region !== area) return false;
+    if (q) {
+      const hay = `${p.name} ${p.ruby} ${p.region} ${p.pref || "大阪府"}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    box.innerHTML = `<div class="small-note" style="text-align:center; padding:18px 8px;">一致するエリアが見つからへんでした。<br>近くの市区町村か主要駅を選んでな！</div>`;
+    return;
+  }
+
+  const groupOrder = [
+    ...REGIONS.map(r => ({ key: r, label: `${r}（大阪府）` })),
+    ...OUT_PREFS.map(p => ({ key: p.key, label: `${p.label}（府外・マイ拠点専用）` }))
+  ];
+
+  let html = "";
+  groupOrder.forEach(g => {
+    const items = filtered.filter(p => p.region === g.key);
+    if (items.length === 0) return;
+    html += `<div class="base-group-head"><span>${escapeHtml(g.label)}</span><span>${items.length}</span></div>`;
+    items.forEach(p => {
+      const isCur = !isOnboarding && p.id === curId;
+      html += `<button class="base-item-row ${isCur ? "current" : ""}" type="button" onclick="selectBaseCity('${p.id}')">
+        <div style="min-width:0;">
+          <div style="font-size:13.5px; font-weight:900;">${p.motif} ${escapeHtml(p.name)}</div>
+          <div class="small-note" style="font-size:10px;">${escapeHtml(p.ruby)}${p.isOutOfPref ? " ｜ 府外スタート" : ""}</div>
+        </div>
+        ${isCur
+          ? `<span class="pill pill-purple" style="font-size:9.5px; flex-shrink:0;">選択中</span>`
+          : `<span class="pill pill-gray" style="font-size:9.5px; flex-shrink:0;">えらぶ</span>`
+        }
+      </button>`;
+    });
+  });
+
+  box.innerHTML = html;
+}
+
+function selectBaseCity(cityId) {
+  if (!BASE_CITY_MAP[cityId]) return;
+  const isOnboarding = !!basePickerState.isOnboarding;
+  const oldStartCity = state.settings.startCity || "osaka-miyakojima";
+
+  if (isOnboarding) {
+    applyBaseCityChange(cityId, false, true);
+    return;
+  }
+
+  if (cityId === oldStartCity) {
+    state.settings.startCityConfigured = true;
+    saveState(true);
+    closeModal();
+    renderAllViews();
+    return;
+  }
+
+  // 4=A: 今日のライドが未帰還（進行中）なら、今日の出発・帰還先も変えるか確認
+  const todayStr = getTodayStr();
+  const todayBd = getDateRouteBreakdown(todayStr);
+  const isTodayActive = todayBd.hasAnyStep && !todayBd.returned && todayBd.startCity !== cityId;
+  if (isTodayActive) {
+    promptTodayRouteBaseChange(cityId, todayStr, todayBd);
+    return;
+  }
+
+  applyBaseCityChange(cityId, false, false);
+}
+
+function promptTodayRouteBaseChange(newCityId, todayStr, oldTodayBd) {
+  const newCity = getBaseCity(newCityId);
+  const oldCity = getBaseCity(oldTodayBd.startCity);
+  const pvBd = calcRouteBreakdownFromValues(todayStr, newCityId, oldTodayBd.steps, false);
+
+  playSfx("tap");
+  openModal(`
+    <div style="text-align:center;">
+      <div class="pill pill-gold" style="margin-bottom:6px;">🔄 マイ拠点の変更確認</div>
+      <div style="font-size:15.5px; font-weight:900; color:var(--purple-dark); margin-bottom:6px;">
+        今日の出発・帰還先も<br>「${escapeHtml(newCity.name)}」に変えますか？
+      </div>
+      <div class="small-note" style="margin-bottom:10px;">
+        今日のライドはただいま<strong>未帰還（進行中）</strong>やで！<br>※ 過去日の記録は当時のマイ拠点のまま残ります。
+      </div>
+      <div style="background:#FFF8EC; border:1.5px solid #E2BE84; border-radius:12px; padding:9px; margin-bottom:12px; font-size:11.5px; font-weight:800;">
+        <div>${escapeHtml(oldCity.name)} 発 → ${escapeHtml(newCity.name)} 発</div>
+        <div style="color:var(--magenta); margin-top:3px;">本日の現在距離：${oldTodayBd.totalKm.toFixed(1)} km → ${pvBd.totalKm.toFixed(1)} km</div>
+        <div class="small-note" style="margin-top:2px;">（帰還予定 +${pvBd.pendingReturnKm.toFixed(1)} km）</div>
+      </div>
+      <button class="btn btn-purple btn-sm btn-block" style="margin-bottom:6px;" type="button" onclick="applyBaseCityChange('${newCityId}', true, false)">
+        今日の分も「${escapeHtml(newCity.name)}」にする
+      </button>
+      <button class="btn btn-soft btn-sm btn-block" style="margin-bottom:6px;" type="button" onclick="applyBaseCityChange('${newCityId}', false, false)">
+        次回から「${escapeHtml(newCity.name)}」にする
+      </button>
+      <button class="btn btn-soft btn-xs btn-block" type="button" onclick="closeModal()">キャンセル</button>
+    </div>
+  `);
+}
+
+function applyBaseCityChange(cityId, updateTodayRoute = false, isOnboarding = false) {
+  if (!BASE_CITY_MAP[cityId]) return;
+  const prevTotalKm = getTotalRideKm();
+  state.settings.startCity = cityId;
+  state.settings.startCityConfigured = true;
+
+  const todayStr = getTodayStr();
+  if (updateTodayRoute && state.dayRoutes && state.dayRoutes[todayStr]) {
+    const r = state.dayRoutes[todayStr];
+    r.startCity = cityId;
+    r.steps = sanitizeRouteSteps(r.steps, cityId);
+    syncStampAutoKmForDate(todayStr);
+  }
+
+  saveState(true);
+  closeModal();
+  renderAllViews();
+
+  const chosen = getBaseCity(cityId);
+  playSfx(isOnboarding ? "hop" : "tap");
+  const outNote = chosen.isOutOfPref ? "（すごろくは「全距離」がおすすめやで！）" : "";
+  if (isOnboarding) {
+    setMicchan("excited", `マイ拠点は「${chosen.name}」やな！準備バッチリ、大阪72ヶ所めぐり楽しも〜${outNote}`);
+    showToast(`🏠 マイ拠点を「${chosen.name}」にしたで！いつでも変更OK`);
+  } else if (updateTodayRoute) {
+    setMicchan("smile", `今日のお出かけ先もマイ拠点「${chosen.name}」基準に更新しといたで！`);
+    showToast(`マイ拠点と今日の出発・帰還先を「${chosen.name}」に変更したで！`);
+    const nextTotalKm = getTotalRideKm();
+    if (nextTotalKm > prevTotalKm) {
+      checkRabbitEvolution(prevTotalKm, nextTotalKm);
+    }
+  } else {
+    showToast(`マイ拠点を「${chosen.name}」に変更したで！${outNote}`);
+  }
 }
 
 /* =========================================================
@@ -4993,7 +5439,7 @@ function cycleMicchanQuip() {
   const todayCnt = getTodayStampedIds().length;
   const todayBd = getDateRouteBreakdown(getTodayStr());
   if (todayBd.hasAnyStep && !todayBd.returned) {
-    setMicchan("wink", `ただいまお出かけ中やな！おうち着いたら「帰還！」ボタン押して復路 ${todayBd.pendingReturnKm.toFixed(1)}km も加算しや〜`);
+    setMicchan("wink", `ただいまお出かけ中やな！マイ拠点に着いたら「帰還！」ボタン押して復路 ${todayBd.pendingReturnKm.toFixed(1)}km も加算しや〜`);
   } else if (todayCnt >= 2 && state.settings.dailyCap) {
     setMicchan("stop", "はいそこまで〜！今日はもう2ヶ所達成したから、ゆっくり休みや！");
   } else {
@@ -5391,7 +5837,7 @@ function openTheaterModal(epIdx = null) {
  * 9. 帰還モーダル ＆ ルート編集モーダル（仮リスト＋保存確定方式）
  * ========================================================= */
 function getSuggestedNeighborCities(fromId, excludeSet = new Set(), limit = 6) {
-  const from = CITY_MAP[fromId];
+  const from = getAnyPlace(fromId);
   if (!from) return [];
   const nbrSet = new Set(from.neighbors || []);
   const arr = CITIES
@@ -5433,13 +5879,15 @@ function openReturnModal(dateStr = null) {
 function renderReturnModalContent() {
   const { dateStr, vias, query } = returnDraft;
   const pv = calcReturnDraftPreview(dateStr, vias);
-  const startName = CITY_MAP[pv.startId].name;
+  const startObj = getBaseCity(pv.startId);
+  const fromObj = getAnyPlace(pv.fromId) || startObj;
+  const startName = startObj.name;
   const dateLabel = dateStr === getTodayStr() ? "今日" : dateStr.slice(5).replace("-", "/");
 
   const trailHtml = [
-    `<span class="route-node rn-stamp">${CITY_MAP[pv.fromId].motif} ${escapeHtml(CITY_MAP[pv.fromId].name.replace("堺市",""))}</span>`,
-    ...vias.map((vid, idx) => `<span class="route-arrow">→</span><span class="via-chip">${CITY_MAP[vid].motif} ${escapeHtml(CITY_MAP[vid].name.replace("堺市",""))}<button type="button" onclick="removeReturnVia(${idx})" aria-label="削除">×</button></span>`),
-    `<span class="route-arrow">→</span><span class="route-node rn-end">🏠 ${escapeHtml(startName.replace("堺市",""))}</span>`
+    `<span class="route-node rn-stamp">${fromObj.motif} ${escapeHtml(getShortPlaceName(fromObj))}</span>`,
+    ...vias.map((vid, idx) => `<span class="route-arrow">→</span><span class="via-chip">${CITY_MAP[vid].motif} ${escapeHtml(getShortPlaceName(CITY_MAP[vid]))}<button type="button" onclick="removeReturnVia(${idx})" aria-label="削除">×</button></span>`),
+    `<span class="route-arrow">→</span><span class="route-node rn-end">🏠 ${escapeHtml(getShortPlaceName(startObj))}</span>`
   ].join("");
 
   openModal(`
@@ -5448,7 +5896,7 @@ function renderReturnModalContent() {
       <button class="sheet-close" type="button" onclick="closeModal()">×</button>
     </div>
     <div id="retSummaryBox" style="background:#EEFBF3; border:1.5px solid #81C784; border-radius:14px; padding:9px 10px; margin-bottom:10px;">
-      <div style="font-size:11px; font-weight:800; color:#1B6B3B; margin-bottom:3px;">帰り道ルート（自宅：${escapeHtml(startName)}）</div>
+      <div style="font-size:11px; font-weight:800; color:#1B6B3B; margin-bottom:3px;">帰り道ルート（マイ拠点：${escapeHtml(startName)}）</div>
       <div class="route-chain" style="margin:4px 0 6px;">${trailHtml}</div>
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:12px; font-weight:900;">
         <span style="color:#1B6B3B;">復路加算 <span style="font-size:16px;">+${pv.addKm.toFixed(1)} km</span></span>
@@ -5481,15 +5929,16 @@ function renderReturnViaListOnly() {
   const { dateStr, vias, query } = returnDraft;
   const pv = calcReturnDraftPreview(dateStr, vias);
   const lastId = vias.length > 0 ? vias[vias.length - 1] : pv.fromId;
+  const lastPlace = getAnyPlace(lastId) || getBaseCity(pv.startId);
   const q = (query || "").trim().toLowerCase();
 
   if (!q) {
     const exclude = new Set([lastId, pv.startId]);
     const sugs = getSuggestedNeighborCities(lastId, exclude, 8);
     box.innerHTML = `
-      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(CITY_MAP[lastId].name)}の近く：</div>
+      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(lastPlace.name)}の近く：</div>
       <div class="chip-wrap">
-        ${sugs.map(x => `<button class="chip" type="button" onclick="addReturnVia('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name.replace("堺市",""))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+        ${sugs.map(x => `<button class="chip" type="button" onclick="addReturnVia('${x.c.id}')">${x.c.motif} ${escapeHtml(getShortPlaceName(x.c))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
       </div>
     `;
     return;
@@ -5561,7 +6010,7 @@ function execReturnHome() {
 function openRouteEditorModal(dateStr = null) {
   const targetDate = dateStr || getTodayStr();
   const existing = state.dayRoutes && state.dayRoutes[targetDate];
-  const startCity = (existing && CITY_MAP[existing.startCity]) ? existing.startCity : (state.settings.startCity || "osaka-miyakojima");
+  const startCity = (existing && BASE_CITY_MAP[existing.startCity]) ? existing.startCity : (state.settings.startCity || "osaka-miyakojima");
   const steps = (existing && Array.isArray(existing.steps))
     ? sanitizeRouteSteps(existing.steps.map(s => ({ id: s.id, kind: s.kind })), startCity)
     : [];
@@ -5583,7 +6032,7 @@ function renderRouteEditorContent() {
   const { dateStr, query, startCity, returned, steps, dirty, origExists } = routeEditorState;
   const origBd = getDateRouteBreakdown(dateStr);
   const bd = calcRouteBreakdownFromValues(dateStr, startCity, steps, returned);
-  const startCityObj = CITY_MAP[bd.startCity];
+  const startCityObj = getBaseCity(bd.startCity);
   const dateLabel = dateStr === getTodayStr() ? "今日" : dateStr.replace(/-/g, "/");
   const diffKm = round1(bd.totalKm - origBd.totalKm);
 
@@ -5593,11 +6042,11 @@ function renderRouteEditorContent() {
   } else {
     rowsHtml += `<div class="route-seg-row" style="background:#F4DFB6; border-color:#C89B54;">
       <div style="font-size:12px; font-weight:900;">🏠 出発：${escapeHtml(startCityObj.name)}</div>
-      <span class="pill pill-leopard" style="font-size:9px;">自宅</span>
+      <span class="pill pill-leopard" style="font-size:9px;">マイ拠点</span>
     </div>`;
     bd.steps.forEach((st, i) => {
       const seg = bd.segments[i];
-      const c = CITY_MAP[st.id];
+      const c = getAnyPlace(st.id) || startCityObj;
       const badge = st.kind === "stamp"
         ? `<span class="pill pill-green" style="font-size:9px;">💮 スタンプ</span>`
         : st.kind === "home"
@@ -5706,14 +6155,15 @@ function renderRouteEditorPickListOnly() {
   const { dateStr, startCity, steps, returned, query } = routeEditorState;
   const bd = calcRouteBreakdownFromValues(dateStr, startCity, steps, returned);
   const lastId = bd.steps.length > 0 ? bd.steps[bd.steps.length - 1].id : bd.startCity;
+  const lastPlace = getAnyPlace(lastId) || getBaseCity(bd.startCity);
   const q = (query || "").trim().toLowerCase();
 
   if (!q) {
     const sugs = getSuggestedNeighborCities(lastId, new Set([lastId]), 8);
     box.innerHTML = `
-      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(CITY_MAP[lastId].name)}の近く：</div>
+      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(lastPlace.name)}の近く：</div>
       <div class="chip-wrap">
-        ${sugs.map(x => `<button class="chip" type="button" onclick="addRouteViaStep('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name.replace("堺市",""))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+        ${sugs.map(x => `<button class="chip" type="button" onclick="addRouteViaStep('${x.c.id}')">${x.c.motif} ${escapeHtml(getShortPlaceName(x.c))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
       </div>
     `;
     return;
@@ -5790,7 +6240,7 @@ function saveRouteEditor() {
   } else {
     if (!state.dayRoutes || typeof state.dayRoutes !== "object") state.dayRoutes = {};
     state.dayRoutes[dateStr] = {
-      startCity: CITY_MAP[startCity] ? startCity : (state.settings.startCity || "osaka-miyakojima"),
+      startCity: BASE_CITY_MAP[startCity] ? startCity : (state.settings.startCity || "osaka-miyakojima"),
       returned: !!returned,
       steps: cleanSteps
     };
@@ -5853,8 +6303,25 @@ function getHashigoSuggestions(baseCityId) {
     .slice(0, 3);
 }
 
+function renderHomeBasePill() {
+  const row = document.getElementById("homeBasePillRow");
+  if (!row) return;
+  const base = getBaseCity(state.settings.startCity);
+  const shortName = getShortPlaceName(base);
+  const prefTag = base.isOutOfPref ? `<span class="hbp-pref">(${escapeHtml(base.region)})</span>` : "";
+  row.innerHTML = `
+    <button class="home-base-pill" type="button" onclick="openBasePickerModal(false)" title="マイ拠点を変更する">
+      <span>🏠 マイ拠点：</span>
+      <span class="hbp-name">${escapeHtml(shortName)}</span>
+      ${prefTag}
+      <span style="font-size:10px; color:var(--ink-sub);">▾</span>
+    </button>
+  `;
+}
+
 function renderHome() {
   checkDateRollover();
+  renderHomeBasePill();
 
   const totalKm = getTotalRideKm();
   const totalKmParts = totalKm.toFixed(1).split(".");
@@ -5939,13 +6406,14 @@ function renderHome() {
     const km = getDistFromStart(city.id);
     const estLegKm = calcNextLegKm(city.id, todayStr);
     const canArrive = !isStampedToday && !state.stamps[city.id] && !limitReached;
+    const baseTag = isStartCity(city.id) ? "地元ポタ" : `片道目安${km}km`;
     return `<div class="ride-slot ${isStampedToday ? "done" : "filled"}" onclick="openDetail('${city.id}')">
       <div class="slot-num">
         <span>行き先 ${idx === 0 ? "①" : "②"} ${isStampedToday ? "✅" : ""}</span>
         <button type="button" onclick="event.stopPropagation(); clearSlot(${idx})" style="border:none; background:transparent; font-size:14px; cursor:pointer; color:var(--ink-sub); padding:0 2px;">×</button>
       </div>
       <div class="slot-city">${city.motif} ${escapeHtml(city.name)}</div>
-      <div class="small-note" style="font-weight:800; margin-bottom:4px;">${isStampedToday ? (todayBd.returned ? "往復完了！" : "往路加算済・帰還待ち") : `到着 +${estLegKm.toFixed(1)}km（片道目安${km}km）`}</div>
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">${isStampedToday ? (todayBd.returned ? "往復完了！" : "往路加算済・帰還待ち") : `到着 +${estLegKm.toFixed(1)}km（${baseTag}）`}</div>
       ${canArrive
         ? `<button class="btn btn-gold btn-xs btn-block" type="button" onclick="event.stopPropagation(); quickArriveSlot('${city.id}')">✅ 到着！押印</button>`
         : `<span class="pill ${isStampedToday || state.stamps[city.id] ? "pill-green" : "pill-gray"}" style="font-size:9.5px; justify-content:center;">${isStampedToday ? (todayBd.returned ? "帰還完了！" : "到着済（ライド中）") : state.stamps[city.id] ? "制覇済み" : "上限達成"}</span>`
@@ -5959,7 +6427,7 @@ function renderHome() {
   const unretPast = getUnreturnedPastDates();
   unretPast.forEach(d => {
     const pbd = getDateRouteBreakdown(d);
-    const lastCity = CITY_MAP[pbd.lastNodeId];
+    const lastCity = getAnyPlace(pbd.lastNodeId);
     extraHtml += `<div class="unreturned-alert">
       <div style="min-width:0;">
         <div style="font-size:11.5px; font-weight:900; color:#8A5A00;">⏰ 未帰還のライド（${escapeHtml(d.slice(5).replace("-", "/"))}）</div>
@@ -5969,11 +6437,11 @@ function renderHome() {
     </div>`;
   });
 
-  // 本日のルート＆帰還操作ボックス（案A：未出発時はスッキリ案内のみ）
+  // 本日のルート＆帰還操作ボックス
   if (!todayBd.hasAnyStep) {
     extraHtml += `<div class="route-status-box">
       <div class="small-note" style="font-weight:800; color:var(--purple-dark);">
-        💡 目的地に着いたら<strong>「到着！」で片道（往路）</strong>、帰ったら<strong>「帰還！」で残り半分（復路）</strong>を加算するで！
+        💡 目的地に着いたら<strong>「到着！」で片道（往路）</strong>、マイ拠点に帰ったら<strong>「帰還！」で残り半分（復路）</strong>を加算するで！
       </div>
     </div>`;
   } else if (!todayBd.returned) {
@@ -5983,8 +6451,8 @@ function renderHome() {
         <span class="pill pill-gold">現在 ${todayBd.totalKm.toFixed(1)} km</span>
       </div>
       ${renderRouteChainHtml(todayBd)}
-      <div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:6px;">
-        <button class="btn btn-green btn-xs" type="button" onclick="openReturnModal('${todayStr}')">🏠 自宅に帰還！（+${todayBd.pendingReturnKm.toFixed(1)}km）</button>
+      <div style="display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:6px;">
+        <button class="btn btn-green btn-xs" type="button" onclick="openReturnModal('${todayStr}')">🏠 マイ拠点に帰還！（+${todayBd.pendingReturnKm.toFixed(1)}km）</button>
         <button class="btn btn-soft btn-xs" type="button" onclick="openRouteEditorModal('${todayStr}')">🗺️ 別ルート・経由</button>
       </div>
     </div>`;
@@ -6004,7 +6472,7 @@ function renderHome() {
     extraHtml += `
       <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-top:8px;">
         <a class="btn btn-soda btn-xs" href="${buildMapsDirUrl(activeSlots)}" target="_blank" rel="noopener">🧭 現在地から案内</a>
-        <a class="btn btn-purple btn-xs" href="${buildRoundTripMapsUrl(activeSlots)}" target="_blank" rel="noopener">🏠 自宅発着・周回</a>
+        <a class="btn btn-purple btn-xs" href="${buildRoundTripMapsUrl(activeSlots)}" target="_blank" rel="noopener">🏠 マイ拠点発着・周回</a>
       </div>
     `;
   }
@@ -6028,13 +6496,12 @@ function renderHome() {
   if (limitReached) {
     extraHtml += `<div class="closed-banner leopard-bg">
       <div style="font-size:24px;">🛑</div>
-      <div>本日は2ヶ所制覇で営業終了〜！<br><span style="font-size:10.5px;">${todayBd.returned ? "今日はバッチリ帰還完了！ゆっくり休みや〜" : "帰り道も気をつけてな！おうち着いたら「帰還！」押してや〜"}</span></div>
+      <div>本日は2ヶ所制覇で営業終了〜！<br><span style="font-size:10.5px;">${todayBd.returned ? "今日はバッチリ帰還完了！ゆっくり休みや〜" : "帰り道も気をつけてな！マイ拠点に着いたら「帰還！」押してや〜"}</span></div>
     </div>`;
   }
   slotsArea.innerHTML = `<div class="slot-grid">${slotHtml}</div>${extraHtml}`;
 
   const pick = getDailyPickCity();
-  const pickKm = getDistFromStart(pick.id);
   document.getElementById("dailyPickCard").innerHTML = `
     <div class="card-title-row" style="margin-bottom:6px;">
       <div class="card-title">✨ 今日のおすすめ1市区町村</div>
@@ -6044,7 +6511,7 @@ function renderHome() {
       <div class="ci-badge" style="background:${pick.color}; color:#fff;">${pick.motif}</div>
       <div style="flex:1; min-width:0;">
         <div style="font-size:15px; font-weight:900;">${escapeHtml(pick.name)} <span class="pill pill-leopard" style="font-size:9.5px;">${escapeHtml(pick.region)}</span></div>
-        <div class="small-note">片道約${pickKm.toFixed(1)}km（約${estimateMinutes(pickKm)}分）｜${escapeHtml(pick.spots[0])}</div>
+        <div class="small-note">${escapeHtml(fmtDistPillText(pick.id, "full"))}｜${escapeHtml(pick.spots[0])}</div>
         <div class="small-note">🍴 ${escapeHtml(pick.gourmet[0])}</div>
       </div>
     </div>
@@ -6110,7 +6577,9 @@ function assignSlot(slotIdx, cityId) {
   const c = CITY_MAP[cityId];
   showToast(`行き先${slotIdx === 0 ? "①" : "②"}に「${c.name}」をセットしたで！`);
   setMicchan("excited", slotIdx === 0
-    ? `「${c.name}」やな！片道約${getDistFromStart(cityId)}km、安全運転でいってらっしゃい〜`
+    ? (isStartCity(cityId)
+        ? `「${c.name}」の地元ポタやな！いつもと違う道も開拓してみぃや〜`
+        : `「${c.name}」やな！片道約${getDistFromStart(cityId)}km、安全運転でいってらっしゃい〜`)
     : `「${c.name}」で2ヶ所ハシゴ完成や！Googleマップもチェックしときや！`);
 }
 
@@ -6221,7 +6690,11 @@ function renderSugoTilesPreview(tilesArr = null, activeIdx = -1, winnerIdx = -1)
   const wrap = document.getElementById("sugoTiles");
   if (!wrap) return;
   if (currentPool.length === 0) {
-    wrap.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:18px; font-size:12px; font-weight:800; color:var(--ink-sub);">条件に合う市区町村がないで！フィルターを広げてな</div>`;
+    const base = getBaseCity(state.settings.startCity);
+    const tip = base.isOutOfPref && decideFilters.maxDist < 999
+      ? `マイ拠点が府外（${escapeHtml(base.name)}）なので、「全距離」か「🔥 ガチ遠征OK」を選ぶと出やすいで！`
+      : "条件に合う市区町村がないで！フィルターを広げてな";
+    wrap.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:18px; font-size:12px; font-weight:800; color:var(--ink-sub);">${tip}</div>`;
     return;
   }
   const items = tilesArr || Array.from({ length: 5 }, (_, i) => currentPool[(i * 7) % currentPool.length]);
@@ -6229,7 +6702,7 @@ function renderSugoTilesPreview(tilesArr = null, activeIdx = -1, winnerIdx = -1)
     <div class="sugo-tile ${i === activeIdx ? "active-step" : ""} ${i === winnerIdx ? "winner" : ""}">
       <div class="st-motif">${c.motif}</div>
       <div class="st-name">${escapeHtml(c.name)}</div>
-      <div class="st-km">${getDistFromStart(c.id)}km</div>
+      <div class="st-km">${escapeHtml(fmtDistPillText(c.id, "tile"))}</div>
     </div>
   `).join("");
 }
@@ -6251,6 +6724,7 @@ function rollSugoroku() {
   const finalDie = Math.floor(Math.random() * 6) + 1;
   const winner = pickRandomFromPool(lastWinnerId);
   lastWinnerId = winner.id;
+  lastWinnerDieVal = finalDie;
   const targetSlotIdx = 1 + Math.floor(Math.random() * 3);
   const shuffleSteps = 6;
   const totalSteps = shuffleSteps + finalDie;
@@ -6295,7 +6769,7 @@ function rollSugoroku() {
       setTimeout(() => playSfx("talk"), 260);
       launchConfetti();
       decideTalkIdx = 0;
-      showDecideResult(winner, finalDie);
+      showDecideResult(winner, finalDie, false);
     }
   }
   tick();
@@ -6306,7 +6780,14 @@ function getDecideMicchanTalk(city, km, altIdx = 0) {
   let mood = "smile";
   let lines = [];
 
-  if (city.hill === 3) {
+  if (isStartCity(city.id)) {
+    mood = "wink";
+    lines = [
+      `地元ポタやな！「${city.name}」のまだ通ってへん裏道とか探検してみぃや〜`,
+      `たまには近所のカフェや公園でのんびり休憩するのも最高やで！`,
+      `${city.tip}`
+    ];
+  } else if (city.hill === 3) {
     mood = "stop";
     lines = [
       `うわっ、「${city.name}」はガチ坂当たったで！無理せず押して歩きや〜`,
@@ -6370,20 +6851,25 @@ function cycleDecideTalk(cityId) {
   if (rep) rep.textContent = `🐰 ${state.rabbit.name}「${talk.rabbitReply}」`;
 }
 
-function showDecideResult(city, dieVal) {
+function refreshDecideResultIfVisible() {
+  const area = document.getElementById("decideResultArea");
+  if (!area || !area.innerHTML.trim() || !lastWinnerId || !CITY_MAP[lastWinnerId]) return;
+  showDecideResult(CITY_MAP[lastWinnerId], lastWinnerDieVal || 1, true);
+}
+
+function showDecideResult(city, dieVal, silent = false) {
   const km = getDistFromStart(city.id);
-  const mins = estimateMinutes(km);
-  const talk = getDecideMicchanTalk(city, km, 0);
+  const talk = getDecideMicchanTalk(city, km, silent ? decideTalkIdx : 0);
   const area = document.getElementById("decideResultArea");
   area.innerHTML = `
-    <div class="card ban-result">
+    <div class="card ${silent ? "" : "ban-result"}" style="${silent ? "border:3px solid var(--magenta); background:linear-gradient(165deg, #FFFFFF 0%, #FFF4F8 100%);" : ""}">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
         <span class="pill pill-magenta">出目 ${dieVal} でストップ！</span>
         <span class="pill hill-${city.hill}">坂 ${"★".repeat(city.hill)}</span>
       </div>
       <div style="font-size:22px; font-weight:900; text-align:center; margin:4px 0;">${city.motif} ${escapeHtml(city.name)}</div>
       <div style="text-align:center; margin-bottom:10px;">
-        <span class="pill pill-leopard">${escapeHtml(city.region)} ｜ 片道目安 約${km.toFixed(1)}km（約${mins}分）</span>
+        <span class="pill pill-leopard">${escapeHtml(city.region)} ｜ ${escapeHtml(fmtDistPillText(city.id, "full"))}</span>
       </div>
       <div class="result-micchan-box" onclick="cycleDecideTalk('${city.id}')" title="タップでみっちゃんのおしゃべり切替">
         <div id="resMicchanAvatar" style="flex-shrink:0; animation:gentleBob 2.4s ease-in-out infinite;">${getMicchanSVG(talk.mood, 58)}</div>
@@ -6407,10 +6893,12 @@ function showDecideResult(city, dieVal) {
       </div>
     </div>
   `;
-  setMicchan(talk.mood, talk.text);
-  try {
-    area.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  } catch (e) {}
+  if (!silent) {
+    setMicchan(talk.mood, talk.text);
+    try {
+      area.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (e) {}
+  }
 }
 
 function getFilteredManualCities() {
@@ -6442,13 +6930,12 @@ function renderManualPicker() {
     return;
   }
   box.innerHTML = arr.map(c => {
-    const km = getDistFromStart(c.id);
     const stamped = !!state.stamps[c.id];
     return `<div class="city-list-item" style="cursor:default;">
       <div class="ci-badge" style="background:${stamped ? c.color : "#FFF3DA"}; color:${stamped ? "#fff" : "#38261E"}; cursor:pointer;" onclick="openDetail('${c.id}')">${c.motif}</div>
       <div style="flex:1; min-width:0; cursor:pointer;" onclick="openDetail('${c.id}')">
         <div style="font-size:13.5px; font-weight:900;">${escapeHtml(c.name)} ${stamped ? `<span class="pill pill-green" style="font-size:9px;">済</span>` : ""}</div>
-        <div class="small-note">${escapeHtml(c.region)}｜約${km}km｜坂${"★".repeat(c.hill)}</div>
+        <div class="small-note">${escapeHtml(c.region)}｜${escapeHtml(fmtDistPillText(c.id, "short"))}｜坂${"★".repeat(c.hill)}</div>
       </div>
       <div style="display:flex; gap:4px; flex-shrink:0;">
         <button class="btn btn-primary btn-xs" type="button" onclick="assignSlot(0, '${c.id}')">①へ</button>
@@ -6475,7 +6962,6 @@ function openManualPickerModal(targetSlotIdx = null) {
 
 function renderQuickPickRows(arr, targetSlotIdx) {
   return arr.map(c => {
-    const km = getDistFromStart(c.id);
     const stamped = !!state.stamps[c.id];
     const btns = targetSlotIdx === null
       ? `<button class="btn btn-primary btn-xs" type="button" onclick="assignSlot(0,'${c.id}'); closeModal();">①</button>
@@ -6484,7 +6970,7 @@ function renderQuickPickRows(arr, targetSlotIdx) {
     return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 4px; border-bottom:1px solid #EFE2CC;">
       <div style="min-width:0;">
         <div style="font-size:13px; font-weight:900;">${c.motif} ${escapeHtml(c.name)} ${stamped ? "✅" : ""}</div>
-        <div class="small-note">${escapeHtml(c.region)}｜約${km}km｜坂${"★".repeat(c.hill)}</div>
+        <div class="small-note">${escapeHtml(c.region)}｜${escapeHtml(fmtDistPillText(c.id, "short"))}｜坂${"★".repeat(c.hill)}</div>
       </div>
       <div style="display:flex; gap:4px; flex-shrink:0;">${btns}</div>
     </div>`;
@@ -6533,7 +7019,7 @@ function renderMapAndList() {
           const lineHit = mapLineFilter !== "all" && c.cycleLines.includes(mapLineFilter);
           return `<button class="map-tile ${stamped ? "stamped" : ""} ${isSlot ? "slot-mark" : ""} ${lineHit && !stamped ? "line-hit" : ""}" style="${stamped ? `background:${c.color};` : ""}" type="button" onclick="openDetail('${c.id}')">
             <span class="mt-name">${escapeHtml(c.name.replace("堺市", ""))}</span>
-            <span class="mt-sub">${stamped ? "✓ 済" : `${getDistFromStart(c.id)}km`}</span>
+            <span class="mt-sub">${stamped ? "✓ 済" : escapeHtml(fmtDistPillText(c.id, "tile"))}</span>
           </button>`;
         }).join("")}
       </div>
@@ -6544,12 +7030,11 @@ function renderMapAndList() {
   const listEl = document.getElementById("mapListArea");
   listEl.innerHTML = filtered.map(c => {
     const stamped = !!state.stamps[c.id];
-    const km = getDistFromStart(c.id);
     return `<div class="city-list-item" onclick="openDetail('${c.id}')">
       <div class="ci-badge" style="background:${stamped ? c.color : "#FFF3DA"}; color:${stamped ? "#fff" : "#38261E"};">${c.motif}</div>
       <div style="flex:1; min-width:0;">
         <div style="font-size:14px; font-weight:900;">${escapeHtml(c.name)} ${stamped ? `<span class="pill pill-green" style="font-size:9px;">制覇済</span>` : ""}</div>
-        <div class="small-note">${escapeHtml(c.region)}｜約${km}km｜${escapeHtml(c.spots[0])}</div>
+        <div class="small-note">${escapeHtml(c.region)}｜${escapeHtml(fmtDistPillText(c.id, "short"))}｜${escapeHtml(c.spots[0])}</div>
       </div>
       <span class="pill hill-${c.hill}" style="flex-shrink:0;">坂${"★".repeat(c.hill)}</span>
     </div>`;
@@ -6567,7 +7052,6 @@ function openDetail(cityId) {
   const initDate = s ? s.date : getTodayStr();
   const todayIds = getTodayStampedIds();
   const limitReached = state.settings.dailyCap && initDate === getTodayStr() && todayIds.length >= 2;
-  const km = getDistFromStart(cityId);
   const legKm = s ? getDateRouteBreakdown(s.date).totalKm : calcNextLegKm(cityId, initDate);
   const weather = (s && s.weather) || "晴れ";
   const near = (c.neighbors || []).map(id => CITY_MAP[id]).filter(Boolean).slice(0, 4);
@@ -6582,7 +7066,7 @@ function openDetail(cityId) {
     </div>
     <div class="chip-wrap" style="margin-bottom:10px;">
       <span class="pill hill-${c.hill}">坂 ${c.hill === 1 ? "平坦★" : c.hill === 2 ? "ちょい坂★★" : "山岳★★★"}</span>
-      <span class="pill pill-leopard">片道目安 約${km}km（約${estimateMinutes(km)}分）</span>
+      <span class="pill pill-leopard">${escapeHtml(fmtDistPillText(cityId, "full"))}</span>
       ${c.cycleLines.map(l => `<span class="pill pill-soda">🚲 ${escapeHtml(l)}</span>`).join("")}
     </div>
     <div class="card" style="background:#FFF8EC; margin-bottom:10px; box-shadow:none;">
@@ -6608,7 +7092,7 @@ function openDetail(cityId) {
         <strong style="font-size:13.5px;">${s ? "✅ スタンプ押印済み" : "💮 到着スタンプを押す！"}</strong>
         <span id="detailKmBadge" class="pill pill-gold">${s ? `当日ルート計 ${legKm.toFixed(1)}km` : `到着で +${legKm.toFixed(1)}km（片道/区間）`}</span>
       </div>
-      ${!s ? `<div class="small-note" style="margin-bottom:8px;">※ 到着で片道分を加算します。おうちに着いたらホームの<strong>「🏠 帰還！」</strong>で残り半分（復路）が加算されるで！</div>` : ""}
+      ${!s ? `<div class="small-note" style="margin-bottom:8px;">※ 到着で片道分を加算します。マイ拠点に帰ったらホームの<strong>「🏠 マイ拠点に帰還！」</strong>で残り半分（復路）が加算されるで！</div>` : ""}
       <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:8px;">
         <div style="min-width:0;">
           <label class="small-note" style="font-weight:700; display:block; margin-bottom:2px;">訪問日</label>
@@ -6750,7 +7234,7 @@ function pressStamp(cityId, quickMode = false) {
   const afterTodayCnt = getTodayStampedIds().length;
   const reachedCap = state.settings.dailyCap && afterTodayCnt >= 2 && dateVal === getTodayStr();
   setMicchan(reachedCap ? "stop" : "celebrate", !bdAfter.returned
-    ? `「${c.name}」到着おめでとう！往路 +${addedKm.toFixed(1)}km やで！おうち着いたら「帰還！」押してな〜`
+    ? `「${c.name}」到着おめでとう！往路 +${addedKm.toFixed(1)}km やで！マイ拠点に着いたら「帰還！」押してな〜`
     : `「${c.name}」の過去日記録を追加したで！（合計 ${newDayKm.toFixed(1)}km）`);
 
   renderAllViews();
@@ -6777,7 +7261,8 @@ function quickArriveSlot(cityId) {
   const startId = bd.hasAnyStep ? bd.startCity : (state.settings.startCity || "osaka-miyakojima");
   const retKm = getLegKm(cityId, startId, cityId === startId);
   const isRestart = bd.hasAnyStep && bd.returned;
-  const fromName = isRestart ? CITY_MAP[startId].name : CITY_MAP[bd.lastNodeId].name;
+  const fromPlace = getAnyPlace(isRestart ? startId : bd.lastNodeId) || getBaseCity(startId);
+  const fromName = fromPlace.name;
 
   playSfx("tap");
   openModal(`
@@ -6786,9 +7271,9 @@ function quickArriveSlot(cityId) {
       <div style="font-size:20px; font-weight:900; margin:4px 0;">${c.motif} ${escapeHtml(c.name)}</div>
       <div style="font-size:14.5px; font-weight:900; color:var(--purple-dark); margin-bottom:8px;">に到着しましたか？</div>
       <div style="background:#FFF8EC; border:1.5px solid #E2BE84; border-radius:14px; padding:10px; margin-bottom:12px;">
-        <div style="font-size:11px; font-weight:800; color:var(--ink-sub); margin-bottom:3px;">${escapeHtml(fromName)} → ${escapeHtml(c.name)}${isRestart ? "（自宅から再出発）" : ""}</div>
+        <div style="font-size:11px; font-weight:800; color:var(--ink-sub); margin-bottom:3px;">${escapeHtml(fromName)} → ${escapeHtml(c.name)}${isRestart ? "（マイ拠点から再出発）" : ""}</div>
         <div style="font-size:21px; font-weight:900; color:var(--magenta);">+${estLegKm.toFixed(1)} km</div>
-        <div class="small-note" style="margin-top:3px;">到着で往路/区間分を加算します。<br>帰宅後に「🏠 帰還！」でさらに約 +${retKm.toFixed(1)} km 加算（経由追加もOK）。</div>
+        <div class="small-note" style="margin-top:3px;">到着で往路/区間分を加算します。<br>帰還後に「🏠 マイ拠点に帰還！」でさらに約 +${retKm.toFixed(1)} km 加算（経由追加もOK）。</div>
       </div>
       <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:8px;">
         <button class="btn btn-soft btn-sm" type="button" onclick="closeModal()">やめる</button>
@@ -6876,7 +7361,7 @@ function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 
         </div>
       ` : ""}
       ${isUnreturned && !willEvolve ? `
-        <button class="btn btn-green btn-sm btn-block" style="margin-bottom:6px;" type="button" onclick="openReturnModal('${dateStr}')">🏠 もう帰った！（復路 +${bd.pendingReturnKm.toFixed(1)}km〜）</button>
+        <button class="btn btn-green btn-sm btn-block" style="margin-bottom:6px;" type="button" onclick="openReturnModal('${dateStr}')">🏠 もう帰還した！（復路 +${bd.pendingReturnKm.toFixed(1)}km〜）</button>
         <button class="btn btn-soft btn-xs btn-block" style="margin-bottom:6px;" type="button" onclick="openRouteEditorModal('${dateStr}')">🗺️ 経由した町を追加・編集</button>
       ` : ""}
       <div style="margin-bottom:10px;">
@@ -7203,7 +7688,7 @@ function previewImportCode() {
     openModal(`
       <div style="text-align:center;">
         <div style="font-size:15px; font-weight:900; margin-bottom:8px;">📥 セーブコードを復元しますか？</div>
-        <div class="small-note" style="margin-bottom:12px;">現在：${curCnt}個 → 読込後：${newCnt}個<br>うさぎ「${escapeHtml(pendingImportState.rabbit.name)}」も復元されます</div>
+        <div class="small-note" style="margin-bottom:12px;">現在：${curCnt}個 → 読込後：${newCnt}個<br>うさぎ「${escapeHtml(pendingImportState.rabbit.name)}」・マイ拠点「${escapeHtml(getBaseCity(pendingImportState.settings.startCity).name)}」も復元されます</div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-soft btn-sm" style="flex:1;" type="button" onclick="closeModal()">やめる</button>
           <button class="btn btn-purple btn-sm" style="flex:1;" type="button" onclick="applyImportCode()">復元する</button>
@@ -7248,6 +7733,8 @@ function execReset() {
   const prevTs = (state.meta && state.meta.updatedAt) || 0;
   state = createDefaultState();
   state.meta.updatedAt = Math.max(Date.now(), prevTs + 1);
+  lastWinnerId = null;
+  lastWinnerDieVal = 1;
   document.getElementById("decideResultArea").innerHTML = "";
   closeModal();
   saveState(true);
@@ -7376,7 +7863,11 @@ document.addEventListener("fullscreenchange", updateFullscreenUI);
 document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
 
 function syncSettingsUI() {
-  document.getElementById("startCitySel").value = state.settings.startCity || "osaka-miyakojima";
+  const baseLabel = document.getElementById("startCityPickerLabel");
+  if (baseLabel) {
+    const base = getBaseCity(state.settings.startCity);
+    baseLabel.textContent = `🏠 ${formatBaseFullLabel(base)}`;
+  }
   document.getElementById("limitCapChk").checked = !!state.settings.dailyCap;
   const opChk = document.getElementById("showOpeningChk");
   if (opChk) opChk.checked = state.settings.showOpening !== false;
@@ -7389,13 +7880,6 @@ function syncSettingsUI() {
   updateStorageDiagUI();
   updateFullscreenUI();
   updateBgmBtn();
-}
-
-function onStartCityChange() {
-  state.settings.startCity = document.getElementById("startCitySel").value;
-  saveState(true);
-  renderHome(); rebuildPool(); renderManualPicker(); renderMapAndList();
-  showToast(`出発地を「${CITY_MAP[state.settings.startCity].name}」に変更したで！`);
 }
 
 function onRuleChange() {
@@ -7439,9 +7923,6 @@ function initUIControls() {
   const regSel = document.getElementById("mapFilterRegion");
   regSel.innerHTML = `<option value="all">地域：すべて</option>` +
     REGIONS.map(r => `<option value="${r}">地域：${r}</option>`).join("");
-
-  const startSel = document.getElementById("startCitySel");
-  startSel.innerHTML = CITIES.map(c => `<option value="${c.id}">${escapeHtml(c.region)}｜${escapeHtml(c.name)}</option>`).join("");
 
   document.getElementById("mapLineChips").innerHTML =
     `<button class="chip active" data-line="all" type="button" onclick="setMapLine('all')">全ルート</button>` +
