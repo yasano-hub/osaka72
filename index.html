@@ -103,34 +103,35 @@
   /* ヘッダー */
   .app-header {
     flex-shrink: 0;
-    padding: calc(var(--safe-top) + 8px) 12px 8px;
+    padding: calc(var(--safe-top) + 8px) 10px 8px;
     background: linear-gradient(135deg, #6A1B9A 0%, #9C27B0 58%, #E83F6F 100%);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 5px;
     box-shadow: 0 3px 10px rgba(90, 24, 154, 0.25);
     z-index: 23;
   }
 
   .brand-wrap {
     min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
   }
 
   .brand-title {
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 900;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .brand-sub {
-    font-size: 10px;
+    font-size: 9.5px;
     opacity: 0.9;
     font-weight: 700;
     white-space: nowrap;
@@ -141,21 +142,21 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
   .hdr-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.45);
     color: #fff;
     border-radius: 999px;
-    padding: 5px 10px;
-    min-height: 32px;
-    font-size: 11px;
+    padding: 4px 7px;
+    min-height: 29px;
+    font-size: 10px;
     font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
@@ -179,20 +180,67 @@
     color: #FFFDF5;
   }
 
+  /* ヘッダー常設「？ 使い方」小ボタン */
+  .hdr-help-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(255, 255, 255, 0.26);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 7px 3px 4px;
+    min-height: 29px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(56, 20, 90, 0.18);
+    transition: transform 0.12s, background 0.18s;
+  }
+
+  .hdr-help-btn:active {
+    transform: scale(0.93);
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .hh-icon {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 360px) {
+    .brand-title { font-size: 12.5px; }
+    .hdr-pill { padding: 3px 6px; font-size: 9.5px; }
+    .hdr-help-btn { padding: 3px 6px 3px 3px; font-size: 9.5px; }
+    .hh-icon { width: 15px; height: 15px; font-size: 10px; }
+  }
+
   @keyframes bgmPulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.06); }
   }
 
-  /* トップナビ（ヘッダー直下） */
+  /* トップナビ（ヘッダー直下・5タブ） */
   .top-nav {
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     background: #FFFFFF;
     border-bottom: 1.5px solid var(--border);
-    padding: 4px 6px;
+    padding: 4px 4px;
     box-shadow: 0 2px 8px rgba(56, 38, 30, 0.06);
     z-index: 22;
   }
@@ -206,12 +254,12 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 5px 2px;
+    padding: 5px 1px;
     min-height: 46px;
     border-radius: 11px;
     color: var(--ink-sub);
     font-family: inherit;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
@@ -446,8 +494,8 @@
   .home-base-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 6px;
     margin-bottom: 8px;
   }
 
@@ -455,6 +503,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    min-width: 0;
     max-width: 100%;
     background: #FFF6E3;
     border: 1.5px solid #DEC8A4;
@@ -485,6 +534,7 @@
     font-weight: 800;
     color: var(--ink-sub);
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* 設定タブ マイ拠点選択ボタン */
@@ -526,18 +576,19 @@
   }
 
   .base-group-head {
-    font-size: 11px;
-    font-weight: 900;
-    color: var(--purple-dark);
-    padding: 7px 4px 4px;
-    border-bottom: 1.5px solid #EFE2CC;
-    background: #FFFDF8;
     position: sticky;
     top: 0;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 5px 8px;
+    margin: 6px 0 4px;
+    border-radius: 8px;
+    background: #F4E7CE;
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 900;
   }
 
   .base-item-row {
@@ -546,25 +597,399 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 6px;
-    border: none;
-    border-bottom: 1px solid #F3E9D8;
-    background: transparent;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    background: #FFFFFF;
+    border: 1.5px solid #EDE0C8;
+    border-radius: 12px;
     font-family: inherit;
     color: var(--ink);
     text-align: left;
     cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
   }
 
   .base-item-row:active {
-    background: #FFF3DA;
+    background: #FFF4DC;
+    border-color: var(--purple);
   }
 
   .base-item-row.current {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+
+  /* 使い方ガイド（スタイリッシュ・簡潔モーダルUI） */
+  .modal-box.is-guide {
+    max-width: 448px;
+    height: min(85vh, 740px);
+    height: min(85dvh, 740px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    border: 1.5px solid #DEC8A4;
+    border-radius: 22px;
+    background: #FBF7F0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .guide-head-fixed {
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-bottom: 1.5px solid #EFE2CC;
+    padding: 12px 13px 9px;
+  }
+
+  .guide-scroll-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 11px 11px 14px;
+  }
+
+  .guide-scroll-body > * + * {
+    margin-top: 10px;
+  }
+
+  .guide-hero {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #6A1B9A 0%, #9C27B0 58%, #E83F6F 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 11px 12px;
+    box-shadow: 0 5px 14px rgba(106, 27, 154, 0.22);
+  }
+
+  .guide-hero-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+
+  .guide-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .guide-hero-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .guide-sec-card {
+    background: #FFFFFF;
+    border: 1.5px solid #EFE2CC;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(56, 38, 30, 0.05);
+  }
+
+  .guide-sec-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+
+  .guide-num {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #7B2CBF, #E83F6F);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .guide-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .guide-tstep {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: #FCF9F4;
+    border: 1px solid #EFE2CC;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .guide-tbadge {
+    background: var(--purple-soft);
+    color: var(--purple-dark);
+    font-size: 10px;
+    font-weight: 900;
+    border-radius: 8px;
+    padding: 3px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .guide-ttext {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.42;
+    color: var(--ink-sub);
+  }
+
+  .guide-ttext strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+
+  .guide-map-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .guide-map-tile {
+    background: #FAF6EE;
+    border: 1px solid #EBDAC0;
+    border-radius: 11px;
+    padding: 7px 8px;
+    font-size: 10px;
+    line-height: 1.35;
+    color: var(--ink-sub);
+  }
+
+  .guide-map-tile strong {
+    display: block;
+    font-size: 11.5px;
+    color: var(--purple-dark);
+    margin-bottom: 1px;
+  }
+
+  .guide-map-tile.wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .guide-map-tile.wide strong {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .guide-route-diagram {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .guide-rd-box {
+    flex: 1;
+    min-width: 0;
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+    border: 1.5px solid #E6C28B;
+    background: #FFF9EB;
+  }
+
+  .guide-rd-box.ret {
+    border-color: #81C784;
+    background: #F0FBF4;
+  }
+
+  .guide-rd-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .guide-rd-box.ret .guide-rd-title {
+    color: #1B6B3B;
+  }
+
+  .guide-rd-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .guide-rd-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--purple);
+    flex-shrink: 0;
+  }
+
+  .guide-compact-list {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 11px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  .guide-compact-list li + li {
+    margin-top: 4px;
+  }
+
+  .guide-spec-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .guide-spec-item {
     background: #FAF3FF;
+    border: 1px solid #E3CEF8;
     border-radius: 10px;
-    border-bottom-color: transparent;
-    margin: 2px 0;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    line-height: 1.25;
+  }
+
+  .guide-spec-item strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--purple-dark);
+    margin-bottom: 1px;
+  }
+
+  .guide-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .guide-feature-tile {
+    background: #FCF9F4;
+    border: 1px solid #EFE2CC;
+    border-radius: 12px;
+    padding: 8px 9px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--ink-sub);
+  }
+
+  .guide-feature-tile strong {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .guide-callout {
+    background: #FFF6DC;
+    border: 1px solid #E6B954;
+    color: #6B4500;
+    border-radius: 11px;
+    padding: 7px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+
+  .guide-faq {
+    border: 1px solid #EFE2CC;
+    border-radius: 10px;
+    background: #FCF9F4;
+    margin-bottom: 5px;
+    overflow: hidden;
+  }
+
+  .guide-faq:last-child {
+    margin-bottom: 0;
+  }
+
+  .guide-faq summary {
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+    line-height: 1.38;
+  }
+
+  .guide-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-faq summary::after {
+    content: "＋";
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--purple);
+    flex-shrink: 0;
+  }
+
+  .guide-faq[open] summary::after {
+    content: "－";
+  }
+
+  .guide-faq-body {
+    padding: 6px 10px 8px;
+    font-size: 10.5px;
+    line-height: 1.48;
+    color: var(--ink-sub);
+    border-top: 1px dashed #EBDAC0;
+  }
+
+  .guide-quick-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 9px;
   }
 
   /* ボタン */
@@ -1238,19 +1663,19 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .seg-tabs.five {
+  .seg-tabs.four {
     grid-auto-flow: row;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3px;
   }
 
-  .seg-tabs.five .seg-btn {
+  .seg-tabs.four .seg-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
-    font-size: 9.5px;
+    font-size: 10px;
     line-height: 1.15;
     padding: 6px 2px;
     min-height: 44px;
@@ -2540,12 +2965,15 @@
     <div class="header-actions">
       <button id="bgmToggleBtn" class="hdr-pill waiting" type="button" onclick="toggleBgm()">♪ BGM ON</button>
       <span id="hdrTodayPill" class="hdr-pill" style="cursor:default;">今日 0/2</span>
+      <button id="hdrGuideBtn" class="hdr-help-btn" type="button" onclick="openGuideModal('all')" aria-label="使い方ガイド">
+        <span class="hh-icon">？</span><span>使い方</span>
+      </button>
     </div>
   </header>
 
   <div class="leopard-strip"></div>
 
-  <!-- トップナビ（ヘッダー直下） -->
+  <!-- トップナビ（ヘッダー直下・5タブ） -->
   <nav class="top-nav">
     <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')">
       <span class="ni">🏠</span><span>ホーム</span>
@@ -2558,6 +2986,9 @@
     </button>
     <button id="nav-book" class="nav-btn" type="button" onclick="switchTab('book')">
       <span class="ni">💮</span><span>スタンプ帳</span>
+    </button>
+    <button id="nav-settings" class="nav-btn" type="button" onclick="switchTab('settings')">
+      <span class="ni">⚙️</span><span>設定</span>
     </button>
   </nav>
 
@@ -2770,14 +3201,13 @@
       <div id="mapListArea" style="display:none;"></div>
     </section>
 
-    <!-- TAB 4: スタンプ帳・設定 -->
+    <!-- TAB 4: スタンプ帳 -->
     <section id="tab-book" class="tab-pane">
-      <div class="seg-tabs five">
+      <div class="seg-tabs four">
         <button id="bkSubStamp" class="seg-btn active" type="button" onclick="switchBookSub('stamp')"><span>💮</span><span>御朱印</span></button>
         <button id="bkSubHistory" class="seg-btn" type="button" onclick="switchBookSub('history')"><span>📅</span><span>履歴</span></button>
         <button id="bkSubCandy" class="seg-btn" type="button" onclick="switchBookSub('candy')"><span>🍬</span><span>飴ちゃん</span></button>
         <button id="bkSubBadge" class="seg-btn" type="button" onclick="switchBookSub('badge')"><span>🏆</span><span>バッジ</span></button>
-        <button id="bkSubSet" class="seg-btn" type="button" onclick="switchBookSub('set')"><span>⚙️</span><span>設定</span></button>
       </div>
 
       <!-- 御朱印帳 -->
@@ -2823,112 +3253,115 @@
       <div id="bookBadgePane" style="display:none;">
         <div id="badgeListArea"></div>
       </div>
+    </section>
 
-      <!-- 設定・引き継ぎ -->
-      <div id="bookSetPane" style="display:none;">
-        <div id="saveCardBox" class="card" style="margin-bottom:12px;">
-          <div class="card-title-row">
-            <div class="card-title">💾 引き継ぎ・バックアップ</div>
-            <span id="storageStatusPill" class="pill pill-gray">確認中…</span>
-          </div>
-          <div class="small-note" style="margin-bottom:8px;">
-            記録はこのスマホ内に<strong>自動で保存</strong>されます。機種変更・履歴の消去・ホーム画面アイコンの作り直しにそなえて、たまに<strong>引き継ぎコード（OSAKA72:）</strong>をメモ帳やLINEに控えておくと安心やで！
-          </div>
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <button class="btn btn-gold btn-sm" style="flex:1; min-width:0;" type="button" onclick="exportSaveCode()">📤 コード発行＆コピー</button>
-            <button class="btn btn-soft btn-sm" type="button" onclick="downloadJsonBackup()">JSON保存</button>
-          </div>
-          <textarea id="saveCodeOutput" class="mono-box" readonly placeholder="ここに引き継ぎコードが表示されます" style="margin-bottom:10px;"></textarea>
-          <div class="divider"></div>
-          <div class="small-note" style="font-weight:800; margin-bottom:4px;">📥 引き継ぎコード貼り付けで復元</div>
-          <textarea id="saveCodeInput" class="mono-box" placeholder="OSAKA72:... をここに貼り付けてな" style="margin-bottom:8px;"></textarea>
-          <button class="btn btn-purple btn-sm btn-block" type="button" onclick="previewImportCode()">コードを読み込んで確認</button>
-          <details class="diag-details">
-            <summary>🔧 詳細：保存状態の診断を見る（不具合時用）</summary>
-            <div id="storageDiagBox" class="diag-box"></div>
-          </details>
+    <!-- TAB 5: 設定（独立タブ） -->
+    <section id="tab-settings" class="tab-pane">
+      <div id="saveCardBox" class="card">
+        <div class="card-title-row">
+          <div class="card-title">💾 引き継ぎ・バックアップ</div>
+          <span id="storageStatusPill" class="pill pill-gray">確認中…</span>
         </div>
+        <div class="small-note" style="margin-bottom:8px;">
+          記録はこのスマホ内に<strong>自動で保存</strong>されます。機種変更・履歴の消去・ホーム画面アイコンの作り直しにそなえて、たまに<strong>引き継ぎコード（OSAKA72:）</strong>をメモ帳やLINEに控えておくと安心やで！
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button class="btn btn-gold btn-sm" style="flex:1; min-width:0;" type="button" onclick="exportSaveCode()">📤 コード発行＆コピー</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="downloadJsonBackup()">JSON保存</button>
+        </div>
+        <textarea id="saveCodeOutput" class="mono-box" readonly placeholder="ここに引き継ぎコードが表示されます" style="margin-bottom:10px;"></textarea>
+        <div class="divider"></div>
+        <div class="small-note" style="font-weight:800; margin-bottom:4px;">📥 引き継ぎコード貼り付けで復元</div>
+        <textarea id="saveCodeInput" class="mono-box" placeholder="OSAKA72:... をここに貼り付けてな" style="margin-bottom:8px;"></textarea>
+        <button class="btn btn-purple btn-sm btn-block" type="button" onclick="previewImportCode()">コードを読み込んで確認</button>
+        <details class="diag-details">
+          <summary>🔧 詳細：保存状態の診断を見る（不具合時用）</summary>
+          <div id="storageDiagBox" class="diag-box"></div>
+        </details>
+      </div>
 
-        <div class="card" style="margin-bottom:12px;">
-          <div class="card-title" style="margin-bottom:8px;">🏠 マイ拠点・ルール設定</div>
-          <div style="margin-bottom:10px;">
-            <div class="small-note" style="font-weight:800; margin-bottom:4px;">マイ拠点（出発・帰還エリア）</div>
-            <button id="startCityPickerBtn" class="base-picker-btn" type="button" onclick="openBasePickerModal(false)">
-              <span id="startCityPickerLabel" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🏠 大阪市｜都島区</span>
-              <span class="pill pill-purple" style="font-size:10px; flex-shrink:0;">変更する ▾</span>
-            </button>
-            <div class="small-note" style="margin-top:4px;">※ 番地・住所は不要。選ぶのはエリアだけで、このスマホ内にのみ保存されます（兵庫・京都・奈良・和歌山の主要エリアも選択OK）。</div>
-          </div>
-          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:10px;">
-            <span>1日2市区町村までのストッパー</span>
-            <input id="limitCapChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">🏠 マイ拠点・ルール設定</div>
+        <div style="margin-bottom:10px;">
+          <div class="small-note" style="font-weight:800; margin-bottom:4px;">マイ拠点（出発・帰還エリア）</div>
+          <button id="startCityPickerBtn" class="base-picker-btn" type="button" onclick="openBasePickerModal(false)">
+            <span id="startCityPickerLabel" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🏠 大阪市｜都島区</span>
+            <span class="pill pill-purple" style="font-size:10px; flex-shrink:0;">変更する ▾</span>
+          </button>
+          <div class="small-note" style="margin-top:4px;">※ 番地・住所は不要。選ぶのはエリアだけで、このスマホ内にのみ保存されます（兵庫・京都・奈良・和歌山の主要エリアも選択OK）。</div>
+        </div>
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:10px;">
+          <span>1日2市区町村までのストッパー</span>
+          <input id="limitCapChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+        </label>
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
+          <span>起動時にオープニング画面を表示</span>
+          <input id="showOpeningChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+        </label>
+        <button class="btn btn-soft btn-xs btn-block" type="button" onclick="previewOpeningScreen()">🎬 オープニング画面をもう1回見る</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">🎵 BGM・効果音設定</div>
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
+          <span>起動時にBGMを自動再生</span>
+          <input id="bgmOnChk" type="checkbox" checked onchange="onBgmEnabledChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+        </label>
+        <div class="small-note" style="margin-bottom:8px;">※ オープニングの「▶ 出発する！」をタップすると、自転車のベル音「チリン♪」と一緒にBGMが始まるで！（本体横の消音スイッチONにも注意な！）</div>
+        <div style="margin-bottom:8px;">
+          <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">BGMトラック</label>
+          <select id="bgmTrackSel" onchange="onBgmSettingChange()" style="width:100%;">
+            <option value="0">1. 陽気な大阪ポップス</option>
+            <option value="1">2. ゆったり淀川チル</option>
+          </select>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="small-note" style="font-weight:800; display:flex; justify-content:space-between;">
+            <span>BGM音量</span>
+            <span id="bgmVolLabel">35%</span>
           </label>
-          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
-            <span>起動時にオープニング画面を表示</span>
-            <input id="showOpeningChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
-          </label>
-          <button class="btn btn-soft btn-xs btn-block" type="button" onclick="previewOpeningScreen()">🎬 オープニング画面をもう1回見る</button>
+          <input id="bgmVolRange" type="range" min="5" max="100" value="35" oninput="onBgmSettingChange()" style="width:100%; accent-color:var(--purple);">
         </div>
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer;">
+          <span>効果音（SE・ベル音）を鳴らす</span>
+          <input id="seToggleChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+        </label>
+      </div>
 
-        <div class="card" style="margin-bottom:12px;">
-          <div class="card-title" style="margin-bottom:8px;">🎵 BGM・効果音設定</div>
-          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
-            <span>起動時にBGMを自動再生</span>
-            <input id="bgmOnChk" type="checkbox" checked onchange="onBgmEnabledChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
-          </label>
-          <div class="small-note" style="margin-bottom:8px;">※ オープニングの「▶ 出発する！」をタップすると、自転車のベル音「チリン♪」と一緒にBGMが始まるで！（本体横の消音スイッチONにも注意な！）</div>
-          <div style="margin-bottom:8px;">
-            <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">BGMトラック</label>
-            <select id="bgmTrackSel" onchange="onBgmSettingChange()" style="width:100%;">
-              <option value="0">1. 陽気な大阪ポップス</option>
-              <option value="1">2. ゆったり淀川チル</option>
-            </select>
-          </div>
-          <div style="margin-bottom:8px;">
-            <label class="small-note" style="font-weight:800; display:flex; justify-content:space-between;">
-              <span>BGM音量</span>
-              <span id="bgmVolLabel">35%</span>
-            </label>
-            <input id="bgmVolRange" type="range" min="5" max="100" value="35" oninput="onBgmSettingChange()" style="width:100%; accent-color:var(--purple);">
-          </div>
-          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer;">
-            <span>効果音（SE・ベル音）を鳴らす</span>
-            <input id="seToggleChk" type="checkbox" checked onchange="onRuleChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
-          </label>
+      <div class="card">
+        <div class="card-title-row" style="margin-bottom:6px;">
+          <div class="card-title">📱 全画面アプリ風で起動</div>
+          <span id="pwaModePill" class="pill pill-gray">ブラウザ表示</span>
         </div>
-
-        <div class="card" style="margin-bottom:12px;">
-          <div class="card-title-row" style="margin-bottom:6px;">
-            <div class="card-title">📱 全画面アプリ風で起動</div>
-            <span id="pwaModePill" class="pill pill-gray">ブラウザ表示</span>
-          </div>
-          <div class="small-note" style="margin-bottom:8px;">
-            <strong>iPhone (Safari)：</strong>共有ボタン →「ホーム画面に追加」→ <strong>「Webアプリとして開く」をオン</strong>にして追加！<br>
-            <strong>Android (Chrome)：</strong>右上「⋮」→「ホーム画面に追加」<br>
-            ※ 埋め込み枠・LINE・プレビューではなく、公開URLを単体ブラウザで開いてから追加してな！<br>
-            ※ <strong>Safariのデータとホーム画面アイコンのデータは別扱い</strong>になることがあるから、追加前に上の<strong>引き継ぎコード</strong>を控えといてな。
-          </div>
-          <button id="fullscreenToggleBtn" class="btn btn-purple btn-sm btn-block" type="button" onclick="toggleWebFullscreen()">🖥️ いま全画面表示にする</button>
+        <div class="small-note" style="margin-bottom:8px;">
+          <strong>iPhone (Safari)：</strong>共有ボタン →「ホーム画面に追加」→ <strong>「Webアプリとして開く」をオン</strong>にして追加！<br>
+          <strong>Android (Chrome)：</strong>右上「⋮」→「ホーム画面に追加」<br>
+          ※ 埋め込み枠・LINE・プレビューではなく、公開URLを単体ブラウザで開いてから追加してな！<br>
+          ※ <strong>Safariのデータとホーム画面アイコンのデータは別扱い</strong>になることがあるから、追加前に上の<strong>引き継ぎコード</strong>を控えといてな。
         </div>
+        <button id="fullscreenToggleBtn" class="btn btn-purple btn-sm btn-block" type="button" onclick="toggleWebFullscreen()">🖥️ いま全画面表示にする</button>
+      </div>
 
-        <div class="card" style="margin-bottom:12px;">
-          <div class="card-title" style="margin-bottom:6px;">⚠️ データの初期化</div>
-          <div class="small-note" style="margin-bottom:8px;">全スタンプ・うさぎ育成・距離・飴ちゃんが最初に戻ります。先に引き継ぎコードを控えといてな！</div>
-          <button class="btn btn-danger btn-sm btn-block" type="button" onclick="confirmReset()">記録をすべて初期化する</button>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:6px;">⚠️ データの初期化</div>
+        <div class="small-note" style="margin-bottom:8px;">全スタンプ・うさぎ育成・距離・飴ちゃんが最初に戻ります。先に引き継ぎコードを控えといてな！</div>
+        <button class="btn btn-danger btn-sm btn-block" type="button" onclick="confirmReset()">記録をすべて初期化する</button>
+      </div>
+
+      <div class="card" style="background:#FFFBF2; box-shadow:none;">
+        <div class="card-title-row" style="margin-bottom:6px;">
+          <div class="card-title" style="font-size:13px;">ℹ️ このアプリについて・免責事項</div>
+          <button class="btn btn-soft btn-xs" type="button" onclick="openGuideModal('all')">？ 使い方</button>
         </div>
-
-        <div class="card" style="background:#FFFBF2; box-shadow:none;">
-          <div class="card-title" style="margin-bottom:6px; font-size:13px;">ℹ️ このアプリについて・免責事項</div>
-          <div class="small-note">
-            ・記録データはお使いの端末内のみに保存され、外部サーバーへ送信されません。<br>
-            ・距離・所要時間・消費カロリーは各地点の座標をもとにした目安です。<br>
-            ・道路交通法や現地の案内（自転車通行規制等）を守って安全にお楽しみください。
-          </div>
-          <div class="divider" style="margin:8px 0;"></div>
-          <div class="app-footer-copy">
-            © 2026 大阪72チャリ制覇！<br>
-            <span style="font-size:9.5px; opacity:0.85;">イラスト・テキスト・BGM等の無断転載・複製はご遠慮ください。</span>
-          </div>
+        <div class="small-note">
+          ・記録データはお使いの端末内のみに保存され、外部サーバーへ送信されません。<br>
+          ・距離・所要時間・消費カロリーは各地点の座標をもとにした目安です。<br>
+          ・道路交通法や現地の案内（自転車通行規制等）を守って安全にお楽しみください。
+        </div>
+        <div class="divider" style="margin:8px 0;"></div>
+        <div class="app-footer-copy">
+          © 2026 大阪72チャリ制覇！<br>
+          <span style="font-size:9.5px; opacity:0.85;">イラスト・テキスト・BGM等の無断転載・複製はご遠慮ください。</span>
         </div>
       </div>
     </section>
@@ -5134,6 +5567,8 @@ let routeEditorState = {
 };
 let isBasePickerOpen = false;
 let basePickerState = { isOnboarding: false, area: "all", query: "" };
+let isGuideOpen = false;
+let currentGuideSec = "all";
 
 function clearEvoTimers() {
   if (pendingEvoTimer) {
@@ -5165,7 +5600,8 @@ function switchTab(tab) {
   if (main) main.scrollTop = 0;
   if (tab === "map") renderMapAndList();
   if (tab === "decide") { rebuildPool(); renderManualPicker(); }
-  if (tab === "book") { renderStampBook(); renderHistory(); renderCandiesAndBadges(); syncSettingsUI(); }
+  if (tab === "book") { renderStampBook(); renderHistory(); renderCandiesAndBadges(); }
+  if (tab === "settings") { syncSettingsUI(); updateStorageDiagUI(); }
 }
 
 function switchDecideSub(sub) {
@@ -5189,15 +5625,17 @@ function switchMapSub(sub) {
 }
 
 function switchBookSub(sub) {
+  if (sub === "set") { switchTab("settings"); return; }
   playSfx("tap");
   currentBookSub = sub;
-  ["stamp", "history", "candy", "badge", "set"].forEach(k => {
+  ["stamp", "history", "candy", "badge"].forEach(k => {
     const cap = k.charAt(0).toUpperCase() + k.slice(1);
-    document.getElementById(`bkSub${cap}`).classList.toggle("active", k === sub);
-    document.getElementById(`book${cap}Pane`).style.display = k === sub ? "block" : "none";
+    const btn = document.getElementById(`bkSub${cap}`);
+    const pane = document.getElementById(`book${cap}Pane`);
+    if (btn) btn.classList.toggle("active", k === sub);
+    if (pane) pane.style.display = k === sub ? "block" : "none";
   });
   if (sub === "history") renderHistory();
-  if (sub === "set") updateStorageDiagUI();
 }
 
 function showToast(msg) {
@@ -5212,7 +5650,10 @@ function showToast(msg) {
 function openModal(html) {
   isRouteEditorOpen = false;
   isBasePickerOpen = false;
-  document.getElementById("modalBox").innerHTML = html;
+  isGuideOpen = false;
+  const mb = document.getElementById("modalBox");
+  mb.classList.remove("is-guide");
+  mb.innerHTML = html;
   document.getElementById("modalOverlay").classList.add("open");
 }
 
@@ -5220,6 +5661,9 @@ function closeModal() {
   clearEvoTimers();
   isRouteEditorOpen = false;
   isBasePickerOpen = false;
+  isGuideOpen = false;
+  const mb = document.getElementById("modalBox");
+  if (mb) mb.classList.remove("is-guide");
   document.getElementById("modalOverlay").classList.remove("open");
 }
 
@@ -5276,13 +5720,236 @@ function buildMapsPlaceUrl(city) {
 }
 
 /* =========================================================
+ * 7.2 スタイリッシュ使い方ガイドモーダル（ネタバレ完全なし）
+ * ========================================================= */
+const GUIDE_SECTIONS = [
+  { id: "all", label: "すべて" },
+  { id: "start", label: "はじめ方" },
+  { id: "route", label: "距離・ルート" },
+  { id: "play", label: "楽しみ方" },
+  { id: "save", label: "保存・Q&A" }
+];
+
+function getGuideCardsHtml(sec) {
+  const show = (id) => sec === "all" || sec === id;
+  let html = "";
+
+  if (show("start")) {
+    html += `
+      <div class="guide-hero">
+        <div class="guide-hero-avatar">${getMicchanSVG("smile", 42)}</div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:13.5px; font-weight:900; line-height:1.25;">大阪72チャリ制覇！</div>
+          <div style="font-size:10.5px; opacity:0.92; line-height:1.35; margin-top:2px;">大阪府72市区町村をめぐり、相棒を育てるスタンプ帳</div>
+          <div class="guide-hero-pills">
+            <span class="guide-hero-pill">完全無料</span>
+            <span class="guide-hero-pill">登録不要</span>
+            <span class="guide-hero-pill">端末内保存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-sec-card">
+        <div class="guide-sec-head"><span class="guide-num">01</span><span>基本の3ステップ</span></div>
+        <div class="guide-timeline">
+          <div class="guide-tstep">
+            <span class="guide-tbadge">STEP 1</span>
+            <div class="guide-ttext">
+              <strong>マイ拠点を選ぶ</strong>
+              住所・番地は不要。ホームや設定から出発エリアを選べます（府外21エリア対応）。
+            </div>
+          </div>
+          <div class="guide-tstep">
+            <span class="guide-tbadge">STEP 2</span>
+            <div class="guide-ttext">
+              <strong>今日の行き先をセット</strong>
+              「きめる」のすごろく抽選か一覧から選び、枠①・②に入れます（この時点では距離加算なし）。
+            </div>
+          </div>
+          <div class="guide-tstep">
+            <span class="guide-tbadge">STEP 3</span>
+            <div class="guide-ttext">
+              <strong>到着 → 帰還で記録完了</strong>
+              「到着！押印」で片道分、「マイ拠点に帰還！」で残り半分が加算されます。
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-map-grid">
+          <div class="guide-map-tile"><strong>🏠 ホーム</strong>今日の枠・マイ拠点・達成率</div>
+          <div class="guide-map-tile"><strong>🎲 きめる</strong>すごろく抽選・自分で選ぶ</div>
+          <div class="guide-map-tile"><strong>🗺️ マップ</strong>エリア地図・検索・CR絞込</div>
+          <div class="guide-map-tile"><strong>💮 スタンプ帳</strong>御朱印・履歴・飴・バッジ</div>
+          <div class="guide-map-tile wide"><strong>⚙️ 設定</strong><span style="text-align:right;">引き継ぎ・マイ拠点・音量・ルール</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (show("route")) {
+    html += `
+      <div class="guide-sec-card">
+        <div class="guide-sec-head"><span class="guide-num">02</span><span>距離・ルート・帰還</span></div>
+        <div class="guide-route-diagram">
+          <div class="guide-rd-box">
+            <div class="guide-rd-title">📍 到着！押印</div>
+            <div class="guide-rd-sub">片道・区間を加算<br>→ ライド中</div>
+          </div>
+          <div class="guide-rd-arrow">→</div>
+          <div class="guide-rd-box ret">
+            <div class="guide-rd-title">🏠 帰還！</div>
+            <div class="guide-rd-sub">復路分を加算<br>→ 往復フル完了</div>
+          </div>
+        </div>
+
+        <ul class="guide-compact-list">
+          <li><strong>別ルート・寄り道</strong>：帰還画面や「ルート編集」で経由町を追加・並替（保存ボタンを押すまで加算されません）。</li>
+          <li><strong>ハシゴ＆地図案内</strong>：①をセットするとお隣の町を提案。Googleマップの自転車ルートも1タップで開きます。</li>
+          <li><strong>スタンプなしの日</strong>：「スタンプ帳 → 履歴」内の<strong>＋フリーライドを記録</strong>から追加できます。</li>
+          <li><strong>押し忘れ・変更</strong>：未帰還の日はホームでお知らせ。マイ拠点変更時も過去日はそのまま保持されます。</li>
+        </ul>
+
+        <div class="guide-spec-bar">
+          <div class="guide-spec-item"><strong>直線 × 1.3</strong>距離目安（拠点内1km）</div>
+          <div class="guide-spec-item"><strong>時速 15km</strong>所要時間の目安</div>
+          <div class="guide-spec-item"><strong>28 kcal/km</strong>消費目安（調整可）</div>
+        </div>
+
+        <div class="guide-callout">💡 遠回りはホーム最上部の <strong>TODAY</strong> → <strong>+1 / +3 / +5km</strong> で微調整できます。地元エリアも「地元ポタ（約1km）」で押印OK！</div>
+      </div>
+    `;
+  }
+
+  if (show("play")) {
+    html += `
+      <div class="guide-sec-card">
+        <div class="guide-sec-head"><span class="guide-num">03</span><span>育てる・集める楽しみ</span></div>
+        <div class="guide-feature-grid">
+          <div class="guide-feature-tile">
+            <strong>🐰 相棒のうさぎ</strong>
+            なでなでやおやつ（🥕）でお世話。走る距離が増えるほど成長します（名前・毛色・きせかえ自由）。
+          </div>
+          <div class="guide-feature-tile">
+            <strong>🍬 ご当地飴ちゃん</strong>
+            スタンプを押すたびに飴ちゃんとニンジンを1個獲得。コレクションはスタンプ帳で見られます。
+          </div>
+          <div class="guide-feature-tile">
+            <strong>🎭 トーク</strong>
+            距離を重ねると、みっちゃんとうさぎの掛け合いが少しずつ解放されます。
+          </div>
+          <div class="guide-feature-tile">
+            <strong>🛣️ サイクルライン</strong>
+            マップで5路線（淀川・大和川・石川CR等）を絞り込み。全エリア制覇でバッジが輝きます。
+          </div>
+        </div>
+        <div class="guide-callout">✨ どんな姿やエピソードが待っているかは、走ってからのお楽しみ！</div>
+        <div class="guide-quick-row">
+          <button class="btn btn-primary btn-xs" type="button" onclick="closeModal(); switchTab('decide');">🎲 きめるタブへ</button>
+          <button class="btn btn-purple btn-xs" type="button" onclick="closeModal(); openRabbitModal();">🐰 おうちを開く</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (show("save")) {
+    html += `
+      <div class="guide-sec-card">
+        <div class="guide-sec-head"><span class="guide-num">04</span><span>保存・引き継ぎ・全画面</span></div>
+        <ul class="guide-compact-list">
+          <li><strong>自動保存</strong>：端末内のみに3重保存され、外部サーバーへは一切送信されません。</li>
+          <li><strong>引き継ぎコード</strong>：10件増えるごとに設定タブへ赤丸でお知らせ。メモ帳等に控えておくと機種変更も安心です（JSON保存可）。</li>
+          <li><strong>iPhone全画面</strong>：Safari共有 →「ホーム画面に追加」→<strong>「Webアプリとして開く」ON</strong>で快適起動（Androidは「⋮」から追加）。</li>
+        </ul>
+        <div class="guide-callout">⚠️ LINE等のアプリ内ブラウザは記録が消えやすいため、<strong>Safari / Chrome</strong> で開いてください。Safariとホーム画面アイコンは別保存扱いになります。</div>
+        <div class="guide-quick-row">
+          <button class="btn btn-gold btn-xs" type="button" onclick="closeModal(); switchTab('settings');">⚙️ 設定・引き継ぎ</button>
+          <button class="btn btn-soft btn-xs" type="button" onclick="closeModal(); openBasePickerModal(false);">🏠 マイ拠点を変更</button>
+        </div>
+      </div>
+
+      <div class="guide-sec-card">
+        <div class="guide-sec-head"><span class="guide-num">Q&amp;A</span><span>よくある質問</span></div>
+        <details class="guide-faq">
+          <summary>音（BGM・ベル）が鳴らないときは？</summary>
+          <div class="guide-faq-body">iPhone本体横の消音スイッチがONだと鳴りません。曲切替や音量は右上「♪」・設定タブで調整できます。</div>
+        </details>
+        <details class="guide-faq">
+          <summary>誤って押印した・やり直したいときは？</summary>
+          <div class="guide-faq-body">その町の詳細シート下「このスタンプを取り消す」を押すと、飴ちゃん・ニンジン・距離も自動で再計算されます。</div>
+        </details>
+        <details class="guide-faq">
+          <summary>1日に3ヶ所以上まわりたいときは？</summary>
+          <div class="guide-faq-body">上部「⚙️ 設定」にある「1日2市区町村までのストッパー」をOFFにしてください。</div>
+        </details>
+        <details class="guide-faq">
+          <summary>住所や位置情報（GPS）は使いますか？</summary>
+          <div class="guide-faq-body">使いません。マイ拠点で選ぶのは市区町村エリアだけで、外部への送信も一切ありません。</div>
+        </details>
+        <details class="guide-faq">
+          <summary>大阪府外在住・安全上の注意は？</summary>
+          <div class="guide-faq-body">兵庫・京都・奈良・和歌山の21エリアから出発OK（すごろくは「全距離」推奨）。操作は必ず安全な場所に停止して行ってください。</div>
+        </details>
+      </div>
+    `;
+  }
+
+  return html;
+}
+
+function openGuideModal(sec = "all") {
+  playSfx("tap");
+  currentGuideSec = GUIDE_SECTIONS.some(s => s.id === sec) ? sec : "all";
+  const mb = document.getElementById("modalBox");
+  openModal(`
+    <div class="guide-head-fixed">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="font-size:15px; font-weight:900; color:var(--purple-dark); display:inline-flex; align-items:center; gap:6px;">
+          <span class="hh-icon" style="width:21px; height:21px; background:var(--purple-soft); color:var(--purple-dark); font-size:12px;">？</span>
+          <span>使い方ガイド</span>
+        </span>
+        <button class="sheet-close" style="width:30px; height:30px; font-size:16px;" type="button" onclick="closeModal()" aria-label="閉じる">×</button>
+      </div>
+      <div id="guideSecChips" class="chip-row" style="padding-bottom:1px;">
+        ${GUIDE_SECTIONS.map(s => `<button class="chip ${s.id === currentGuideSec ? "active" : ""}" style="min-height:29px; padding:4px 10px; font-size:11px;" data-sec="${s.id}" type="button" onclick="setGuideSection('${s.id}')">${escapeHtml(s.label)}</button>`).join("")}
+      </div>
+    </div>
+    <div id="guideScrollBody" class="guide-scroll-body">
+      ${getGuideCardsHtml(currentGuideSec)}
+      <div style="padding-top:2px;">
+        <button class="btn btn-soft btn-sm btn-block" type="button" onclick="closeModal()">とじて戻る</button>
+      </div>
+    </div>
+  `);
+  isGuideOpen = true;
+  if (mb) mb.classList.add("is-guide");
+}
+
+function setGuideSection(sec) {
+  playSfx("tap");
+  currentGuideSec = GUIDE_SECTIONS.some(s => s.id === sec) ? sec : "all";
+  document.querySelectorAll("#guideSecChips .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.sec === currentGuideSec);
+  });
+  const body = document.getElementById("guideScrollBody");
+  if (body) {
+    body.innerHTML = `
+      ${getGuideCardsHtml(currentGuideSec)}
+      <div style="padding-top:2px;">
+        <button class="btn btn-soft btn-sm btn-block" type="button" onclick="closeModal()">とじて戻る</button>
+      </div>
+    `;
+    body.scrollTop = 0;
+  }
+}
+
+/* =========================================================
  * 7.5 マイ拠点選択モーダル
  * ========================================================= */
 function maybeShowOnboardingBasePicker() {
   if (openingActive || openingLeaving) return;
   if (!storageDiag.backupRestoreDone) return;
   if (state.settings.startCityConfigured) return;
-  if (isBasePickerOpen || isRouteEditorOpen) return;
+  if (isBasePickerOpen || isRouteEditorOpen || isGuideOpen) return;
   openBasePickerModal(true);
 }
 
@@ -5471,7 +6138,7 @@ function applyBaseCityChange(cityId, updateTodayRoute = false, isOnboarding = fa
   playSfx(isOnboarding ? "hop" : "tap");
   const outNote = chosen.isOutOfPref ? "（すごろくは「全距離」がおすすめやで！）" : "";
   if (isOnboarding) {
-    setMicchan("excited", `マイ拠点は「${chosen.name}」やな！準備バッチリ、大阪72ヶ所めぐり楽しも〜${outNote}`);
+    setMicchan("excited", `マイ拠点は「${chosen.name}」やな！迷ったら右上の「？ 使い方」を見てな、一緒に楽しも〜${outNote}`);
     showToast(`🏠 マイ拠点を「${chosen.name}」にしたで！いつでも変更OK`);
   } else if (updateTodayRoute) {
     setMicchan("smile", `今日のお出かけ先もマイ拠点「${chosen.name}」基準に更新しといたで！`);
@@ -6377,10 +7044,10 @@ function renderHomeBasePill() {
   const prefTag = base.isOutOfPref ? `<span class="hbp-pref">(${escapeHtml(base.region)})</span>` : "";
   row.innerHTML = `
     <button class="home-base-pill" type="button" onclick="openBasePickerModal(false)" title="マイ拠点を変更する">
-      <span>🏠 マイ拠点：</span>
+      <span style="flex-shrink:0;">🏠 マイ拠点：</span>
       <span class="hbp-name">${escapeHtml(shortName)}</span>
       ${prefTag}
-      <span style="font-size:10px; color:var(--ink-sub);">▾</span>
+      <span style="font-size:10px; color:var(--ink-sub); flex-shrink:0;">▾</span>
     </button>
   `;
 }
@@ -6605,7 +7272,9 @@ function updateBackupReminderUI() {
   const needRemind = count >= 10;
   const area = document.getElementById("backupReminderArea");
   const navBook = document.getElementById("nav-book");
-  if (navBook) navBook.classList.toggle("nav-dot", needRemind);
+  const navSettings = document.getElementById("nav-settings");
+  if (navBook) navBook.classList.remove("nav-dot");
+  if (navSettings) navSettings.classList.toggle("nav-dot", needRemind);
   if (!area) return;
   if (!needRemind) {
     area.style.display = "none";
@@ -6622,8 +7291,7 @@ function updateBackupReminderUI() {
 }
 
 function openBackupNow() {
-  switchTab("book");
-  switchBookSub("set");
+  switchTab("settings");
   exportSaveCode();
 }
 
