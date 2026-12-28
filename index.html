@@ -173,6 +173,12 @@
     animation: bgmPulse 1.4s ease-in-out infinite;
   }
 
+  .hdr-pill.waiting {
+    background: rgba(255, 213, 79, 0.38);
+    border-color: #FFE082;
+    color: #FFFDF5;
+  }
+
   @keyframes bgmPulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.06); }
@@ -318,7 +324,7 @@
     white-space: nowrap;
   }
 
-  /* メインスクロール領域（iOS Safari崩れ防止でblock+margin設計） */
+  /* メインスクロール領域 */
   .app-main {
     flex: 1 1 0%;
     min-height: 0;
@@ -798,7 +804,7 @@
     padding: 10px 8px;
     border: 2px dashed #D8BE94;
     background: #FFFBF2;
-    min-height: 98px;
+    min-height: 104px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -835,6 +841,137 @@
     font-weight: 900;
     margin: 3px 0;
     overflow-wrap: anywhere;
+  }
+
+  /* 本日のルート・帰還ステータスボックス */
+  .route-status-box {
+    margin-top: 10px;
+    border-radius: 14px;
+    padding: 10px;
+    border: 2px solid #D6B4F0;
+    background: linear-gradient(135deg, #FAF3FF 0%, #FFFDF8 100%);
+  }
+
+  .route-status-box.active-ride {
+    border-color: #FFA000;
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFFDF8 100%);
+  }
+
+  .route-status-box.returned-ride {
+    border-color: #81C784;
+    background: linear-gradient(135deg, #EEFBF3 0%, #FFFDF8 100%);
+  }
+
+  .unreturned-alert {
+    margin-top: 8px;
+    border-radius: 13px;
+    padding: 9px 10px;
+    border: 1.5px solid #FFA000;
+    background: #FFF6DB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .route-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0 8px;
+  }
+
+  .route-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: #FFFFFF;
+    border: 1px solid #DEC8A4;
+    color: var(--ink);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .route-node.rn-start, .route-node.rn-end, .route-node.rn-home {
+    background: #F4DFB6;
+    border-color: #C89B54;
+    color: #4A2E14;
+  }
+
+  .route-node.rn-stamp {
+    background: #E2F7EB;
+    border-color: #81C784;
+    color: #1B6B3B;
+  }
+
+  .route-node.rn-via {
+    background: #DFF4FB;
+    border-color: #4FC3F7;
+    color: #005B78;
+  }
+
+  .route-arrow {
+    font-size: 10px;
+    color: var(--ink-sub);
+    font-weight: 900;
+  }
+
+  .route-seg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 8px;
+    margin-bottom: 5px;
+  }
+
+  .route-seg-leg {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    padding: 0 8px 4px;
+  }
+
+  .via-chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 6px 0;
+  }
+
+  .via-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #DFF4FB;
+    border: 1.5px solid #4FC3F7;
+    color: #005B78;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+
+  .via-chip button {
+    border: none;
+    background: transparent;
+    color: #005B78;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0 1px;
+    line-height: 1;
   }
 
   .closed-banner {
@@ -1417,7 +1554,7 @@
     background: #FAF3FF;
   }
 
-  /* トースト（上部ナビ化のため画面下寄り） */
+  /* トースト */
   .toast {
     position: fixed;
     left: 50%;
@@ -1473,7 +1610,7 @@
     margin: 10px 0;
   }
 
-  /* 総合計オドメーター（スマート・サイコン風／全体テーマ統一配色） */
+  /* 総合計オドメーター */
   .odo-card {
     background: linear-gradient(155deg, #FFFFFF 0%, #FAF3FF 58%, #FFF7E8 100%);
     color: var(--ink);
@@ -1781,7 +1918,7 @@
     transition: width 0.85s cubic-bezier(.22, 1, .36, 1);
   }
 
-  /* 進化図鑑（ネタバレ封印・シルエット・❓） */
+  /* 進化図鑑 */
   .evo-row {
     display: flex;
     align-items: center;
@@ -1925,21 +2062,21 @@
 </head>
 <body>
 <div class="app-shell">
-  <!-- ヘッダー（ステータスバー裏まで紫グラデーションを広げるため最上部に配置） -->
+  <!-- ヘッダー -->
   <header class="app-header">
     <div class="brand-wrap">
       <div class="brand-title">🚲 大阪72チャリ制覇！</div>
       <div class="brand-sub">みっちゃんの飴ちゃん＆うさぎスタンプ帳</div>
     </div>
     <div class="header-actions">
-      <button id="bgmToggleBtn" class="hdr-pill" type="button" onclick="toggleBgm()">♪ BGM</button>
+      <button id="bgmToggleBtn" class="hdr-pill waiting" type="button" onclick="toggleBgm()">♪ BGM ON</button>
       <span id="hdrTodayPill" class="hdr-pill" style="cursor:default;">今日 0/2</span>
     </div>
   </header>
 
   <div class="leopard-strip"></div>
 
-  <!-- トップナビ（ヘッダー直下に移動） -->
+  <!-- トップナビ（ヘッダー直下） -->
   <nav class="top-nav">
     <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')">
       <span class="ni">🏠</span><span>ホーム</span>
@@ -1992,7 +2129,7 @@
       <!-- セーブ控え忘れリマインド（該当時のみ表示） -->
       <div id="backupReminderArea" style="display:none;"></div>
 
-      <!-- 本日のライド枠（1日2市区町村まで） -->
+      <!-- 本日のライド枠（1日2市区町村まで）＋ルート・帰還 -->
       <div class="card">
         <div class="card-title-row">
           <div class="card-title">🚩 本日のライド枠 <span id="homeTodayBadge" class="pill pill-purple">0/2</span></div>
@@ -2192,7 +2329,7 @@
             <div class="card-title">📅 日付別ライド履歴</div>
             <span id="histSummaryPill" class="pill pill-purple">0日</span>
           </div>
-          <div class="small-note">どの日にどこを走って合計何kmだったかを振り返れるで！タップで詳細が開きます。</div>
+          <div class="small-note">走った順番・別ルート経由・帰還状態や距離をいつでも見直せるで！「ルート編集」から経由した町も追加できます。</div>
         </div>
         <div id="historyListArea"></div>
       </div>
@@ -2223,7 +2360,7 @@
           </div>
           <div id="storageDiagBox" class="diag-box"></div>
           <div class="small-note" style="margin-bottom:8px;">
-            自動で<strong>3重保存（localStorage・IndexedDB・Cache）</strong>するで！ただし、ファイル直接開き・埋め込み枠・LINE内ブラウザ・プライベートモードはアプリを閉じると消えるので、この<strong>OSAKA72:</strong>コードもメモ帳やLINEに貼っといてな！
+            自動で<strong>3重保存（localStorage・IndexedDB・Cache）</strong>するで！念のため、この<strong>OSAKA72:</strong>コードもメモ帳やLINEに貼っとくとさらに安心やで！
           </div>
           <div style="display:flex; gap:6px; margin-bottom:8px;">
             <button class="btn btn-gold btn-sm" style="flex:1; min-width:0;" type="button" onclick="exportSaveCode()">📤 コード発行＆コピー</button>
@@ -2250,6 +2387,11 @@
 
         <div class="card" style="margin-bottom:12px;">
           <div class="card-title" style="margin-bottom:8px;">🎵 BGM・効果音設定</div>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">
+            <span>起動時にBGMを自動再生</span>
+            <input id="bgmOnChk" type="checkbox" checked onchange="onBgmEnabledChange()" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--purple);">
+          </label>
+          <div class="small-note" style="margin-bottom:8px;">※ iPhoneの仕様上、最初に画面をどこか1回タップしたタイミングで音が鳴り始めるで！</div>
           <div style="margin-bottom:8px;">
             <label class="small-note" style="font-weight:800; display:block; margin-bottom:4px;">BGMトラック</label>
             <select id="bgmTrackSel" onchange="onBgmSettingChange()" style="width:100%;">
@@ -2406,12 +2548,11 @@ const CITIES = [
   { id:"izumisano", name:"泉佐野市", ruby:"いずみさのし", region:"泉南", type:"市", lat:34.4050, lng:135.3168, hill:1, motif:"🧅", color:"#009688", spots:["りんくう公園","関空連絡橋ビュー"], gourmet:["泉州タマネギ料理","青空市場海鮮"], tip:"りんくうのマーブルビーチ、夕焼け時は感動モノやで！", cycleLines:[], neighbors:["kaizuka","kumatori","tajiri"] },
   { id:"kumatori", name:"熊取町", ruby:"くまとりちょう", region:"泉南", type:"町", lat:34.4036, lng:135.3570, hill:2, motif:"🌸", color:"#26A69A", spots:["永楽ゆめの森公園","中家住宅"], gourmet:["つろぎカフェ","和菓子"], tip:"貝塚・泉佐野の間にある落ち着いた町や。ひと休みに最高やな", cycleLines:[], neighbors:["kaizuka","izumisano","sennan"] },
   { id:"tajiri", name:"田尻町", ruby:"たじりちょう", region:"泉南", type:"町", lat:34.3941, lng:135.2913, hill:1, motif:"✈️", color:"#00695C", spots:["田尻スカイブリッジ","田尻漁港"], gourmet:["朝市海鮮","穴子天ぷら"], tip:"飛行機を間近で見ながらの海沿いポタ、めっちゃ爽快や！", cycleLines:[], neighbors:["izumisano","sennan"] },
-  { id:"sennan", name:"泉南市", ruby:"せんなんし", region:"泉南", type:"市", lat:34.3652, lng:135.2747, hill:2, motif:"🌅", color:"#004D40", spots:["泉南ロングパーク","サザンぴあ"], gourmet:["ロングパークカフェ","泉州海鮮"], tip:"都島からは大遠征クラス！帰りの輪行も選択肢に入れときや", cycleLines:[], neighbors:["tajiri","kumatori","hannan"] },
+  { id:"sennan", name:"泉南市", ruby:"せんなんし", region:"泉南", type:"市", lat:34.3652, lng:135.2747, hill:2, motif:"🌅", color:"#004D40", spots:["泉南ロングパーク","サザンぴあ"], gourmet:["ロングパークカフェ","泉州海鮮"], tip:"都島からは大遠征クラス！帰りのルートもしっかり決めとこな", cycleLines:[], neighbors:["tajiri","kumatori","hannan"] },
   { id:"hannan", name:"阪南市", ruby:"はんなんし", region:"泉南", type:"市", lat:34.3591, lng:135.2403, hill:2, motif:"🦀", color:"#3E2723", spots:["箱作海水浴場（ぴちぴちビーチ）","せんなん里海公園"], gourmet:["地魚ランチ","かき氷"], tip:"大阪の南端エリア突入や！うさぎの進化ゲージもグーンと伸びるで", cycleLines:[], neighbors:["sennan","misaki"] },
   { id:"misaki", name:"岬町", ruby:"みさきちょう", region:"泉南", type:"町", lat:34.3165, lng:135.1463, hill:3, motif:"🎣", color:"#263238", spots:["道の駅みさき","淡輪ときめきビーチ"], gourmet:["生しらす・海鮮丼","海辺カフェ"], tip:"ついに大阪府最南端の岬町！ここ来たらホンマに大拍手やで！！", cycleLines:[], neighbors:["hannan"] }
 ];
 
-// 件数チェック・辞書マップ
 const CITY_MAP = {};
 CITIES.forEach(c => { CITY_MAP[c.id] = c; });
 if (CITIES.length !== 72) {
@@ -2419,7 +2560,7 @@ if (CITIES.length !== 72) {
 }
 
 /* =========================================================
- * 2. 飴ちゃん・うさぎ進化（完全刷新）・掛け合いシアター・セリフ定義
+ * 2. 飴ちゃん・うさぎ進化・掛け合いシアター・セリフ定義
  * ========================================================= */
 const CANDIES = [
   { id:"pine", name:"パイン飴風", color:"#FFD54F", rim:"#FFA000", desc:"大阪の定番！走る元気が湧いてくる甘酸っぱさ" },
@@ -2520,8 +2661,8 @@ const THEATER_EPISODES = [
 const MICCHAN_QUIPS = [
   "あんた、今日もええ天気やで！ちょっとそこまで走ってきぃや〜",
   "水分補給と飴ちゃん、絶対に忘れんとってな！",
-  "都島からやったら淀川も大川もすぐや。ほんまええ立地やで！",
-  "1日2ヶ所までやから、無理せず四季を楽しもな。",
+  "目的地に着いたら「到着！」で片道、おうち着いたら「帰還！」でフルやで！",
+  "別の町を通って帰ったら「経由」に入れといたら、きっちり計算するからな！",
   "向かい風の日は『ええ筋トレやな〜』って笑っとくのが一番や。",
   "信号待ちで飴ちゃん1粒、これが大阪のハイブリッド補給や！"
 ];
@@ -2544,7 +2685,7 @@ const RABBIT_REPLIES_BY_STAGE = [
 ];
 
 /* =========================================================
- * 3. 3重自動保存（localStorage + IndexedDB + Cache API）＆診断
+ * 3. 3重自動保存（既存キー維持でGitHub Pages更新時もデータ完全保持）
  * ========================================================= */
 const STORAGE_KEY = "osaka72_charirally_v3";
 const IDB_NAME = "osaka72_persist_db";
@@ -2684,14 +2825,8 @@ function openIdb() {
         };
         finish(db);
       };
-      req.onerror = () => {
-        clearTimeout(timer);
-        finish(null);
-      };
-      req.onblocked = () => {
-        clearTimeout(timer);
-        finish(null);
-      };
+      req.onerror = () => { clearTimeout(timer); finish(null); };
+      req.onblocked = () => { clearTimeout(timer); finish(null); };
     } catch (e) {
       clearTimeout(timer);
       finish(null);
@@ -2705,24 +2840,14 @@ function idbReadRaw() {
     if (!db) return { ok: false, raw: null };
     return new Promise((resolve) => {
       let settled = false;
-      const done = (res) => {
-        if (settled) return;
-        settled = true;
-        resolve(res);
-      };
+      const done = (res) => { if (settled) return; settled = true; resolve(res); };
       const timer = setTimeout(() => done({ ok: false, raw: null }), 2000);
       try {
         const tx = db.transaction(IDB_STORE, "readonly");
         const store = tx.objectStore(IDB_STORE);
         const req = store.get(IDB_KEY);
-        req.onsuccess = () => {
-          clearTimeout(timer);
-          done({ ok: true, raw: req.result || null });
-        };
-        req.onerror = () => {
-          clearTimeout(timer);
-          done({ ok: false, raw: null });
-        };
+        req.onsuccess = () => { clearTimeout(timer); done({ ok: true, raw: req.result || null }); };
+        req.onerror = () => { clearTimeout(timer); done({ ok: false, raw: null }); };
       } catch (e) {
         clearTimeout(timer);
         done({ ok: false, raw: null });
@@ -2736,32 +2861,16 @@ function idbWriteRaw(jsonStr) {
     if (!db) return false;
     return new Promise((resolve) => {
       let settled = false;
-      const done = (ok) => {
-        if (settled) return;
-        settled = true;
-        resolve(ok);
-      };
+      const done = (ok) => { if (settled) return; settled = true; resolve(ok); };
       const timer = setTimeout(() => done(false), 2000);
       try {
         const tx = db.transaction(IDB_STORE, "readwrite");
         const store = tx.objectStore(IDB_STORE);
         const req = store.put(jsonStr, IDB_KEY);
-        req.onsuccess = () => {
-          clearTimeout(timer);
-          done(true);
-        };
-        tx.oncomplete = () => {
-          clearTimeout(timer);
-          done(true);
-        };
-        req.onerror = () => {
-          clearTimeout(timer);
-          done(false);
-        };
-        tx.onerror = () => {
-          clearTimeout(timer);
-          done(false);
-        };
+        req.onsuccess = () => { clearTimeout(timer); done(true); };
+        tx.oncomplete = () => { clearTimeout(timer); done(true); };
+        req.onerror = () => { clearTimeout(timer); done(false); };
+        tx.onerror = () => { clearTimeout(timer); done(false); };
       } catch (e) {
         clearTimeout(timer);
         done(false);
@@ -2775,11 +2884,7 @@ function probeIdbWritable() {
     if (!db) return false;
     return new Promise((resolve) => {
       let settled = false;
-      const done = (ok) => {
-        if (settled) return;
-        settled = true;
-        resolve(ok);
-      };
+      const done = (ok) => { if (settled) return; settled = true; resolve(ok); };
       const timer = setTimeout(() => done(false), 2000);
       try {
         const tx = db.transaction(IDB_STORE, "readwrite");
@@ -2839,9 +2944,7 @@ function queueBackupWrites(jsonStr) {
     } else {
       storageDiag.cacheOk = false;
     }
-    if (idbRes || cacheRes) {
-      storageDiag.lastSavedAt = Date.now();
-    }
+    if (idbRes || cacheRes) storageDiag.lastSavedAt = Date.now();
     updateStorageDiagUI();
   }).catch(() => {});
   return backupWriteChain;
@@ -2854,6 +2957,10 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function round1(n) {
+  return Math.round((Number(n) || 0) * 10) / 10;
 }
 
 function getTodayStr() {
@@ -2888,10 +2995,32 @@ function estimateMinutes(km) {
   return Math.max(5, Math.round((km / 15) * 60));
 }
 
+function sanitizeRouteSteps(steps, startCityId) {
+  if (!Array.isArray(steps)) return [];
+  const clean = [];
+  for (let i = 0; i < steps.length; i++) {
+    const s = steps[i];
+    if (!s || typeof s !== "object") continue;
+    const kind = (s.kind === "stamp" || s.kind === "via" || s.kind === "home") ? s.kind : "via";
+    const id = kind === "home" ? startCityId : s.id;
+    if (!CITY_MAP[id]) continue;
+    if (kind === "home") {
+      // 先頭・連続するhomeは除外
+      if (clean.length === 0 || clean[clean.length - 1].kind === "home") continue;
+    }
+    clean.push({ id, kind });
+  }
+  while (clean.length > 0 && clean[clean.length - 1].kind === "home") {
+    clean.pop();
+  }
+  return clean;
+}
+
 function createDefaultState() {
   return {
-    v: 5,
+    v: 6,
     stamps: {},
+    dayRoutes: {},
     todayDate: getTodayStr(),
     todaySlots: [null, null],
     candies: {},
@@ -2909,6 +3038,7 @@ function createDefaultState() {
     settings: {
       startCity: "osaka-miyakojima",
       dailyCap: true,
+      bgmOn: true,
       bgmTrack: 0,
       bgmVol: 35,
       seOn: true
@@ -2924,6 +3054,7 @@ function createDefaultState() {
 function hasMeaningfulData(st) {
   if (!st || typeof st !== "object") return false;
   if (st.stamps && Object.keys(st.stamps).length > 0) return true;
+  if (st.dayRoutes && Object.keys(st.dayRoutes).some(d => st.dayRoutes[d] && Array.isArray(st.dayRoutes[d].steps) && st.dayRoutes[d].steps.length > 0)) return true;
   if (Array.isArray(st.extraRides) && st.extraRides.length > 0) return true;
   if (Array.isArray(st.todaySlots) && (st.todaySlots[0] || st.todaySlots[1])) return true;
   const r = st.rabbit || {};
@@ -2941,9 +3072,9 @@ function normalizeState(raw) {
   const base = createDefaultState();
   if (!raw || typeof raw !== "object") return base;
   const merged = Object.assign({}, base, raw);
-  merged.stamps = (raw.stamps && typeof raw.stamps === "object") ? raw.stamps : {};
-  merged.candies = (raw.candies && typeof raw.candies === "object") ? raw.candies : {};
-  merged.extraRides = Array.isArray(raw.extraRides) ? raw.extraRides : [];
+  merged.stamps = (raw.stamps && typeof raw.stamps === "object") ? Object.assign({}, raw.stamps) : {};
+  merged.candies = (raw.candies && typeof raw.candies === "object") ? Object.assign({}, raw.candies) : {};
+  merged.extraRides = Array.isArray(raw.extraRides) ? raw.extraRides.slice() : [];
   merged.todaySlots = Array.isArray(raw.todaySlots) ? [raw.todaySlots[0] || null, raw.todaySlots[1] || null] : [null, null];
   const rRaw = (raw.rabbit && typeof raw.rabbit === "object") ? raw.rabbit : {};
   merged.rabbit = Object.assign({}, base.rabbit, rRaw);
@@ -2954,13 +3085,64 @@ function normalizeState(raw) {
   merged.rabbit.discovered = (rRaw.discovered && typeof rRaw.discovered === "object") ? Object.assign({}, rRaw.discovered) : { 0: getTodayStr() };
   merged.rabbit.equipStage = (typeof rRaw.equipStage === "number" && rRaw.equipStage >= 0 && rRaw.equipStage < RABBIT_STAGES.length) ? rRaw.equipStage : null;
   merged.settings = Object.assign({}, base.settings, raw.settings || {});
+  if (!CITY_MAP[merged.settings.startCity]) merged.settings.startCity = "osaka-miyakojima";
+  // BGMをデフォルトONに（明示的にfalseが保存されている場合のみOFF維持）
+  merged.settings.bgmOn = (raw.settings && typeof raw.settings.bgmOn === "boolean") ? raw.settings.bgmOn : true;
   merged.meta = Object.assign({}, base.meta, raw.meta || {});
   if (typeof merged.meta.updatedAt !== "number" || isNaN(merged.meta.updatedAt)) {
     merged.meta.updatedAt = hasMeaningfulData(merged) ? 1 : 0;
   } else if (merged.meta.updatedAt === 0 && hasMeaningfulData(merged)) {
     merged.meta.updatedAt = 1;
   }
-  if (!CITY_MAP[merged.settings.startCity]) merged.settings.startCity = "osaka-miyakojima";
+
+  // dayRoutes 正規化＆既存スタンプの完全引き継ぎ（既存分はすべて帰還済みフル距離！）
+  const rawRoutes = (raw.dayRoutes && typeof raw.dayRoutes === "object") ? raw.dayRoutes : {};
+  merged.dayRoutes = {};
+  const stampsByDate = {};
+  Object.entries(merged.stamps).forEach(([cid, s]) => {
+    if (!CITY_MAP[cid] || !s || !s.date) return;
+    if (!stampsByDate[s.date]) stampsByDate[s.date] = [];
+    stampsByDate[s.date].push([cid, s]);
+  });
+  Object.keys(stampsByDate).forEach(d => {
+    stampsByDate[d].sort((a, b) => (a[1].order || 0) - (b[1].order || 0));
+  });
+
+  const allDates = new Set([...Object.keys(rawRoutes), ...Object.keys(stampsByDate)]);
+  allDates.forEach(d => {
+    const existing = rawRoutes[d];
+    const dStamps = stampsByDate[d] || [];
+    if (existing && typeof existing === "object") {
+      const startCity = CITY_MAP[existing.startCity] ? existing.startCity : merged.settings.startCity;
+      let steps = sanitizeRouteSteps(existing.steps, startCity);
+      const stampedIds = new Set(dStamps.map(([cid]) => cid));
+      // 削除済みスタンプの残骸除去
+      steps = steps.filter(st => st.kind !== "stamp" || stampedIds.has(st.id));
+      // 欠けているスタンプがあれば末尾に補完
+      const presentStampIds = new Set(steps.filter(st => st.kind === "stamp").map(st => st.id));
+      dStamps.forEach(([cid]) => {
+        if (!presentStampIds.has(cid)) {
+          steps.push({ id: cid, kind: "stamp" });
+        }
+      });
+      steps = sanitizeRouteSteps(steps, startCity);
+      if (steps.length > 0) {
+        merged.dayRoutes[d] = {
+          startCity,
+          returned: !!existing.returned,
+          steps
+        };
+      }
+    } else if (dStamps.length > 0) {
+      // アップデート前の既存データ：距離を減らさず returned: true（フル往復）として移行！
+      merged.dayRoutes[d] = {
+        startCity: merged.settings.startCity,
+        returned: true,
+        steps: dStamps.map(([cid]) => ({ id: cid, kind: "stamp" }))
+      };
+    }
+  });
+
   const today = getTodayStr();
   if (merged.todayDate !== today) {
     merged.todayDate = today;
@@ -3005,10 +3187,7 @@ function saveState(markMutated = true) {
   }
   const jsonStr = JSON.stringify(state);
   const localSaved = safeStorage.set(STORAGE_KEY, jsonStr);
-  if (localSaved) {
-    storageDiag.lastSavedAt = Date.now();
-  }
-  // 初回バックアップ復元が終わる前は空データで上書きしない（ユーザー操作時は常に保存）
+  if (localSaved) storageDiag.lastSavedAt = Date.now();
   if (markMutated || storageDiag.backupRestoreDone || hasMeaningfulData(state)) {
     queueBackupWrites(jsonStr);
   }
@@ -3016,7 +3195,6 @@ function saveState(markMutated = true) {
 }
 
 async function initBackupPersistence() {
-  // 1) 永続ストレージ保護をリクエスト（ブラウザが自動削除しにくくする）
   try {
     if (navigator.storage && navigator.storage.persisted) {
       let already = await navigator.storage.persisted();
@@ -3031,7 +3209,6 @@ async function initBackupPersistence() {
     storageDiag.persisted = false;
   }
 
-  // 2) IndexedDB・Cache APIから既存バックアップを読込＆書込テスト
   const [idbInfo, cacheInfo] = await Promise.all([
     idbReadRaw(),
     cacheReadRaw()
@@ -3043,11 +3220,7 @@ async function initBackupPersistence() {
     storageDiag.idbOk = false;
   }
 
-  if (cacheInfo.supported && cacheInfo.ok) {
-    storageDiag.cacheOk = true;
-  } else {
-    storageDiag.cacheOk = false;
-  }
+  storageDiag.cacheOk = !!(cacheInfo.supported && cacheInfo.ok);
 
   const candidates = [];
   if (storageDiag.hadLocalOnBoot) {
@@ -3062,7 +3235,6 @@ async function initBackupPersistence() {
     candidates.push({ source: "Cache API", data: cacheState, ts: (cacheState.meta && cacheState.meta.updatedAt) || 0 });
   }
 
-  // バックアップ照合中にユーザーが新しい操作をしていなければ最適データを採用
   if (!storageDiag.userMutated && candidates.length > 0) {
     candidates.sort((a, b) => {
       if (b.ts !== a.ts) return b.ts - a.ts;
@@ -3097,7 +3269,6 @@ async function initBackupPersistence() {
 
   storageDiag.backupRestoreDone = true;
 
-  // localStorageにデータがある、または最新なら3重保存へミラーリング
   if (storageDiag.userMutated || storageDiag.hadLocalOnBoot || hasMeaningfulData(state)) {
     const jsonStr = JSON.stringify(state);
     if (storageDiag.localOk) safeStorage.set(STORAGE_KEY, jsonStr);
@@ -3108,21 +3279,13 @@ async function initBackupPersistence() {
 }
 
 function getStorageRiskMessage() {
-  if (storageDiag.isOpaque) {
-    return "プレビュー／一時画面で開いているため、アプリを閉じると記録が消えます。公開URLをブラウザで開いてな！";
-  }
-  if (storageDiag.isFileProto) {
-    return "HTMLファイルを直接開いています（file://）。iPhoneでは閉じると消えやすいので、公開URLかセーブコードを使ってな！";
-  }
-  if (storageDiag.isIframe) {
-    return "埋め込み枠の中で開いているため、閉じると記録が消える場合があります。単体の公開URLから開いてな！";
-  }
-  if (storageDiag.inAppBrowser) {
-    return "アプリ内ブラウザ（LINE等）は閉じると記録が消えやすいで！Safari / Chrome で開き直してな。";
-  }
+  if (storageDiag.isOpaque) return "プレビュー／一時画面で開いているため、アプリを閉じると記録が消えます。";
+  if (storageDiag.isFileProto) return "HTMLファイルを直接開いています（file://）。公開URLかセーブコードを使ってな！";
+  if (storageDiag.isIframe) return "埋め込み枠の中で開いているため、閉じると記録が消える場合があります。";
+  if (storageDiag.inAppBrowser) return "アプリ内ブラウザ（LINE等）は閉じると記録が消えやすいで！Safari / Chrome で開き直してな。";
   const anyOk = (storageDiag.localOk === true) || (storageDiag.idbOk === true) || (storageDiag.cacheOk === true);
   if (storageDiag.localOk === false && storageDiag.idbOk === false && !anyOk) {
-    return "この画面は保存機能がブロックされています（プライベートモード等の可能性）。セーブコードを控えてな！";
+    return "この画面は保存機能がブロックされています。セーブコードを控えてな！";
   }
   return "";
 }
@@ -3202,7 +3365,6 @@ function checkDateRollover() {
   }
 }
 
-// アプリが裏へ回る・閉じられる直前に同期保存を走らせる
 function handleAppHide() {
   if (storageDiag.userMutated || (storageDiag.backupRestoreDone && hasMeaningfulData(state))) {
     saveState(false);
@@ -3212,7 +3374,7 @@ window.addEventListener("pagehide", handleAppHide);
 window.addEventListener("beforeunload", handleAppHide);
 
 /* =========================================================
- * 4. 集計ヘルパー（制覇・距離・ハシゴ・うさぎ）
+ * 4. ルート・距離エンジン（到着＝半分 / 帰還＝フル / 別ルート経由自動計算）
  * ========================================================= */
 function getStampsOnDate(dateStr) {
   return Object.entries(state.stamps)
@@ -3225,35 +3387,170 @@ function getTodayStampedIds() {
   return getStampsOnDate(getTodayStr()).map(([id]) => id);
 }
 
-function getTotalStampKm() {
-  let sum = 0;
-  Object.entries(state.stamps).forEach(([id, s]) => {
-    if (!s) return;
-    sum += (typeof s.autoKm === "number") ? s.autoKm : Math.max(2, getDistFromStart(id) * 2);
-  });
-  return sum;
+function ensureDayRouteObj(dateStr, defaultReturned = false) {
+  if (!state.dayRoutes || typeof state.dayRoutes !== "object") state.dayRoutes = {};
+  if (!state.dayRoutes[dateStr]) {
+    state.dayRoutes[dateStr] = {
+      startCity: state.settings.startCity || "osaka-miyakojima",
+      returned: defaultReturned,
+      steps: []
+    };
+  }
+  const r = state.dayRoutes[dateStr];
+  if (!CITY_MAP[r.startCity]) r.startCity = state.settings.startCity || "osaka-miyakojima";
+  r.steps = sanitizeRouteSteps(r.steps, r.startCity);
+  return r;
 }
 
-function getTotalRideKm() {
-  const extra = state.extraRides.reduce((acc, r) => acc + (Number(r.km) || 0), 0);
-  return Math.round((getTotalStampKm() + extra) * 10) / 10;
+function cleanupEmptyRoute(dateStr) {
+  if (!state.dayRoutes || !state.dayRoutes[dateStr]) return;
+  const r = state.dayRoutes[dateStr];
+  r.steps = sanitizeRouteSteps(r.steps, r.startCity);
+  if (r.steps.length === 0) {
+    delete state.dayRoutes[dateStr];
+  }
+}
+
+function getLegKm(fromId, toId, isSelfLoopLeg = false) {
+  if (!fromId || !toId) return 0;
+  if (fromId === toId) return isSelfLoopLeg ? 1.0 : 0;
+  return getRoadKmBetween(fromId, toId);
+}
+
+function getDateRouteBreakdown(dateStr) {
+  const raw = state.dayRoutes && state.dayRoutes[dateStr];
+  const fallbackStart = state.settings.startCity || "osaka-miyakojima";
+  if (!raw || !Array.isArray(raw.steps) || raw.steps.length === 0) {
+    return {
+      dateStr,
+      startCity: fallbackStart,
+      returned: false,
+      steps: [],
+      nodes: [],
+      segments: [],
+      totalKm: 0,
+      pendingReturnKm: 0,
+      lastNodeId: fallbackStart,
+      hasAnyStep: false
+    };
+  }
+
+  const startCity = CITY_MAP[raw.startCity] ? raw.startCity : fallbackStart;
+  const steps = sanitizeRouteSteps(raw.steps, startCity);
+  if (steps.length === 0) {
+    return {
+      dateStr,
+      startCity,
+      returned: false,
+      steps: [],
+      nodes: [],
+      segments: [],
+      totalKm: 0,
+      pendingReturnKm: 0,
+      lastNodeId: startCity,
+      hasAnyStep: false
+    };
+  }
+
+  const returned = !!raw.returned;
+  const isSingleStartLoop = steps.length === 1 && steps[0].id === startCity && steps[0].kind !== "home";
+  const nodes = [{ id: startCity, kind: "start" }, ...steps];
+  const lastStep = steps[steps.length - 1];
+  const needEndNode = returned && (lastStep.id !== startCity || isSingleStartLoop);
+  if (needEndNode) {
+    nodes.push({ id: startCity, kind: "end" });
+  }
+
+  const segments = [];
+  let totalKm = 0;
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const a = nodes[i];
+    const b = nodes[i + 1];
+    const km = getLegKm(a.id, b.id, isSingleStartLoop);
+    segments.push({ from: a, to: b, km });
+    totalKm = round1(totalKm + km);
+  }
+
+  const lastNodeId = returned ? startCity : lastStep.id;
+  const pendingReturnKm = returned ? 0 : getLegKm(lastStep.id, startCity, isSingleStartLoop);
+
+  return {
+    dateStr,
+    startCity,
+    returned,
+    steps,
+    nodes,
+    segments,
+    totalKm,
+    pendingReturnKm,
+    lastNodeId,
+    hasAnyStep: true
+  };
+}
+
+function getAllActiveDates() {
+  const s = new Set();
+  Object.values(state.stamps || {}).forEach(x => { if (x && x.date) s.add(x.date); });
+  Object.entries(state.dayRoutes || {}).forEach(([d, r]) => {
+    if (r && Array.isArray(r.steps) && r.steps.length > 0) s.add(d);
+  });
+  (state.extraRides || []).forEach(r => { if (r && r.date) s.add(r.date); });
+  return Array.from(s).sort((a, b) => b.localeCompare(a));
+}
+
+function getTotalStampKm() {
+  const dates = new Set([
+    ...Object.keys(state.dayRoutes || {}),
+    ...Object.values(state.stamps || {}).map(x => x && x.date).filter(Boolean)
+  ]);
+  let sum = 0;
+  dates.forEach(d => {
+    sum += getDateRouteBreakdown(d).totalKm;
+  });
+  return round1(sum);
 }
 
 function getExtraRideKm(dateStr = null) {
-  return Math.round(state.extraRides
+  return round1((state.extraRides || [])
     .filter(r => !dateStr || r.date === dateStr)
-    .reduce((acc, r) => acc + (Number(r.km) || 0), 0) * 10) / 10;
+    .reduce((acc, r) => acc + (Number(r.km) || 0), 0));
 }
 
-function getDateStampKm(dateStr) {
-  return Math.round(getStampsOnDate(dateStr).reduce((acc, [id, s]) => {
-    const k = (typeof s.autoKm === "number") ? s.autoKm : Math.max(2, getDistFromStart(id) * 2);
-    return acc + k;
-  }, 0) * 10) / 10;
+function getTotalRideKm() {
+  return round1(getTotalStampKm() + getExtraRideKm());
 }
 
 function getDateTotalKm(dateStr) {
-  return Math.round((getDateStampKm(dateStr) + getExtraRideKm(dateStr)) * 10) / 10;
+  return round1(getDateRouteBreakdown(dateStr).totalKm + getExtraRideKm(dateStr));
+}
+
+function syncStampAutoKmForDate(dateStr) {
+  const bd = getDateRouteBreakdown(dateStr);
+  bd.segments.forEach(seg => {
+    if (seg.to && seg.to.kind === "stamp" && state.stamps[seg.to.id] && state.stamps[seg.to.id].date === dateStr) {
+      state.stamps[seg.to.id].autoKm = seg.km;
+    }
+  });
+}
+
+function calcNextLegKm(cityId, dateStr) {
+  const bd = getDateRouteBreakdown(dateStr);
+  if (!bd.hasAnyStep || bd.returned) {
+    const startId = bd.hasAnyStep ? bd.startCity : (state.settings.startCity || "osaka-miyakojima");
+    return getLegKm(startId, cityId, startId === cityId);
+  }
+  // 既に経由で入っている場合は0（置き換え）
+  if (bd.steps.some(st => st.id === cityId && st.kind === "via")) {
+    return 0;
+  }
+  return getLegKm(bd.lastNodeId, cityId, false);
+}
+
+function getUnreturnedPastDates() {
+  const today = getTodayStr();
+  return Object.keys(state.dayRoutes || {})
+    .filter(d => d < today && getDateRouteBreakdown(d).hasAnyStep && !getDateRouteBreakdown(d).returned)
+    .sort((a, b) => b.localeCompare(a));
 }
 
 function estimateCalories(km) {
@@ -3296,57 +3593,12 @@ function getDistanceMilestoneInfo(km) {
   };
 }
 
-function calcAutoStampKm(cityId, dateStr) {
-  const start = state.settings.startCity;
-  const sameDay = getStampsOnDate(dateStr).filter(([id]) => id !== cityId);
-  if (sameDay.length === 0) {
-    return Math.max(2, Math.round(getRoadKmBetween(start, cityId) * 2 * 10) / 10);
-  }
-  let prevRoute = 0;
-  let lastId = start;
-  sameDay.forEach(([id]) => {
-    prevRoute += getRoadKmBetween(lastId, id);
-    lastId = id;
-  });
-  const oldTotal = prevRoute + getRoadKmBetween(lastId, start);
-  const newTotal = prevRoute + getRoadKmBetween(lastId, cityId) + getRoadKmBetween(cityId, start);
-  const diff = Math.round((newTotal - oldTotal) * 10) / 10;
-  return Math.max(1.5, diff);
-}
-
-function recalcAutoKmForDate(dateStr) {
-  if (!dateStr) return;
-  const start = state.settings.startCity;
-  const entries = getStampsOnDate(dateStr);
-  let prevRoute = 0;
-  let oldTotal = 0;
-  let lastId = start;
-  entries.forEach(([id, s], idx) => {
-    if (idx === 0) {
-      const roundFirst = Math.max(2, Math.round(getRoadKmBetween(start, id) * 2 * 10) / 10);
-      s.autoKm = roundFirst;
-      prevRoute = getRoadKmBetween(start, id);
-      oldTotal = prevRoute * 2;
-      lastId = id;
-    } else {
-      const newTotal = prevRoute + getRoadKmBetween(lastId, id) + getRoadKmBetween(id, start);
-      s.autoKm = Math.max(1.5, Math.round((newTotal - oldTotal) * 10) / 10);
-      prevRoute += getRoadKmBetween(lastId, id);
-      oldTotal = newTotal;
-      lastId = id;
-    }
-  });
-}
-
 function getTotalCandies() {
   return Object.values(state.candies).reduce((a, b) => a + (Number(b) || 0), 0);
 }
 
 function getTotalRideDays() {
-  const days = new Set();
-  Object.values(state.stamps).forEach(s => { if (s && s.date) days.add(s.date); });
-  state.extraRides.forEach(r => { if (r && r.date) days.add(r.date); });
-  return days.size;
+  return getAllActiveDates().length;
 }
 
 function getRankTitle(cnt) {
@@ -3398,7 +3650,7 @@ function syncDiscoveredStages(dateStr) {
       changed = true;
     }
   });
-  if (changed) saveState(true);
+  if (changed && storageDiag.backupRestoreDone) saveState(true);
 }
 
 function getRabbitHeartInfo() {
@@ -3409,8 +3661,26 @@ function getRabbitHeartInfo() {
   return { lv, exp, pct, mood };
 }
 
+function renderRouteChainHtml(bd) {
+  if (!bd || !bd.hasAnyStep) return "";
+  return `<div class="route-chain">
+    ${bd.nodes.map((n, idx) => {
+      const c = CITY_MAP[n.id];
+      const name = c ? c.name.replace("堺市", "") : n.id;
+      let cls = "rn-via";
+      let icon = c ? c.motif : "📍";
+      let suffix = "";
+      if (n.kind === "start") { cls = "rn-start"; icon = "🏠"; }
+      else if (n.kind === "end") { cls = "rn-end"; icon = "🏠"; }
+      else if (n.kind === "home") { cls = "rn-home"; icon = "🏠"; suffix = "(一旦)"; }
+      else if (n.kind === "stamp") { cls = "rn-stamp"; }
+      return `${idx > 0 ? `<span class="route-arrow">→</span>` : ""}<span class="route-node ${cls}">${icon} ${escapeHtml(name)}${suffix}</span>`;
+    }).join("")}
+  </div>`;
+}
+
 /* =========================================================
- * 5. SVGイラスト（みっちゃん・全14段階一新うさぎ・飴ちゃん）
+ * 5. SVGイラスト（みっちゃん・全14段階うさぎ・飴ちゃん）
  * ========================================================= */
 let _rsvgUid = 0;
 
@@ -3455,7 +3725,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
   const bg = (content) => forSilhouette ? "" : content;
   const f = fur.body, fb = fur.belly, fe = fur.ear, fs = fur.stroke;
 
-  // 0: おひるねたまご
   if (stageIdx === 0) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><radialGradient id="${uid}b" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFDF5"/><stop offset="100%" stop-color="#FFE6B8"/></radialGradient></defs>
@@ -3471,7 +3740,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 1: ピキッとひかるたまご
   if (stageIdx === 1) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#E1F5FE"/>
@@ -3486,7 +3754,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 2: もこもこちびぴょん
   if (stageIdx === 2) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#FFEBF2"/>
@@ -3511,7 +3778,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 3: おでかけらんらんうさぎ
   if (stageIdx === 3) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><linearGradient id="${uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B3E5FC"/><stop offset="68%" stop-color="#E8F5E9"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient></defs>
@@ -3546,7 +3812,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 4: こなもん見習いうさぎ
   if (stageIdx === 4) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#FFF3E0"/>
@@ -3573,7 +3838,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 5: 反抗期リーゼントうさぎ
   if (stageIdx === 5) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><linearGradient id="${uid}y" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D84315"/><stop offset="65%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#4A148C"/></linearGradient></defs>
@@ -3602,7 +3866,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 6: おかいもの更生うさぎ
   if (stageIdx === 6) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#FFF8E1"/>
@@ -3629,7 +3892,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 7: なにわ風切りレーサー
   if (stageIdx === 7) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><linearGradient id="${uid}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0288D1"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
@@ -3654,7 +3916,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 8: なにわスター漫才うさぎ
   if (stageIdx === 8) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#4A148C"/>
@@ -3682,7 +3943,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 9: 黄金のなにわ大将軍
   if (stageIdx === 9) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><radialGradient id="${uid}g" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="60%" stop-color="#FFB300"/><stop offset="100%" stop-color="#BF360C"/></radialGradient></defs>
@@ -3706,7 +3966,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 10: メガ超特急ロボうさぎ
   if (stageIdx === 10) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<circle cx="50" cy="50" r="46" fill="#1E1B4B"/>
@@ -3726,7 +3985,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 11: ギガ稲妻らいじんうさぎ
   if (stageIdx === 11) {
     const drums = [0,1,2,3,4].map(i => {
       const a = Math.PI + (i / 4) * Math.PI;
@@ -3754,7 +4012,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 12: テラ紅蓮フェニックス
   if (stageIdx === 12) {
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
       ${bg(`<defs><radialGradient id="${uid}p" cx="50%" cy="46%" r="60%"><stop offset="0%" stop-color="#FFE082"/><stop offset="55%" stop-color="#E65100"/><stop offset="100%" stop-color="#4A0E2E"/></radialGradient></defs>
@@ -3775,7 +4032,6 @@ function getRabbitSVG(stageIdx, furId = "gray", size = 84, cosmicLv = 0, forSilh
     </svg>`;
   }
 
-  // 13: 銀河∞むげんうさぎ
   const pal = COSMIC_PALETTES[Math.max(0, (cosmicLv || 1) - 1) % COSMIC_PALETTES.length];
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
     ${bg(`<defs><radialGradient id="${uid}c" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="${pal.bg1}"/><stop offset="100%" stop-color="${pal.bg2}"/></radialGradient></defs>
@@ -3808,12 +4064,13 @@ function getCandySVG(candy, size = 44) {
 }
 
 /* =========================================================
- * 6. Web Audio API BGM ＆ 効果音エンジン
+ * 6. Web Audio API BGM（デフォルトON・初回タップ自動開始）＆ 効果音
  * ========================================================= */
 let audioCtx = null;
 let bgmTimer = null;
 let bgmStep = 0;
 let bgmPlaying = false;
+let bgmUnlockArmed = false;
 
 function ensureAudio() {
   try {
@@ -3822,14 +4079,16 @@ function ensureAudio() {
       if (AC) audioCtx = new AC();
     }
     if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
+      audioCtx.resume().then(() => {
+        updateBgmBtn();
+      }).catch(() => {});
     }
   } catch (e) {}
   return audioCtx;
 }
 
 function playTone(freq, dur, type = "triangle", gainVal = 0.08, delay = 0) {
-  if (!audioCtx) return;
+  if (!audioCtx || audioCtx.state !== "running") return;
   try {
     const t = audioCtx.currentTime + delay;
     const osc = audioCtx.createOscillator();
@@ -3870,7 +4129,7 @@ function playFanfare() {
 }
 
 function scheduleBgmStep() {
-  if (!bgmPlaying || !audioCtx) return;
+  if (!bgmPlaying || !audioCtx || audioCtx.state !== "running") return;
   const vol = (Number(state.settings.bgmVol) || 35) / 100 * 0.12;
   const track = Number(state.settings.bgmTrack) || 0;
   if (track === 0) {
@@ -3891,7 +4150,13 @@ function scheduleBgmStep() {
   bgmStep++;
 }
 
-function startBgm() {
+function startBgm(persistPref = false) {
+  if (persistPref) {
+    state.settings.bgmOn = true;
+    saveState(true);
+    const chk = document.getElementById("bgmOnChk");
+    if (chk) chk.checked = true;
+  }
   ensureAudio();
   if (bgmTimer) clearInterval(bgmTimer);
   bgmPlaying = true;
@@ -3902,35 +4167,105 @@ function startBgm() {
   updateBgmBtn();
 }
 
-function stopBgm() {
+function stopBgm(persistPref = false) {
+  if (persistPref) {
+    state.settings.bgmOn = false;
+    saveState(true);
+    const chk = document.getElementById("bgmOnChk");
+    if (chk) chk.checked = false;
+  }
   bgmPlaying = false;
   if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
   updateBgmBtn();
 }
 
 function toggleBgm() {
-  if (bgmPlaying) stopBgm();
-  else startBgm();
-  playSfx("tap");
+  const isActuallyRunning = bgmPlaying && audioCtx && audioCtx.state === "running";
+  if (isActuallyRunning) {
+    stopBgm(true);
+    playSfx("tap");
+  } else {
+    startBgm(true);
+    playSfx("tap");
+  }
 }
 
 function updateBgmBtn() {
   const btn = document.getElementById("bgmToggleBtn");
   if (!btn) return;
-  btn.classList.toggle("playing", bgmPlaying);
-  btn.textContent = bgmPlaying ? "♪ 再生中" : "♪ BGM";
+  const running = bgmPlaying && audioCtx && audioCtx.state === "running";
+  btn.classList.toggle("playing", running);
+  btn.classList.toggle("waiting", !running && !!state.settings.bgmOn);
+  if (running) btn.textContent = "♪ 再生中";
+  else if (state.settings.bgmOn) btn.textContent = "♪ BGM ON";
+  else btn.textContent = "♪ BGM";
+}
+
+function onBgmFirstGesture(e) {
+  if (!state.settings.bgmOn) return;
+  if (e && e.target && e.target.closest && (e.target.closest("#bgmToggleBtn") || e.target.closest("#bgmOnChk"))) {
+    return;
+  }
+  const running = bgmPlaying && audioCtx && audioCtx.state === "running";
+  if (!running) {
+    startBgm(false);
+    // AudioContextがすぐrunningになったら解除
+    setTimeout(() => {
+      updateBgmBtn();
+      if (audioCtx && audioCtx.state === "running") disarmBgmUnlock();
+    }, 120);
+  } else {
+    disarmBgmUnlock();
+  }
+}
+
+function armBgmUnlock() {
+  if (bgmUnlockArmed) return;
+  bgmUnlockArmed = true;
+  document.addEventListener("pointerdown", onBgmFirstGesture, true);
+  document.addEventListener("touchstart", onBgmFirstGesture, true);
+  document.addEventListener("click", onBgmFirstGesture, true);
+  document.addEventListener("keydown", onBgmFirstGesture, true);
+}
+
+function disarmBgmUnlock() {
+  if (!bgmUnlockArmed) return;
+  bgmUnlockArmed = false;
+  document.removeEventListener("pointerdown", onBgmFirstGesture, true);
+  document.removeEventListener("touchstart", onBgmFirstGesture, true);
+  document.removeEventListener("click", onBgmFirstGesture, true);
+  document.removeEventListener("keydown", onBgmFirstGesture, true);
+}
+
+function tryAutoStartBgm() {
+  if (!state.settings.bgmOn) {
+    updateBgmBtn();
+    return;
+  }
+  armBgmUnlock();
+  try {
+    ensureAudio();
+    if (audioCtx && audioCtx.state === "running") {
+      startBgm(false);
+      disarmBgmUnlock();
+    } else {
+      bgmPlaying = true;
+      updateBgmBtn();
+    }
+  } catch (e) {
+    updateBgmBtn();
+  }
 }
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     handleAppHide();
-    if (bgmTimer) {
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-    }
-  } else if (bgmPlaying && !bgmTimer) {
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  } else if (state.settings.bgmOn && bgmPlaying && !bgmTimer) {
+    ensureAudio();
     const interval = (Number(state.settings.bgmTrack) || 0) === 0 ? 235 : 340;
     bgmTimer = setInterval(scheduleBgmStep, interval);
+    updateBgmBtn();
   }
 });
 
@@ -3953,6 +4288,10 @@ let quipIdx = 0;
 let toastTimer = null;
 let pendingEvoTimer = null;
 let activeEvoCutscene = null;
+
+// 帰還モーダル / ルート編集モーダルの一時状態
+let returnDraft = { dateStr: "", vias: [], query: "" };
+let routeEditorState = { dateStr: "", query: "" };
 
 function clearEvoTimers() {
   if (pendingEvoTimer) {
@@ -4023,7 +4362,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function openModal(html) {
@@ -4095,7 +4434,10 @@ function cycleMicchanQuip() {
   playSfx("tap");
   quipIdx = (quipIdx + 1) % MICCHAN_QUIPS.length;
   const todayCnt = getTodayStampedIds().length;
-  if (todayCnt >= 2 && state.settings.dailyCap) {
+  const todayBd = getDateRouteBreakdown(getTodayStr());
+  if (todayBd.hasAnyStep && !todayBd.returned) {
+    setMicchan("wink", `ただいまお出かけ中やな！おうち着いたら「帰還！」ボタン押して復路 ${todayBd.pendingReturnKm.toFixed(1)}km も加算しや〜`);
+  } else if (todayCnt >= 2 && state.settings.dailyCap) {
     setMicchan("stop", "はいそこまで〜！今日はもう2ヶ所達成したから、ゆっくり休みや！");
   } else {
     setMicchan(quipIdx % 2 === 0 ? "smile" : "wink", MICCHAN_QUIPS[quipIdx]);
@@ -4200,6 +4542,7 @@ function undoLastExtraRide() {
   const removed = state.extraRides.pop();
   saveState(true);
   renderHome();
+  renderHistory();
   openRabbitModal();
   showToast(`直近の +${removed.km}km を取り消したで`);
 }
@@ -4488,7 +4831,384 @@ function openTheaterModal(epIdx = null) {
 }
 
 /* =========================================================
- * 9. ホーム画面レンダリング
+ * 9. 帰還モーダル ＆ ルート編集モーダル（町を選んで自動距離計算！）
+ * ========================================================= */
+function getSuggestedNeighborCities(fromId, excludeSet = new Set(), limit = 6) {
+  const from = CITY_MAP[fromId];
+  if (!from) return [];
+  const nbrSet = new Set(from.neighbors || []);
+  const arr = CITIES
+    .filter(c => c.id !== fromId && !excludeSet.has(c.id))
+    .map(c => ({ c, km: getRoadKmBetween(fromId, c.id), isNbr: nbrSet.has(c.id) }))
+    .sort((a, b) => (a.isNbr === b.isNbr) ? a.km - b.km : (a.isNbr ? -1 : 1));
+  return arr.slice(0, limit);
+}
+
+function calcReturnDraftPreview(dateStr, vias) {
+  const bd = getDateRouteBreakdown(dateStr);
+  const startId = bd.startCity;
+  const fromId = bd.steps.length > 0 ? bd.steps[bd.steps.length - 1].id : startId;
+  const isSingleStartLoop = bd.steps.length === 1 && bd.steps[0].id === startId && vias.length === 0;
+  const retNodes = [fromId, ...vias, startId];
+  const legs = [];
+  let addKm = 0;
+  for (let i = 0; i < retNodes.length - 1; i++) {
+    const km = getLegKm(retNodes[i], retNodes[i + 1], isSingleStartLoop);
+    legs.push({ fromId: retNodes[i], toId: retNodes[i + 1], km });
+    addKm = round1(addKm + km);
+  }
+  const extraKm = getExtraRideKm(dateStr);
+  const newDayTotal = round1(bd.totalKm + addKm + extraKm);
+  return { bd, fromId, startId, legs, addKm, newDayTotal };
+}
+
+function openReturnModal(dateStr = null) {
+  const targetDate = dateStr || getTodayStr();
+  const bd = getDateRouteBreakdown(targetDate);
+  if (!bd.hasAnyStep) {
+    showToast("先に目的地に到着してスタンプを押してな！");
+    return;
+  }
+  returnDraft = { dateStr: targetDate, vias: [], query: "" };
+  renderReturnModalContent();
+}
+
+function renderReturnModalContent() {
+  const { dateStr, vias, query } = returnDraft;
+  const pv = calcReturnDraftPreview(dateStr, vias);
+  const startName = CITY_MAP[pv.startId].name;
+  const dateLabel = dateStr === getTodayStr() ? "今日" : dateStr.slice(5).replace("-", "/");
+
+  const trailHtml = [
+    `<span class="route-node rn-stamp">${CITY_MAP[pv.fromId].motif} ${escapeHtml(CITY_MAP[pv.fromId].name.replace("堺市",""))}</span>`,
+    ...vias.map((vid, idx) => `<span class="route-arrow">→</span><span class="via-chip">${CITY_MAP[vid].motif} ${escapeHtml(CITY_MAP[vid].name.replace("堺市",""))}<button type="button" onclick="removeReturnVia(${idx})" aria-label="削除">×</button></span>`),
+    `<span class="route-arrow">→</span><span class="route-node rn-end">🏠 ${escapeHtml(startName.replace("堺市",""))}</span>`
+  ].join("");
+
+  openModal(`
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+      <span style="font-size:15px; font-weight:900; color:var(--purple-dark);">🏠 ${escapeHtml(dateLabel)}の帰還（復路加算）</span>
+      <button class="sheet-close" type="button" onclick="closeModal()">×</button>
+    </div>
+    <div id="retSummaryBox" style="background:#EEFBF3; border:1.5px solid #81C784; border-radius:14px; padding:9px 10px; margin-bottom:10px;">
+      <div style="font-size:11px; font-weight:800; color:#1B6B3B; margin-bottom:3px;">帰り道ルート（自宅：${escapeHtml(startName)}）</div>
+      <div class="route-chain" style="margin:4px 0 6px;">${trailHtml}</div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:12px; font-weight:900;">
+        <span style="color:#1B6B3B;">復路加算 <span style="font-size:16px;">+${pv.addKm.toFixed(1)} km</span></span>
+        <span class="small-note" style="font-weight:800;">当日合計 ${pv.newDayTotal.toFixed(1)}km</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">🔀 帰り道に別の町を通った？（タップで自動計算）</div>
+      <input id="retViaSearch" type="text" placeholder="通った町名・よみがなで検索（例：茨木）" value="${escapeHtml(query)}" oninput="onReturnViaSearch(this.value)" style="width:100%; margin-bottom:6px;">
+      <div id="retViaPickList"></div>
+    </div>
+
+    <button class="btn btn-green btn-block" type="button" onclick="execReturnHome()" style="margin-bottom:6px;">
+      🏠 このルートで帰還完了！（+${pv.addKm.toFixed(1)} km）
+    </button>
+    <button class="btn btn-soft btn-xs btn-block" type="button" onclick="closeModal()">あとで帰還する（今はライド中のまま）</button>
+  `);
+  renderReturnViaListOnly();
+}
+
+function onReturnViaSearch(val) {
+  returnDraft.query = val;
+  renderReturnViaListOnly();
+}
+
+function renderReturnViaListOnly() {
+  const box = document.getElementById("retViaPickList");
+  if (!box) return;
+  const { dateStr, vias, query } = returnDraft;
+  const pv = calcReturnDraftPreview(dateStr, vias);
+  const lastId = vias.length > 0 ? vias[vias.length - 1] : pv.fromId;
+  const q = (query || "").trim().toLowerCase();
+
+  if (!q) {
+    const exclude = new Set([lastId, pv.startId]);
+    const sugs = getSuggestedNeighborCities(lastId, exclude, 8);
+    box.innerHTML = `
+      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(CITY_MAP[lastId].name)}の近く：</div>
+      <div class="chip-wrap">
+        ${sugs.map(x => `<button class="chip" type="button" onclick="addReturnVia('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name.replace("堺市",""))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  const hits = CITIES
+    .filter(c => c.id !== lastId && `${c.name} ${c.ruby} ${c.region}`.toLowerCase().includes(q))
+    .map(c => ({ c, km: getRoadKmBetween(lastId, c.id) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 10);
+
+  if (hits.length === 0) {
+    box.innerHTML = `<div class="small-note" style="text-align:center; padding:8px;">一致する町が見つからへんでした</div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="chip-wrap">
+    ${hits.map(x => `<button class="chip" type="button" onclick="addReturnVia('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name)} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+  </div>`;
+}
+
+function addReturnVia(cityId) {
+  playSfx("tap");
+  returnDraft.vias.push(cityId);
+  returnDraft.query = "";
+  renderReturnModalContent();
+}
+
+function removeReturnVia(idx) {
+  playSfx("tap");
+  returnDraft.vias.splice(idx, 1);
+  renderReturnModalContent();
+}
+
+function execReturnHome() {
+  const { dateStr, vias } = returnDraft;
+  const route = state.dayRoutes && state.dayRoutes[dateStr];
+  if (!route) { closeModal(); return; }
+
+  const prevTotalKm = getTotalRideKm();
+  const prevDayKm = getDateRouteBreakdown(dateStr).totalKm;
+
+  vias.forEach(vid => {
+    if (CITY_MAP[vid]) route.steps.push({ id: vid, kind: "via" });
+  });
+  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
+  route.returned = true;
+  syncStampAutoKmForDate(dateStr);
+  saveState(true);
+
+  const newDayKm = getDateRouteBreakdown(dateStr).totalKm;
+  const addedKm = round1(Math.max(0, newDayKm - prevDayKm));
+  const newTotalKm = getTotalRideKm();
+
+  playFanfare();
+  launchConfetti();
+  if (navigator.vibrate) try { navigator.vibrate([40, 30, 60]); } catch (e) {}
+  closeModal();
+  renderAllViews();
+
+  const dateLbl = dateStr === getTodayStr() ? "おかえり〜！" : `${dateStr.slice(5).replace("-", "/")}の帰還完了！`;
+  setMicchan("celebrate", `${dateLbl} 復路 +${addedKm.toFixed(1)}km でこの日の合計は ${getDateTotalKm(dateStr).toFixed(1)}km やで！ゆっくり休みや〜`);
+  showToast(`🏠 帰還完了！復路 +${addedKm.toFixed(1)}km（合計 ${newTotalKm.toFixed(1)}km）`);
+
+  checkRabbitEvolution(prevTotalKm, newTotalKm);
+}
+
+// --- フルルート編集モーダル（往路・道中・帰路・フリーライド全対応） ---
+function openRouteEditorModal(dateStr = null) {
+  const targetDate = dateStr || getTodayStr();
+  routeEditorState = { dateStr: targetDate, query: "" };
+  renderRouteEditorContent();
+}
+
+function renderRouteEditorContent() {
+  const { dateStr, query } = routeEditorState;
+  const bd = getDateRouteBreakdown(dateStr);
+  const startId = bd.startCity;
+  const startCity = CITY_MAP[startId];
+  const dateLabel = dateStr === getTodayStr() ? "今日" : dateStr.replace(/-/g, "/");
+  const isToday = dateStr === getTodayStr();
+
+  let rowsHtml = "";
+  if (!bd.hasAnyStep) {
+    rowsHtml = `<div class="small-note" style="text-align:center; padding:12px; background:#FFF8EC; border-radius:12px; margin-bottom:8px;">まだ町が入ってないで！下から走った町を選んで追加してな（スタンプを押さずに走った町もOK！）</div>`;
+  } else {
+    rowsHtml += `<div class="route-seg-row" style="background:#F4DFB6; border-color:#C89B54;">
+      <div style="font-size:12px; font-weight:900;">🏠 出発：${escapeHtml(startCity.name)}</div>
+      <span class="pill pill-leopard" style="font-size:9px;">自宅</span>
+    </div>`;
+    bd.steps.forEach((st, i) => {
+      const seg = bd.segments[i];
+      const c = CITY_MAP[st.id];
+      const badge = st.kind === "stamp"
+        ? `<span class="pill pill-green" style="font-size:9px;">💮 スタンプ</span>`
+        : st.kind === "home"
+        ? `<span class="pill pill-leopard" style="font-size:9px;">一旦帰還</span>`
+        : `<span class="pill pill-soda" style="font-size:9px;">経由</span>`;
+      const canDel = st.kind !== "stamp";
+      rowsHtml += `
+        <div class="route-seg-leg"><span>↓</span><span>+${seg ? seg.km.toFixed(1) : "0.0"} km</span></div>
+        <div class="route-seg-row">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:12.5px; font-weight:900; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span>${st.kind === "home" ? "🏠" : c.motif} ${escapeHtml(c.name)}</span>
+              ${badge}
+            </div>
+          </div>
+          <div style="display:flex; gap:3px; flex-shrink:0;">
+            <button class="btn btn-soft btn-xs" style="min-height:26px; padding:2px 6px;" type="button" ${i === 0 ? "disabled" : ""} onclick="moveRouteStep(${i}, -1)">↑</button>
+            <button class="btn btn-soft btn-xs" style="min-height:26px; padding:2px 6px;" type="button" ${i === bd.steps.length - 1 ? "disabled" : ""} onclick="moveRouteStep(${i}, 1)">↓</button>
+            ${canDel ? `<button class="btn btn-danger btn-xs" style="min-height:26px; padding:2px 6px;" type="button" onclick="removeRouteStep(${i})">×</button>` : ""}
+          </div>
+        </div>
+      `;
+    });
+    if (bd.returned) {
+      const lastSeg = bd.segments[bd.segments.length - 1];
+      rowsHtml += `
+        <div class="route-seg-leg"><span>↓</span><span>+${lastSeg ? lastSeg.km.toFixed(1) : "0.0"} km</span></div>
+        <div class="route-seg-row" style="background:#EEFBF3; border-color:#81C784;">
+          <div style="font-size:12px; font-weight:900; color:#1B6B3B;">🏠 帰還：${escapeHtml(startCity.name)}</div>
+          <span class="pill pill-green" style="font-size:9px;">フル完了</span>
+        </div>
+      `;
+    } else {
+      rowsHtml += `
+        <div class="route-seg-leg" style="color:#B71C4A;"><span>（帰還するとさらに +${bd.pendingReturnKm.toFixed(1)} km 加算）</span></div>
+      `;
+    }
+  }
+
+  const extraKm = getExtraRideKm(dateStr);
+  const totalWithExtra = round1(bd.totalKm + extraKm);
+
+  openModal(`
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+      <span style="font-size:15px; font-weight:900; color:var(--purple-dark);">🗺️ ルート編集（${escapeHtml(dateLabel)}）</span>
+      <button class="sheet-close" type="button" onclick="closeModal()">×</button>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; background:#FAF3FF; border:1.5px solid #D8B4FE; border-radius:12px; padding:8px 10px; margin-bottom:8px;">
+      <div>
+        <div class="small-note" style="font-weight:800; color:var(--purple-dark);">ルート距離${bd.returned ? "（往復フル）" : "（現在・未帰還）"}</div>
+        <div style="font-size:18px; font-weight:900; color:var(--purple-dark);">${bd.totalKm.toFixed(1)} km${extraKm > 0 ? ` <span class="small-note">(調整込${totalWithExtra.toFixed(1)}km)</span>` : ""}</div>
+      </div>
+      ${bd.hasAnyStep ? `
+        <button class="btn ${bd.returned ? "btn-soft" : "btn-green"} btn-xs" type="button" onclick="toggleRouteReturned('${dateStr}')">
+          ${bd.returned ? "未帰還に戻す" : "🏠 帰還済みにする"}
+        </button>
+      ` : ""}
+    </div>
+
+    <div style="margin-bottom:10px;">${rowsHtml}</div>
+
+    <div class="divider"></div>
+    <div style="margin-bottom:8px;">
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">➕ 経由・別ルートで通った町を追加（スタンプは消費しません）</div>
+      <input id="reViaSearch" type="text" placeholder="町名・よみがなで検索して追加" value="${escapeHtml(query)}" oninput="onRouteEditorSearch(this.value)" style="width:100%; margin-bottom:6px;">
+      <div id="reViaPickList"></div>
+    </div>
+    <button class="btn btn-purple btn-block btn-sm" type="button" onclick="closeModal()">編集を閉じる（自動保存済み）</button>
+    ${isToday ? `<div class="small-note" style="text-align:center; margin-top:6px;">※ 順番は ↑ ↓ でいつでも入れ替えできるで！スタンプ削除は各町の詳細から。</div>` : ""}
+  `);
+  renderRouteEditorPickListOnly();
+}
+
+function onRouteEditorSearch(val) {
+  routeEditorState.query = val;
+  renderRouteEditorPickListOnly();
+}
+
+function renderRouteEditorPickListOnly() {
+  const box = document.getElementById("reViaPickList");
+  if (!box) return;
+  const { dateStr, query } = routeEditorState;
+  const bd = getDateRouteBreakdown(dateStr);
+  const lastId = bd.steps.length > 0 ? bd.steps[bd.steps.length - 1].id : bd.startCity;
+  const q = (query || "").trim().toLowerCase();
+
+  if (!q) {
+    const sugs = getSuggestedNeighborCities(lastId, new Set([lastId]), 8);
+    box.innerHTML = `
+      <div class="small-note" style="margin-bottom:4px;">${escapeHtml(CITY_MAP[lastId].name)}の近く：</div>
+      <div class="chip-wrap">
+        ${sugs.map(x => `<button class="chip" type="button" onclick="addRouteViaStep('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name.replace("堺市",""))} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  const hits = CITIES
+    .filter(c => `${c.name} ${c.ruby} ${c.region}`.toLowerCase().includes(q))
+    .map(c => ({ c, km: getRoadKmBetween(lastId, c.id) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 10);
+
+  if (hits.length === 0) {
+    box.innerHTML = `<div class="small-note" style="text-align:center; padding:8px;">一致する町が見つからへんでした</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="chip-wrap">
+    ${hits.map(x => `<button class="chip" type="button" onclick="addRouteViaStep('${x.c.id}')">${x.c.motif} ${escapeHtml(x.c.name)} <span style="opacity:0.75;">+${x.km}km</span></button>`).join("")}
+  </div>`;
+}
+
+function addRouteViaStep(cityId) {
+  const { dateStr } = routeEditorState;
+  if (!CITY_MAP[cityId]) return;
+  const prevTotalKm = getTotalRideKm();
+  const isNewFreeRide = !(state.dayRoutes && state.dayRoutes[dateStr]);
+  const route = ensureDayRouteObj(dateStr, false);
+  // 既に帰還済みの日に追加する場合は、帰り道ルートとして自然に追加（returned維持）
+  route.steps.push({ id: cityId, kind: "via" });
+  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
+  syncStampAutoKmForDate(dateStr);
+  saveState(true);
+  playSfx("hop");
+  renderAllViews();
+  routeEditorState.query = "";
+  renderRouteEditorContent();
+  const newTotalKm = getTotalRideKm();
+  if (isNewFreeRide) showToast(`「${CITY_MAP[cityId].name}」をルートに追加したで！`);
+  if (newTotalKm > prevTotalKm && getRabbitStageInfo(newTotalKm).idx > getRabbitStageInfo(prevTotalKm).idx) {
+    checkRabbitEvolution(prevTotalKm, newTotalKm);
+  }
+}
+
+function moveRouteStep(idx, dir) {
+  const { dateStr } = routeEditorState;
+  const route = state.dayRoutes && state.dayRoutes[dateStr];
+  if (!route) return;
+  const target = idx + dir;
+  if (target < 0 || target >= route.steps.length) return;
+  const tmp = route.steps[idx];
+  route.steps[idx] = route.steps[target];
+  route.steps[target] = tmp;
+  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
+  syncStampAutoKmForDate(dateStr);
+  saveState(true);
+  playSfx("tap");
+  renderAllViews();
+  renderRouteEditorContent();
+}
+
+function removeRouteStep(idx) {
+  const { dateStr } = routeEditorState;
+  const route = state.dayRoutes && state.dayRoutes[dateStr];
+  if (!route || !route.steps[idx] || route.steps[idx].kind === "stamp") return;
+  route.steps.splice(idx, 1);
+  cleanupEmptyRoute(dateStr);
+  syncStampAutoKmForDate(dateStr);
+  saveState(true);
+  playSfx("tap");
+  renderAllViews();
+  renderRouteEditorContent();
+}
+
+function toggleRouteReturned(dateStr) {
+  const route = state.dayRoutes && state.dayRoutes[dateStr];
+  if (!route) return;
+  const prevTotalKm = getTotalRideKm();
+  route.returned = !route.returned;
+  syncStampAutoKmForDate(dateStr);
+  saveState(true);
+  playSfx(route.returned ? "fanfare" : "tap");
+  renderAllViews();
+  renderRouteEditorContent();
+  const newTotalKm = getTotalRideKm();
+  showToast(route.returned ? "🏠 帰還済みに切り替えたで（往復フル計算）！" : "🚲 未帰還（往路のみ）に戻したで");
+  if (route.returned && getRabbitStageInfo(newTotalKm).idx > getRabbitStageInfo(prevTotalKm).idx) {
+    checkRabbitEvolution(prevTotalKm, newTotalKm);
+  }
+}
+
+/* =========================================================
+ * 10. ホーム画面レンダリング
  * ========================================================= */
 function getDailyPickCity() {
   const unvisited = CITIES.filter(c => !state.stamps[c.id]);
@@ -4519,10 +5239,10 @@ function getHashigoSuggestions(baseCityId) {
 function renderHome() {
   checkDateRollover();
 
-  // 総合計オドメーター描画
   const totalKm = getTotalRideKm();
   const totalKmParts = totalKm.toFixed(1).split(".");
   const todayStr = getTodayStr();
+  const todayBd = getDateRouteBreakdown(todayStr);
   const todayTotalKm = getDateTotalKm(todayStr);
   const msInfo = getDistanceMilestoneInfo(totalKm);
 
@@ -4534,7 +5254,7 @@ function renderHome() {
       </div>
       <button class="odo-today-btn ${todayTotalKm > 0 ? "has-today" : ""}" type="button" onclick="openRideResultModal(null, null, null)">
         <span class="odo-today-dot"></span>
-        <span>TODAY +${todayTotalKm.toFixed(1)} km</span>
+        <span>TODAY +${todayTotalKm.toFixed(1)} km${todayBd.hasAnyStep && !todayBd.returned ? "・往路" : ""}</span>
         <span class="odo-today-chev">›</span>
       </button>
     </div>
@@ -4586,6 +5306,7 @@ function renderHome() {
       stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 50 50)"/>
   `;
 
+  // 本日のライド枠
   const slotsArea = document.getElementById("todaySlotsArea");
   const slotHtml = [0, 1].map(idx => {
     const cid = state.todaySlots[idx];
@@ -4599,9 +5320,7 @@ function renderHome() {
       </div>`;
     }
     const km = getDistFromStart(city.id);
-    const estAddKm = isStampedToday && state.stamps[city.id]
-      ? state.stamps[city.id].autoKm
-      : calcAutoStampKm(city.id, todayStr);
+    const estLegKm = calcNextLegKm(city.id, todayStr);
     const canArrive = !isStampedToday && !state.stamps[city.id] && !limitReached;
     return `<div class="ride-slot ${isStampedToday ? "done" : "filled"}" onclick="openDetail('${city.id}')">
       <div class="slot-num">
@@ -4609,15 +5328,61 @@ function renderHome() {
         <button type="button" onclick="event.stopPropagation(); clearSlot(${idx})" style="border:none; background:transparent; font-size:14px; cursor:pointer; color:var(--ink-sub); padding:0 2px;">×</button>
       </div>
       <div class="slot-city">${city.motif} ${escapeHtml(city.name)}</div>
-      <div class="small-note" style="font-weight:800; margin-bottom:4px;">片道約${km}km（+${estAddKm}km）</div>
+      <div class="small-note" style="font-weight:800; margin-bottom:4px;">${isStampedToday ? (todayBd.returned ? "往復完了！" : "往路加算済・帰還待ち") : `到着 +${estLegKm.toFixed(1)}km（片道目安${km}km）`}</div>
       ${canArrive
         ? `<button class="btn btn-gold btn-xs btn-block" type="button" onclick="event.stopPropagation(); quickArriveSlot('${city.id}')">✅ 到着！押印</button>`
-        : `<span class="pill ${isStampedToday || state.stamps[city.id] ? "pill-green" : "pill-gray"}" style="font-size:9.5px; justify-content:center;">${isStampedToday ? "本日達成！" : state.stamps[city.id] ? "制覇済み" : "上限達成"}</span>`
+        : `<span class="pill ${isStampedToday || state.stamps[city.id] ? "pill-green" : "pill-gray"}" style="font-size:9.5px; justify-content:center;">${isStampedToday ? (todayBd.returned ? "帰還完了！" : "到着済（ライド中）") : state.stamps[city.id] ? "制覇済み" : "上限達成"}</span>`
       }
     </div>`;
   }).join("");
 
   let extraHtml = "";
+
+  // 過去日に未帰還のライドがあれば親切リマインド
+  const unretPast = getUnreturnedPastDates();
+  unretPast.forEach(d => {
+    const pbd = getDateRouteBreakdown(d);
+    const lastCity = CITY_MAP[pbd.lastNodeId];
+    extraHtml += `<div class="unreturned-alert">
+      <div style="min-width:0;">
+        <div style="font-size:11.5px; font-weight:900; color:#8A5A00;">⏰ 未帰還のライド（${escapeHtml(d.slice(5).replace("-", "/"))}）</div>
+        <div class="small-note">${escapeHtml(lastCity ? lastCity.name : "")}で止まってます。帰還で +${pbd.pendingReturnKm.toFixed(1)}km！</div>
+      </div>
+      <button class="btn btn-green btn-xs" style="flex-shrink:0;" type="button" onclick="openReturnModal('${d}')">🏠 帰還</button>
+    </div>`;
+  });
+
+  // 本日のルート＆帰還操作ボックス
+  if (!todayBd.hasAnyStep) {
+    extraHtml += `<div class="route-status-box">
+      <div class="small-note" style="font-weight:800; color:var(--purple-dark); margin-bottom:6px;">
+        💡 目的地に着いたら<strong>「到着！」で片道（往路）</strong>、帰ったら<strong>「帰還！」で残り半分（復路）</strong>を加算するで！
+      </div>
+      <button class="btn btn-soft btn-xs btn-block" type="button" onclick="openRouteEditorModal('${todayStr}')">➕ スタンプなしの町を走る（経由・フリーライド記録）</button>
+    </div>`;
+  } else if (!todayBd.returned) {
+    extraHtml += `<div class="route-status-box active-ride">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+        <strong style="font-size:12.5px; color:#8A5A00;">🚲 ただいまライド中（未帰還）</strong>
+        <span class="pill pill-gold">現在 ${todayBd.totalKm.toFixed(1)} km</span>
+      </div>
+      ${renderRouteChainHtml(todayBd)}
+      <div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:6px;">
+        <button class="btn btn-green btn-xs" type="button" onclick="openReturnModal('${todayStr}')">🏠 自宅に帰還！（+${todayBd.pendingReturnKm.toFixed(1)}km）</button>
+        <button class="btn btn-soft btn-xs" type="button" onclick="openRouteEditorModal('${todayStr}')">🗺️ 別ルート・経由</button>
+      </div>
+    </div>`;
+  } else {
+    extraHtml += `<div class="route-status-box returned-ride">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+        <strong style="font-size:12.5px; color:#1B6B3B;">🏠 本日の帰還完了（フル加算済）</strong>
+        <span class="pill pill-green">合計 ${todayBd.totalKm.toFixed(1)} km</span>
+      </div>
+      ${renderRouteChainHtml(todayBd)}
+      <button class="btn btn-soft btn-xs btn-block" type="button" onclick="openRouteEditorModal('${todayStr}')">🗺️ ルートを編集（別の町を通った場合はここ）</button>
+    </div>`;
+  }
+
   const activeSlots = state.todaySlots.filter(Boolean);
   if (activeSlots.length > 0) {
     extraHtml += `
@@ -4647,7 +5412,7 @@ function renderHome() {
   if (limitReached) {
     extraHtml += `<div class="closed-banner leopard-bg">
       <div style="font-size:24px;">🛑</div>
-      <div>本日は2ヶ所制覇で営業終了〜！<br><span style="font-size:10.5px;">欲張らんと帰り道においしいもん食べてな！</span></div>
+      <div>本日は2ヶ所制覇で営業終了〜！<br><span style="font-size:10.5px;">${todayBd.returned ? "今日はバッチリ帰還完了！ゆっくり休みや〜" : "帰り道も気をつけてな！おうち着いたら「帰還！」押してや〜"}</span></div>
     </div>`;
   }
   slotsArea.innerHTML = `<div class="slot-grid">${slotHtml}</div>${extraHtml}`;
@@ -4742,7 +5507,7 @@ function clearSlot(slotIdx) {
 }
 
 /* =========================================================
- * 10. きめるタブ：案A 横スクロール・チャリすごろく帯 & 自分で選ぶ
+ * 11. きめるタブ：チャリすごろく帯 & 自分で選ぶ
  * ========================================================= */
 const DIST_OPTIONS = [
   { val: 7, label: "〜7km" },
@@ -4936,7 +5701,7 @@ function getDecideMicchanTalk(city, km, altIdx = 0) {
     mood = "excited";
     lines = [
       `片道約${km}kmの大冒険や！「${city.name}」行ったらうさぎも爆成長やで〜`,
-      `帰り道しんどなったら輪行（電車）でもええんやで。楽しく帰ろな！`,
+      `帰り道は別ルートで寄り道もできるし、安全第一で楽しく帰ろな！`,
       `${city.tip}`
     ];
   } else if (secondReady) {
@@ -5119,7 +5884,7 @@ function filterQuickPick(targetSlotIdx) {
 }
 
 /* =========================================================
- * 11. マップ＆リストタブ
+ * 12. マップ＆リストタブ
  * ========================================================= */
 function renderMapAndList() {
   const q = (document.getElementById("mapSearch").value || "").trim().toLowerCase();
@@ -5176,17 +5941,18 @@ function renderMapAndList() {
 }
 
 /* =========================================================
- * 12. 詳細シート＆スタンプ押印
+ * 13. 詳細シート＆スタンプ押印（到着＝往路半分 / 過去日連動）
  * ========================================================= */
 function openDetail(cityId) {
   const c = CITY_MAP[cityId];
   if (!c) return;
   playSfx("tap");
   const s = state.stamps[cityId];
+  const initDate = s ? s.date : getTodayStr();
   const todayIds = getTodayStampedIds();
-  const limitReached = state.settings.dailyCap && todayIds.length >= 2;
+  const limitReached = state.settings.dailyCap && initDate === getTodayStr() && todayIds.length >= 2;
   const km = getDistFromStart(cityId);
-  const autoKm = s && typeof s.autoKm === "number" ? s.autoKm : calcAutoStampKm(cityId, getTodayStr());
+  const legKm = s ? getDateRouteBreakdown(s.date).totalKm : calcNextLegKm(cityId, initDate);
   const weather = (s && s.weather) || "晴れ";
   const near = (c.neighbors || []).map(id => CITY_MAP[id]).filter(Boolean).slice(0, 4);
 
@@ -5223,13 +5989,14 @@ function openDetail(cityId) {
     ` : ""}
     <div class="card" style="border-color:${s ? "var(--matcha)" : "#E2BE84"}; background:${s ? "#F2FCF6" : "#FFFFFF"}; box-shadow:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        <strong style="font-size:13.5px;">${s ? "✅ スタンプ押印済み" : "💮 スタンプを押す！"}</strong>
-        <span class="pill pill-gold">自動加算 約${autoKm}km</span>
+        <strong style="font-size:13.5px;">${s ? "✅ スタンプ押印済み" : "💮 到着スタンプを押す！"}</strong>
+        <span id="detailKmBadge" class="pill pill-gold">${s ? `当日ルート計 ${legKm.toFixed(1)}km` : `到着で +${legKm.toFixed(1)}km（片道/区間）`}</span>
       </div>
+      ${!s ? `<div class="small-note" style="margin-bottom:8px;">※ 到着で片道分を加算します。おうちに着いたらホームの<strong>「🏠 帰還！」</strong>で残り半分（復路）が加算されるで！</div>` : ""}
       <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:8px;">
         <div style="min-width:0;">
           <label class="small-note" style="font-weight:700; display:block; margin-bottom:2px;">訪問日</label>
-          <input id="stDate" type="date" value="${escapeHtml(s ? s.date : getTodayStr())}" style="width:100%;">
+          <input id="stDate" type="date" value="${escapeHtml(initDate)}" onchange="onDetailDateChange('${c.id}')" style="width:100%;">
         </div>
         <div style="min-width:0;">
           <label class="small-note" style="font-weight:700; display:block; margin-bottom:2px;">天気</label>
@@ -5242,13 +6009,65 @@ function openDetail(cityId) {
         <label class="small-note" style="font-weight:700; display:block; margin-bottom:2px;">ひとことメモ（最大60文字）</label>
         <input id="stMemo" type="text" maxlength="60" placeholder="食べたもん・景色など" value="${escapeHtml(s?.memo || "")}" style="width:100%;">
       </div>
-      <button class="btn btn-gold btn-block" type="button" ${limitReached && !s ? "disabled" : ""} onclick="pressStamp('${c.id}')">
-        ${s ? "メモを更新する" : limitReached ? "本日の上限（2/2）達成済み！" : "ポンッ！とスタンプを押す"}
+      <button id="detailStampBtn" class="btn btn-gold btn-block" type="button" ${limitReached && !s ? "disabled" : ""} onclick="pressStamp('${c.id}')">
+        ${s ? "メモ・日付を更新する" : limitReached ? "本日の上限（2/2）達成済み！" : "ポンッ！到着スタンプを押す"}
       </button>
-      ${s ? `<button class="btn btn-danger btn-xs btn-block" style="margin-top:8px;" type="button" onclick="confirmDeleteStamp('${c.id}')">このスタンプを取り消す</button>` : ""}
+      ${s ? `
+        <button class="btn btn-soft btn-xs btn-block" style="margin-top:6px;" type="button" onclick="closeDetail(); openRouteEditorModal('${s.date}')">🗺️ この日のルート・経由を編集</button>
+        <button class="btn btn-danger btn-xs btn-block" style="margin-top:6px;" type="button" onclick="confirmDeleteStamp('${c.id}')">このスタンプを取り消す</button>
+      ` : ""}
     </div>
   `;
   document.getElementById("detailOverlay").classList.add("open");
+}
+
+function onDetailDateChange(cityId) {
+  const s = state.stamps[cityId];
+  const dateEl = document.getElementById("stDate");
+  const btn = document.getElementById("detailStampBtn");
+  const badge = document.getElementById("detailKmBadge");
+  if (!dateEl || !btn) return;
+  const val = dateEl.value || getTodayStr();
+  if (!s) {
+    const todayCapHit = state.settings.dailyCap && val === getTodayStr() && getTodayStampedIds().length >= 2;
+    btn.disabled = todayCapHit;
+    btn.textContent = todayCapHit ? "本日の上限（2/2）達成済み！" : "ポンッ！到着スタンプを押す";
+    if (badge) {
+      const nextKm = calcNextLegKm(cityId, val);
+      badge.textContent = val < getTodayStr() ? `過去日登録（往復フル計算）` : `到着で +${nextKm.toFixed(1)}km（片道/区間）`;
+    }
+  }
+}
+
+function addStampToDayRoute(cityId, dateVal) {
+  const isPast = dateVal < getTodayStr();
+  const route = ensureDayRouteObj(dateVal, isPast);
+  // 既に経由で入っていれば stamp に昇格（二重カウント防止）
+  const viaIdx = route.steps.findIndex(st => st.id === cityId && st.kind === "via");
+  if (viaIdx >= 0) {
+    route.steps[viaIdx].kind = "stamp";
+    if (!isPast && route.returned) {
+      // 帰還後の再出発ではないのでそのまま
+    }
+  } else {
+    if (route.returned && route.steps.length > 0 && !isPast) {
+      // 今日は一旦帰還済みだったのに2ヶ所目へ出発した場合：一旦帰還マーカーを挟む
+      route.steps.push({ id: route.startCity, kind: "home" });
+      route.returned = false;
+    }
+    route.steps.push({ id: cityId, kind: "stamp" });
+  }
+  route.steps = sanitizeRouteSteps(route.steps, route.startCity);
+  if (!isPast) route.returned = false;
+  syncStampAutoKmForDate(dateVal);
+}
+
+function removeStampFromDayRoute(cityId, dateVal) {
+  if (!state.dayRoutes || !state.dayRoutes[dateVal]) return;
+  const route = state.dayRoutes[dateVal];
+  route.steps = route.steps.filter(st => !(st.kind === "stamp" && st.id === cityId));
+  cleanupEmptyRoute(dateVal);
+  syncStampAutoKmForDate(dateVal);
 }
 
 function pressStamp(cityId, quickMode = false) {
@@ -5267,8 +6086,12 @@ function pressStamp(cityId, quickMode = false) {
     existing.date = dateVal;
     existing.weather = weatherVal;
     existing.memo = memoVal;
-    recalcAutoKmForDate(oldDate);
-    if (dateVal !== oldDate) recalcAutoKmForDate(dateVal);
+    if (dateVal !== oldDate) {
+      removeStampFromDayRoute(cityId, oldDate);
+      addStampToDayRoute(cityId, dateVal);
+    } else {
+      syncStampAutoKmForDate(dateVal);
+    }
     saveState(true);
     playSfx("tap");
     showToast("スタンプのメモ・日付を更新したで！");
@@ -5285,6 +6108,7 @@ function pressStamp(cityId, quickMode = false) {
   }
 
   const prevTotalKm = getTotalRideKm();
+  const prevDayKm = getDateRouteBreakdown(dateVal).totalKm;
   const candy = CANDIES[Math.floor(Math.random() * CANDIES.length)];
   const order = Object.values(state.stamps).reduce((m, s) => Math.max(m, s.order || 0), 0) + 1;
 
@@ -5296,8 +6120,10 @@ function pressStamp(cityId, quickMode = false) {
     autoKm: 0,
     order
   };
-  recalcAutoKmForDate(dateVal);
-  const autoKm = state.stamps[cityId].autoKm;
+  addStampToDayRoute(cityId, dateVal);
+  const newDayKm = getDateRouteBreakdown(dateVal).totalKm;
+  const addedKm = round1(Math.max(0, newDayKm - prevDayKm));
+
   state.candies[candy.id] = (state.candies[candy.id] || 0) + 1;
   state.rabbit.carrots = (state.rabbit.carrots || 0) + 1;
   if (!state.meta) state.meta = { lastExportDate: "", stampsSinceExport: 0, updatedAt: 0 };
@@ -5309,26 +6135,28 @@ function pressStamp(cityId, quickMode = false) {
   launchConfetti();
   closeDetail();
 
+  const bdAfter = getDateRouteBreakdown(dateVal);
   const afterTodayCnt = getTodayStampedIds().length;
-  const reachedCap = state.settings.dailyCap && afterTodayCnt >= 2;
-  setMicchan(reachedCap ? "stop" : "celebrate", reachedCap
-    ? "はいそこまで〜！今日は2ヶ所達成！帰り道においしいもん食べて帰りや！"
-    : `「${c.name}」制覇おめでとう！自動計算で +${autoKm.toFixed(1)}km やで！`);
+  const reachedCap = state.settings.dailyCap && afterTodayCnt >= 2 && dateVal === getTodayStr();
+  setMicchan(reachedCap ? "stop" : "celebrate", !bdAfter.returned
+    ? `「${c.name}」到着おめでとう！往路 +${addedKm.toFixed(1)}km やで！おうち着いたら「帰還！」押してな〜`
+    : `「${c.name}」の過去日記録を追加したで！（合計 ${newDayKm.toFixed(1)}km）`);
 
   renderAllViews();
-  openRideResultModal(c, candy, prevTotalKm, autoKm, reachedCap);
+  openRideResultModal(c, candy, prevTotalKm, addedKm, reachedCap, dateVal);
 }
 
 function quickArriveSlot(cityId) {
   pressStamp(cityId, true);
 }
 
-function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 0, reachedCap = false) {
+function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 0, reachedCap = false, targetDate = null) {
   clearEvoTimers();
-  const todayStr = getTodayStr();
-  const todayStamps = getStampsOnDate(todayStr).map(([id, s]) => ({ city: CITY_MAP[id], s })).filter(x => x.city);
-  const todayKm = getDateTotalKm(todayStr);
-  const kcal = estimateCalories(todayKm);
+  const dateStr = targetDate || getTodayStr();
+  const bd = getDateRouteBreakdown(dateStr);
+  const dayStamps = getStampsOnDate(dateStr).map(([id, s]) => ({ city: CITY_MAP[id], s })).filter(x => x.city);
+  const dayKm = getDateTotalKm(dateStr);
+  const kcal = estimateCalories(dayKm);
   const onigiri = (kcal / 170).toFixed(1);
   const curKm = getTotalRideKm();
   const prevKmVal = prevTotalKm !== null ? prevTotalKm : curKm;
@@ -5338,27 +6166,28 @@ function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 
   const dsp = willEvolve ? prevSt : getDisplayStageInfo(curKm);
   const startPct = willEvolve ? prevSt.pct : ((prevSt.idx === curSt.idx && prevSt.cosmicLv === curSt.cosmicLv) ? prevSt.pct : 0);
   const targetPct = willEvolve ? 100 : curSt.pct;
+  const isUnreturned = bd.hasAnyStep && !bd.returned;
 
   const isStampPopup = !!(justCity && justCandy);
   openModal(`
     <div style="text-align:center;">
-      <div class="pill ${reachedCap ? "pill-gold" : "pill-magenta"}" style="margin-bottom:6px;">
-        ${reachedCap ? "🎉 本日2/2達成！営業終了〜" : isStampPopup ? "💮 STAMPED! ライド記録完了" : "📊 今日のライドリザルト"}
+      <div class="pill ${isUnreturned ? "pill-gold" : reachedCap ? "pill-gold" : "pill-magenta"}" style="margin-bottom:6px;">
+        ${isUnreturned ? "🚲 到着！（ただいまライド中）" : reachedCap ? "🎉 本日2/2達成！" : isStampPopup ? "💮 STAMPED! 記録完了" : "📊 今日のライドリザルト"}
       </div>
       ${isStampPopup ? `
         <div class="ink-stamp anim" style="margin:6px auto; width:74px; height:74px; font-size:11px; border-color:${justCity.color}; color:${justCity.color};">
           <span style="font-size:20px;">${justCity.motif}</span>
           <span>${escapeHtml(justCity.name.replace("堺市", ""))}</span>
         </div>
-        <div style="font-size:16px; font-weight:900;">${escapeHtml(justCity.name)} 制覇！</div>
-        <div class="small-note" style="margin:2px 0 8px;">今回自動加算 <strong>+${addedKm.toFixed(1)}km</strong>（累計 ${curKm.toFixed(1)}km）</div>
+        <div style="font-size:16px; font-weight:900;">${escapeHtml(justCity.name)} 到着！</div>
+        <div class="small-note" style="margin:2px 0 8px;">${isUnreturned ? `往路/区間加算 <strong>+${addedKm.toFixed(1)}km</strong>（帰還で +${bd.pendingReturnKm.toFixed(1)}km〜）` : `今回追加 <strong>+${addedKm.toFixed(1)}km</strong>（累計 ${curKm.toFixed(1)}km）`}</div>
       ` : `
-        <div style="font-size:17px; font-weight:900; margin:4px 0 6px;">${escapeHtml(todayStr)} のまとめ</div>
+        <div style="font-size:17px; font-weight:900; margin:4px 0 6px;">${escapeHtml(dateStr)} のまとめ</div>
       `}
       <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:8px;">
         <div style="background:#FAF3FF; border:1.5px solid #D8B4FE; border-radius:12px; padding:8px;">
-          <div style="font-size:10px; font-weight:800; color:var(--purple-dark);">今日の合計距離</div>
-          <div id="resTodayKm" style="font-size:18px; font-weight:900; color:var(--purple-dark);">${todayKm.toFixed(1)}km</div>
+          <div style="font-size:10px; font-weight:800; color:var(--purple-dark);">${isUnreturned ? "現在までの距離" : "この日の合計距離"}</div>
+          <div id="resTodayKm" style="font-size:18px; font-weight:900; color:var(--purple-dark);">${dayKm.toFixed(1)}km</div>
         </div>
         <div style="background:#FFF3E0; border:1.5px solid #FFCC80; border-radius:12px; padding:8px;">
           <div style="font-size:10px; font-weight:800; color:#E65100;">消費カロリー目安</div>
@@ -5366,9 +6195,10 @@ function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 
           <div id="resTodayFood" style="font-size:9px; font-weight:800; color:var(--ink-sub);">おにぎり約${onigiri}個分</div>
         </div>
       </div>
-      ${todayStamps.length > 0 ? `
+      ${bd.hasAnyStep ? renderRouteChainHtml(bd) : ""}
+      ${dayStamps.length > 0 && !bd.hasAnyStep ? `
         <div class="chip-wrap" style="justify-content:center; margin-bottom:8px;">
-          ${todayStamps.map(x => `<span class="pill pill-green">${x.city.motif} ${escapeHtml(x.city.name)} (+${(x.s.autoKm || 0).toFixed(1)}km)</span>`).join("")}
+          ${dayStamps.map(x => `<span class="pill pill-green">${x.city.motif} ${escapeHtml(x.city.name)}</span>`).join("")}
         </div>
       ` : ""}
       <div style="background:#FFFBF2; border:1.5px solid #E2BE84; border-radius:12px; padding:8px; margin-bottom:8px; text-align:left;">
@@ -5392,15 +6222,19 @@ function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 
           </div>
         </div>
       ` : ""}
+      ${isUnreturned && !willEvolve ? `
+        <button class="btn btn-green btn-sm btn-block" style="margin-bottom:6px;" type="button" onclick="openReturnModal('${dateStr}')">🏠 もう帰った！（復路 +${bd.pendingReturnKm.toFixed(1)}km〜）</button>
+        <button class="btn btn-soft btn-xs btn-block" style="margin-bottom:6px;" type="button" onclick="openRouteEditorModal('${dateStr}')">🗺️ 経由した町を追加・編集</button>
+      ` : ""}
       <div style="margin-bottom:10px;">
         <div class="small-note" style="font-weight:800; margin-bottom:4px;">ちょっと遠回りした分を微調整</div>
         <div style="display:flex; justify-content:center; gap:6px;">
-          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(1)">+1km</button>
-          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(3)">+3km</button>
-          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(5)">+5km</button>
+          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(1, '${dateStr}')">+1km</button>
+          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(3, '${dateStr}')">+3km</button>
+          <button class="btn btn-soft btn-xs" type="button" onclick="adjustResultExtraKm(5, '${dateStr}')">+5km</button>
         </div>
       </div>
-      <button class="btn btn-primary btn-block" type="button" onclick="${willEvolve ? `checkRabbitEvolution(${prevTotalKm}, ${curKm})` : "closeModal()"}">${willEvolve ? "✨ おや……！？" : reachedCap ? "おつかれさま！" : "おおきに！"}</button>
+      <button class="btn btn-primary btn-block" type="button" onclick="${willEvolve ? `checkRabbitEvolution(${prevTotalKm}, ${curKm})` : "closeModal()"}">${willEvolve ? "✨ おや……！？" : isUnreturned ? "あとで帰還する（とじる）" : reachedCap ? "おつかれさま！" : "おおきに！"}</button>
     </div>
   `);
 
@@ -5414,24 +6248,25 @@ function openRideResultModal(justCity, justCandy, prevTotalKm = null, addedKm = 
   }
 }
 
-function adjustResultExtraKm(km) {
+function adjustResultExtraKm(km, targetDate = null) {
+  const dateStr = targetDate || getTodayStr();
   const prev = getTotalRideKm();
-  state.extraRides.push({ date: getTodayStr(), km });
+  state.extraRides.push({ date: dateStr, km });
   if (km >= 5) state.rabbit.carrots = (state.rabbit.carrots || 0) + 1;
   saveState(true);
   playSfx("hop");
   renderHome();
   renderHistory();
   const next = getTotalRideKm();
-  const todayKm = getDateTotalKm(getTodayStr());
-  const kcal = estimateCalories(todayKm);
+  const dayKm = getDateTotalKm(dateStr);
+  const kcal = estimateCalories(dayKm);
   const st = getRabbitStageInfo(next);
   const tEl = document.getElementById("resTodayKm");
   const kEl = document.getElementById("resTodayKcal");
   const fEl = document.getElementById("resTodayFood");
   const pEl = document.getElementById("resRabbitFill");
   const rEl = document.getElementById("resRabbitRemain");
-  if (tEl) tEl.textContent = `${todayKm.toFixed(1)}km`;
+  if (tEl) tEl.textContent = `${dayKm.toFixed(1)}km`;
   if (kEl) kEl.textContent = `${kcal}kcal`;
   if (fEl) fEl.textContent = `おにぎり約${(kcal / 170).toFixed(1)}個分`;
   if (pEl) pEl.style.width = `${st.pct.toFixed(1)}%`;
@@ -5445,7 +6280,7 @@ function confirmDeleteStamp(cityId) {
   openModal(`
     <div style="text-align:center;">
       <div style="font-size:16px; font-weight:900; margin-bottom:8px;">スタンプを取り消す？</div>
-      <div class="small-note" style="margin-bottom:12px;">「${escapeHtml(c.name)}」の押印と飴ちゃん・ニンジン1個を取り消し、同じ日の残り距離を自動再計算します。</div>
+      <div class="small-note" style="margin-bottom:12px;">「${escapeHtml(c.name)}」の押印と飴ちゃん・ニンジン1個を取り消し、同じ日のルート距離を自動再計算します。</div>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-soft btn-sm" style="flex:1;" type="button" onclick="closeModal()">やめる</button>
         <button class="btn btn-danger btn-sm" style="flex:1;" type="button" onclick="execDeleteStamp('${cityId}')">取り消す</button>
@@ -5466,7 +6301,7 @@ function execDeleteStamp(cityId) {
     state.meta.stampsSinceExport -= 1;
   }
   delete state.stamps[cityId];
-  recalcAutoKmForDate(oldDate);
+  removeStampFromDayRoute(cityId, oldDate);
   saveState(true);
   closeModal(); closeDetail();
   renderAllViews();
@@ -5474,7 +6309,7 @@ function execDeleteStamp(cityId) {
 }
 
 /* =========================================================
- * 13. スタンプ帳・飴ちゃん・バッジ・セーブコード
+ * 14. スタンプ帳・履歴・飴ちゃん・バッジ・セーブコード
  * ========================================================= */
 function renderStampBook() {
   const total = Object.keys(state.stamps).length;
@@ -5509,17 +6344,13 @@ function setBookRegion(reg) {
 }
 
 function renderHistory() {
-  const dateSet = new Set();
-  Object.values(state.stamps).forEach(s => { if (s && s.date) dateSet.add(s.date); });
-  state.extraRides.forEach(r => { if (r && r.date) dateSet.add(r.date); });
-  const dates = Array.from(dateSet).sort((a, b) => b.localeCompare(a));
-
+  const dates = getAllActiveDates();
   const pill = document.getElementById("histSummaryPill");
   if (pill) pill.textContent = `${dates.length}日`;
   const box = document.getElementById("historyListArea");
   if (!box) return;
   if (dates.length === 0) {
-    box.innerHTML = `<div class="card" style="text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-sub);">まだライド履歴がないで！スタンプを押すとここに貯まっていくよ〜</div>`;
+    box.innerHTML = `<div class="card" style="text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-sub);">まだライド履歴がないで！スタンプやルートを記録するとここに貯まっていくよ〜</div>`;
     return;
   }
   const wdays = ["日", "月", "火", "水", "木", "金", "土"];
@@ -5527,14 +6358,25 @@ function renderHistory() {
     const dt = new Date(d + "T00:00:00");
     const wd = isNaN(dt.getTime()) ? "" : `(${wdays[dt.getDay()]})`;
     const items = getStampsOnDate(d);
+    const bd = getDateRouteBreakdown(d);
     const extraKm = getExtraRideKm(d);
     const totalKm = getDateTotalKm(d);
     const kcal = estimateCalories(totalKm);
+    const statusPill = bd.hasAnyStep
+      ? (bd.returned
+          ? `<span class="pill pill-green" style="font-size:9px;">🏠 帰還済</span>`
+          : `<span class="pill pill-gold" style="font-size:9px;">🚲 未帰還</span>`)
+      : "";
+
     return `<div class="hist-card">
       <div class="hist-head">
-        <strong style="font-size:13.5px; color:var(--purple-dark);">📅 ${escapeHtml(d.replace(/-/g, "/"))} ${wd}</strong>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
+          <strong style="font-size:13.5px; color:var(--purple-dark);">📅 ${escapeHtml(d.replace(/-/g, "/"))} ${wd}</strong>
+          ${statusPill}
+        </div>
         <span class="pill pill-gold">${totalKm.toFixed(1)}km / 約${kcal}kcal</span>
       </div>
+      ${bd.hasAnyStep ? renderRouteChainHtml(bd) : ""}
       ${items.map(([id, s]) => {
         const c = CITY_MAP[id];
         if (!c) return "";
@@ -5545,12 +6387,15 @@ function renderHistory() {
             ${s.memo ? `<div class="small-note">「${escapeHtml(s.memo)}」</div>` : ""}
           </div>
           <div style="text-align:right; flex-shrink:0;">
-            <div style="font-size:12px; font-weight:900; color:var(--magenta);">+${(s.autoKm || 0).toFixed(1)}km</div>
             ${cd ? `<div style="font-size:9.5px; color:var(--ink-sub);">🍬${escapeHtml(cd.name)}</div>` : ""}
           </div>
         </div>`;
       }).join("")}
       ${extraKm > 0 ? `<div class="small-note" style="margin-top:4px; padding-top:4px; border-top:1px dotted var(--border); font-weight:800;">🚲 ちょい乗り・遠回り調整：+${extraKm.toFixed(1)}km</div>` : ""}
+      <div style="display:flex; gap:6px; margin-top:7px;">
+        ${bd.hasAnyStep && !bd.returned ? `<button class="btn btn-green btn-xs" style="flex:1;" type="button" onclick="openReturnModal('${d}')">🏠 帰還（+${bd.pendingReturnKm.toFixed(1)}km）</button>` : ""}
+        <button class="btn btn-soft btn-xs" style="flex:1;" type="button" onclick="openRouteEditorModal('${d}')">🗺️ ルート編集（別ルート・経由）</button>
+      </div>
     </div>`;
   }).join("");
 }
@@ -5737,7 +6582,7 @@ function confirmReset() {
   openModal(`
     <div style="text-align:center;">
       <div style="font-size:16px; font-weight:900; color:#B71C1C; margin-bottom:8px;">⚠️ ほんまに全部消す？</div>
-      <div class="small-note" style="margin-bottom:12px;">スタンプ・うさぎ育成・距離・飴ちゃんが初期化されます。セーブコードは控えましたか？</div>
+      <div class="small-note" style="margin-bottom:12px;">スタンプ・ルート履歴・うさぎ育成・距離・飴ちゃんが初期化されます。セーブコードは控えましたか？</div>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-soft btn-sm" style="flex:1;" type="button" onclick="closeModal()">やめる</button>
         <button class="btn btn-danger btn-sm" style="flex:1;" type="button" onclick="execReset()">初期化する</button>
@@ -5759,7 +6604,7 @@ function execReset() {
 }
 
 /* =========================================================
- * 14. 設定同期・全画面（ホーム画面起動）・UI初期化
+ * 15. 設定同期・全画面（ホーム画面起動）・UI初期化
  * ========================================================= */
 function isStandaloneMode() {
   try {
@@ -5855,18 +6700,13 @@ function toggleWebFullscreen() {
   const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
   try {
     if (fsEl) {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
-      }
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       return;
     }
     const root = document.documentElement;
     if (root.requestFullscreen) {
-      root.requestFullscreen().then(() => {
-        updateFullscreenUI();
-      }).catch(() => {
+      root.requestFullscreen().then(() => updateFullscreenUI()).catch(() => {
         showToast("この画面では全画面切替が制限されてるで。ホーム画面追加を使ってな！");
       });
     } else if (root.webkitRequestFullscreen) {
@@ -5885,12 +6725,15 @@ document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
 function syncSettingsUI() {
   document.getElementById("startCitySel").value = state.settings.startCity || "osaka-miyakojima";
   document.getElementById("limitCapChk").checked = !!state.settings.dailyCap;
+  const bgmChk = document.getElementById("bgmOnChk");
+  if (bgmChk) bgmChk.checked = !!state.settings.bgmOn;
   document.getElementById("bgmTrackSel").value = String(state.settings.bgmTrack || 0);
   document.getElementById("bgmVolRange").value = String(state.settings.bgmVol || 35);
   document.getElementById("bgmVolLabel").textContent = `${state.settings.bgmVol || 35}%`;
   document.getElementById("seToggleChk").checked = !!state.settings.seOn;
   updateStorageDiagUI();
   updateFullscreenUI();
+  updateBgmBtn();
 }
 
 function onStartCityChange() {
@@ -5907,12 +6750,23 @@ function onRuleChange() {
   renderHome();
 }
 
+function onBgmEnabledChange() {
+  const on = document.getElementById("bgmOnChk").checked;
+  if (on) {
+    armBgmUnlock();
+    startBgm(true);
+  } else {
+    disarmBgmUnlock();
+    stopBgm(true);
+  }
+}
+
 function onBgmSettingChange() {
   state.settings.bgmTrack = Number(document.getElementById("bgmTrackSel").value) || 0;
   state.settings.bgmVol = Number(document.getElementById("bgmVolRange").value) || 35;
   document.getElementById("bgmVolLabel").textContent = `${state.settings.bgmVol}%`;
   saveState(true);
-  if (bgmPlaying) startBgm();
+  if (bgmPlaying && state.settings.bgmOn) startBgm(false);
 }
 
 function setMapLine(line) {
@@ -5938,7 +6792,7 @@ function initUIControls() {
 }
 
 /* =========================================================
- * 15. 起動（プレビュー枠の読み込み済みタイミング＆3重復元対応）
+ * 16. 起動
  * ========================================================= */
 let appBooted = false;
 function bootApp() {
@@ -5951,6 +6805,7 @@ function bootApp() {
     setMicchan("smile", "あんた、今日もええ天気やで！ちょっとそこまで走ってきぃや〜");
     renderAllViews();
     syncPresetButtons();
+    tryAutoStartBgm();
     initBackupPersistence();
   } catch (err) {
     console.error("初期化エラー:", err);
